@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Malnad Smart Farms App — Robotics in Agriculture</title>
+  <link rel="stylesheet" href="../styles/agri-style.css?v=8" />
+  <style>
+    .robo-banner {
+      position: relative;
+      border-radius: 24px;
+      overflow: hidden;
+      min-height: 280px;
+      display: flex;
+      align-items: flex-end;
+      padding: clamp(22px, 3.5vw, 38px);
+      color: #ffffff;
+      box-shadow: var(--shadow-md);
+      background: #0b1b26;
+    }
+
+    .robo-banner img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .robo-banner::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(8, 22, 32, 0.18) 0%, rgba(8, 22, 32, 0.88) 100%);
+    }
+
+    .robo-banner-content {
+      position: relative;
+      z-index: 2;
+      max-width: 720px;
+    }
+
+    .robo-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .form-field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .form-field.full { grid-column: 1 / -1; }
+
+    .form-field label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+    }
+
+    .form-field input,
+    .form-field select {
+      height: 40px;
+      padding: 0 11px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      background: #fbfdfb;
+      font-family: inherit;
+      font-size: 0.88rem;
+    }
+
+    .mission-card {
+      border: 1.5px solid var(--border);
+      background: #fbfdfb;
+      border-radius: 14px;
+      padding: 13px 15px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+
+    @media (max-width: 1020px) {
+      .robo-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 640px) {
+      .form-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <div>
+        <a class="brand" href="../dashboard.html">
+          <div class="brand-logo" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0b2217" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z" />
+              <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12" />
+            </svg>
+          </div>
+          <span>Malnad Smart Farms App</span>
+        </a>
+        <div class="sidebar-label">Farm Workspace</div>
+        <nav class="nav-list" id="sidebar-categories" aria-label="Main categories"></nav>
+      </div>
+
+      <div class="sidebar-card">
+        <div class="sidebar-card-title">STM32 + LoRa + ROS2</div>
+        <p>Plan autonomous paddy weeding, AI spot spraying, and multispectral NDVI drone missions.</p>
+        <button type="button" class="logout-btn" id="logout-btn">Sign Out</button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div class="greeting">
+          <h1>🤖 Robotics in Agriculture &amp; Fleet Control</h1>
+          <div class="breadcrumb">
+            <a class="crumb-link" href="../dashboard.html">Smart App Home</a> &rsaquo;
+            <a class="crumb-link" href="category.html?cat=robotics_agri">Robotics in Agriculture</a> &rsaquo;
+            <span>Autonomous Fleet Console</span>
+          </div>
+        </div>
+
+        <div class="topbar-actions">
+          <a class="secondary-action" href="monitoring.html">📡 Sensor Hub</a>
+          <div class="user-pill">
+            <div class="avatar" id="user-avatar">DG</div>
+            <div>
+              <div class="user-name" id="user-name">Demo Grower</div>
+              <div class="user-role" id="user-email">you@example.com</div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <section class="robo-banner">
+        <img src="../assets/agri-robotics.jpg" alt="Autonomous solar-assisted agricultural rover navigating crop rows" />
+        <div class="robo-banner-content">
+          <span class="crop-stage-pill">STM32H7 &bull; RTK-GPS 2 cm &bull; LiDAR &amp; Vision AI</span>
+          <h2 style="font-family: Fraunces, Georgia, serif; font-size: clamp(1.6rem, 2.8vw, 2.3rem); margin-bottom: 6px;">Autonomous Field Rovers &amp; Precision Agri-Drones</h2>
+          <p style="font-size: 0.9rem; color: rgba(255,255,255,0.88);">Dispatch modular paddy weeders, spot-spray rovers, and NDVI survey drones engineered for Malnad terraces, orchards, and wetland paddy fields.</p>
+        </div>
+      </section>
+
+      <div class="stats-grid">
+        <article class="stat-card"><div class="stat-head"><span>Active Fleet</span></div><div class="stat-value">4 Units</div><div class="stat-trend">2 Rovers &bull; 2 Drones</div></article>
+        <article class="stat-card"><div class="stat-head"><span>Avg Battery SoC</span></div><div class="stat-value">89%</div><div class="stat-trend">48V LiFePO₄ + Solar</div></article>
+        <article class="stat-card"><div class="stat-head"><span>Spray / Water Saved</span></div><div class="stat-value">72%</div><div class="stat-trend">Targeted AI nozzles</div></article>
+        <article class="stat-card"><div class="stat-head"><span>RTK Fix Accuracy</span></div><div class="stat-value">1.8 cm</div><div class="stat-trend">LoRa 868 MHz link</div></article>
+      </div>
+
+      <section class="robo-grid">
+        <div class="panel">
+          <div class="panel-header">
+            <h2 class="panel-title">Dispatch Autonomous Mission</h2>
+            <span class="season-tag">Mission Planner</span>
+          </div>
+
+          <form id="mission-form">
+            <div class="form-grid">
+              <div class="form-field full">
+                <label for="r-plot">Target Plot / Block *</label>
+                <input type="text" id="r-plot" placeholder="e.g. Shimoga Paddy Block B" required />
+              </div>
+              <div class="form-field">
+                <label for="r-unit">Robot / Drone Unit</label>
+                <select id="r-unit">
+                  <option value="paddy">Modular Paddy Weeder Rover (STM32)</option>
+                  <option value="sprayer">AI Targeted Crop Sprayer Rover</option>
+                  <option value="ndvi">Multispectral NDVI Survey Drone</option>
+                  <option value="spraydrone">16L Autonomous Spray Drone</option>
+                </select>
+              </div>
+              <div class="form-field">
+                <label for="r-acres">Plot Area (Acres)</label>
+                <input type="number" id="r-acres" step="0.5" min="0.5" value="3.5" required />
+              </div>
+              <div class="form-field">
+                <label for="r-spacing">Row / Tree Spacing (cm)</label>
+                <input type="number" id="r-spacing" min="20" value="30" />
+              </div>
+              <div class="form-field">
+                <label for="r-mode">Autonomy Mode</label>
+                <select id="r-mode">
+                  <option value="RTK-GPS + LiDAR">RTK-GPS + LiDAR Row Follow</option>
+                  <option value="Vision Weed Spot">Edge AI Vision Weed Spot</option>
+                  <option value="Grid Survey 45m">Automated Grid Flight (45 m)</option>
+                </select>
+              </div>
+            </div>
+
+            <div id="mission-estimate" class="monitor-advisory" style="margin-top: 14px;"></div>
+
+            <div style="margin-top: 14px;">
+              <button type="submit" class="primary-action">+ Queue Autonomous Mission</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="panel">
+          <div class="panel-header">
+            <h2 class="panel-title">Scheduled &amp; Active Missions (<span id="mission-count">0</span>)</h2>
+          </div>
+          <div id="mission-list"></div>
+
+          <div style="margin-top: 16px;">
+            <h3 style="font-size: 0.94rem; font-weight: 700; margin-bottom: 8px;">Hardware Architecture Specs</h3>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr><th>Unit</th><th>Compute / Link</th><th>Coverage</th><th>Savings</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td><strong>Paddy Weeder Rover</strong></td><td>STM32H7 + RTK</td><td>2.5 ac/day</td><td>75% labour</td></tr>
+                  <tr><td><strong>AI Sprayer Rover</strong></td><td>ROS2 + LoRa</td><td>4.0 ac/day</td><td>60% chemical</td></tr>
+                  <tr><td><strong>NDVI Survey Drone</strong></td><td>5-Band NIR + RTK</td><td>40 ac/hr</td><td>Early stress</td></tr>
+                  <tr><td><strong>16L Spray Drone</strong></td><td>Radar + ULV</td><td>25 ac/day</td><td>90% water</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div id="robo-monitor-root"></div>
+    </main>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="../scripts/agri-data.js?v=10"></script>
+  <script>
+    window.AgriHelpers.initShell("robotics");
+
+    window.showToast = (msg) => {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      setTimeout(() => t.classList.remove("show"), 2600);
+    };
+
+    const UNITS = {
+      paddy: { label: "Paddy Weeder Rover", rateAcHr: 0.45, batteryHrs: 6, note: "STM32H7 row-following rotary weeder" },
+      sprayer: { label: "AI Targeted Sprayer Rover", rateAcHr: 0.65, batteryHrs: 8, note: "60L smart solenoid spot-spray" },
+      ndvi: { label: "NDVI Survey Drone", rateAcHr: 25, batteryHrs: 0.63, note: "5-band RedEdge + NIR canopy map" },
+      spraydrone: { label: "16L Foliar Spray Drone", rateAcHr: 6, batteryHrs: 0.3, note: "8–10 L/acre ULV droplets" }
+    };
+
+    const KEY = "malnad_robotics_missions_v1";
+    const defaults = [
+      { id: "m-1", plot: "Malnad Paddy Block A", unit: "paddy", acres: 2.5, mode: "RTK-GPS + LiDAR", status: "Active" },
+      { id: "m-2", plot: "Areca Canopy North", unit: "spraydrone", acres: 6.0, mode: "Grid Survey 45m", status: "Queued" }
+    ];
+
+    function loadMissions() {
+      try {
+        const raw = localStorage.getItem(KEY);
+        if (!raw) {
+          localStorage.setItem(KEY, JSON.stringify(defaults));
+          return defaults;
+        }
+        return JSON.parse(raw);
+      } catch {
+        return defaults;
+      }
+    }
+
+    let missions = loadMissions();
+
+    function updateEstimate() {
+      const unitKey = document.getElementById("r-unit").value;
+      const acres = Math.max(0.5, Number(document.getElementById("r-acres").value) || 1);
+      const u = UNITS[unitKey];
+      const hrs = (acres / u.rateAcHr).toFixed(1);
+      const packs = Math.max(1, Math.ceil(Number(hrs) / u.batteryHrs));
+      document.getElementById("mission-estimate").innerHTML =
+        `⚡ <strong>${u.label}:</strong> Estimated time <strong>${hrs} hrs</strong> (${packs} battery cycle${packs > 1 ? "s" : ""}) &bull; ${u.note}.`;
+    }
+
+    function renderMissions() {
+      document.getElementById("mission-count").textContent = missions.length;
+      const list = document.getElementById("mission-list");
+      list.innerHTML = "";
+      missions.forEach((m) => {
+        const u = UNITS[m.unit] || UNITS.paddy;
+        const div = document.createElement("div");
+        div.className = "mission-card";
+        div.innerHTML = `
+          <div>
+            <div style="font-weight: 800;">${window.AgriHelpers.escapeHtml(m.plot)}</div>
+            <div style="font-size: 0.79rem; color: var(--text-secondary);">${u.label} &bull; ${m.acres} ac &bull; ${window.AgriHelpers.escapeHtml(m.mode)}</div>
+          </div>
+          <div style="display: flex; align-items: center; gap: 8px;">
+            <span class="sub-status healthy">${window.AgriHelpers.escapeHtml(m.status)}</span>
+            <button type="button" class="secondary-action" style="height: 30px; padding: 0 10px; font-size: 0.75rem;">Cancel</button>
+          </div>
+        `;
+        div.querySelector("button").addEventListener("click", () => {
+          missions = missions.filter((x) => x.id !== m.id);
+          localStorage.setItem(KEY, JSON.stringify(missions));
+          renderMissions();
+        });
+        list.appendChild(div);
+      });
+    }
+
+    ["r-unit", "r-acres"].forEach((id) => document.getElementById(id).addEventListener("input", updateEstimate));
+    document.getElementById("mission-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      missions.unshift({
+        id: "m-" + Date.now(),
+        plot: document.getElementById("r-plot").value.trim(),
+        unit: document.getElementById("r-unit").value,
+        acres: Number(document.getElementById("r-acres").value) || 1,
+        mode: document.getElementById("r-mode").value,
+        status: "Queued"
+      });
+      localStorage.setItem(KEY, JSON.stringify(missions));
+      document.getElementById("r-plot").value = "";
+      renderMissions();
+      window.showToast("Autonomous mission queued.");
+    });
+
+    updateEstimate();
+    renderMissions();
+
+    window.AgriMonitorWidget.mount({
+      containerId: "robo-monitor-root",
+      landId: "robotics-telemetry-1",
+      landName: "Autonomous Rover & Drone Field Link",
+      seedMoisture: 72
+    });
+  </script>
+</body>
+</html>

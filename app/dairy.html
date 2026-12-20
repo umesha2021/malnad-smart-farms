@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Malnad Smart Farms App — Dairy Farm &amp; A2 Herd Management</title>
+  <link rel="stylesheet" href="../styles/agri-style.css?v=8" />
+  <style>
+    .dairy-hero {
+      position: relative;
+      border-radius: 24px;
+      overflow: hidden;
+      min-height: 310px;
+      display: flex;
+      align-items: center;
+      padding: clamp(26px, 4vw, 46px);
+      color: #ffffff;
+      box-shadow: var(--shadow-md);
+      background: #102a1b;
+    }
+
+    .dairy-hero img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 35%;
+    }
+
+    .dairy-hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, rgba(8, 28, 17, 0.88) 0%, rgba(8, 28, 17, 0.56) 55%, rgba(8, 28, 17, 0.16) 100%);
+    }
+
+    .dairy-hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 560px;
+    }
+
+    .dairy-hero-eyebrow {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #f6e27f;
+      margin-bottom: 8px;
+      letter-spacing: 0.04em;
+    }
+
+    .dairy-hero h2 {
+      font-family: "Fraunces", Georgia, serif;
+      font-size: clamp(1.85rem, 3.2vw, 2.75rem);
+      line-height: 1.08;
+      margin-bottom: 12px;
+    }
+
+    .dairy-hero p {
+      font-size: 0.92rem;
+      color: rgba(255, 255, 255, 0.86);
+      margin-bottom: 18px;
+    }
+
+    .milky-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      height: 42px;
+      padding: 0 22px;
+      border-radius: 999px;
+      background: #eed959;
+      color: #112218;
+      font-weight: 800;
+      font-size: 0.88rem;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 10px 22px -8px rgba(238, 217, 89, 0.7);
+    }
+
+    .dairy-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .form-field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .form-field.full { grid-column: 1 / -1; }
+
+    .form-field label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+    }
+
+    .form-field input,
+    .form-field select {
+      width: 100%;
+      padding: 9px 11px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      background: #fbfdfb;
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 0.88rem;
+    }
+
+    .herd-card {
+      border: 1.5px solid var(--border);
+      background: #fbfdfb;
+      border-radius: 14px;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+
+    .danger-btn {
+      border: 1px solid #f0c9c9;
+      background: #fdf2f2;
+      color: #b42d2d;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 6px 11px;
+      border-radius: 9px;
+      cursor: pointer;
+    }
+
+    @media (max-width: 1020px) {
+      .dairy-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 640px) {
+      .form-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <div>
+        <a class="brand" href="../dashboard.html">
+          <div class="brand-logo" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0b2217" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z" />
+              <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12" />
+            </svg>
+          </div>
+          <span>Malnad Smart Farms App</span>
+        </a>
+        <div class="sidebar-label">Farm Workspace</div>
+        <nav class="nav-list" id="sidebar-categories" aria-label="Main categories"></nav>
+      </div>
+
+      <div class="sidebar-card">
+        <div class="sidebar-card-title">Dairy &amp; A2 Milk OS</div>
+        <p>Track Malnad Gidda, Gir, HF Cross &amp; Murrah herds alongside CO-4 green fodder &amp; shed climate.</p>
+        <button type="button" class="logout-btn" id="logout-btn">Sign Out</button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div class="greeting">
+          <h1>🐄 Dairy Farm &amp; A2 Milk Management</h1>
+          <div class="breadcrumb">
+            <a class="crumb-link" href="../dashboard.html">Smart App Home</a> &rsaquo;
+            <a class="crumb-link" href="category.html?cat=dairy_livestock">Dairy &amp; Silage</a> &rsaquo;
+            <span>Dairy Farm Console</span>
+          </div>
+        </div>
+
+        <div class="topbar-actions">
+          <a class="secondary-action" href="crop-detail.html?id=co4_super_napier">🌾 CO-4 Napier Guide</a>
+          <div class="user-pill">
+            <div class="avatar" id="user-avatar">DG</div>
+            <div>
+              <div class="user-name" id="user-name">Demo Grower</div>
+              <div class="user-role" id="user-email">you@example.com</div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Milky-Inspired Dairy Farm Hero -->
+      <section class="dairy-hero" aria-label="Dairy farm hero">
+        <img src="../assets/dairy-farm.jpg" alt="Holstein crossbred and Gir dairy cows in green pasture" />
+        <div class="dairy-hero-content">
+          <div class="dairy-hero-eyebrow">Welcome to our dairy farm &bull; Founded by Umesha T</div>
+          <h2>The Farm of Pure A2 Dairy Products</h2>
+          <p>Precision herd yield analytics, Fat &amp; SNF profiling, CO-4 Super Napier fodder sizing, and automated dairy shed temperature-humidity monitoring.</p>
+          <a href="#herd-console" class="milky-cta">Explore Herd &amp; Yield &rarr;</a>
+        </div>
+      </section>
+
+      <!-- Live Dairy KPIs -->
+      <div class="stats-grid" id="dairy-kpis"></div>
+
+      <section class="dairy-grid" id="herd-console">
+        <div class="panel">
+          <div class="panel-header">
+            <h2 class="panel-title">Add Dairy Herd Batch</h2>
+            <span class="season-tag">Karnataka Dairy Engine</span>
+          </div>
+
+          <form id="herd-form">
+            <div class="form-grid">
+              <div class="form-field full">
+                <label for="d-shed">Shed / Unit Name *</label>
+                <input type="text" id="d-shed" placeholder="e.g. Malnad A2 Barn #1" required />
+              </div>
+              <div class="form-field">
+                <label for="d-breed">Cattle / Buffalo Breed *</label>
+                <select id="d-breed">
+                  <option value="malnad_gidda">Malnad Gidda (Indigenous A2)</option>
+                  <option value="gir_cow">Gir Cow (Commercial A2)</option>
+                  <option value="hf_cross">HF Crossbred (High Volume)</option>
+                  <option value="murrah_buffalo">Murrah Buffalo (High Fat)</option>
+                </select>
+              </div>
+              <div class="form-field">
+                <label for="d-count">Milking Herd Count *</label>
+                <input type="number" id="d-count" min="1" value="8" required />
+              </div>
+              <div class="form-field">
+                <label for="d-liters">Avg Litres / Animal / Day</label>
+                <input type="number" id="d-liters" step="0.5" min="0.5" value="12" required />
+              </div>
+              <div class="form-field">
+                <label for="d-price">Rate (₹ / Litre)</label>
+                <input type="number" id="d-price" min="20" value="65" required />
+              </div>
+            </div>
+            <div style="margin-top: 14px; display: flex; gap: 10px; flex-wrap: wrap;">
+              <button type="submit" class="primary-action">+ Add Herd Batch</button>
+            </div>
+          </form>
+
+          <div style="margin-top: 18px;" id="fodder-advice" class="monitor-advisory"></div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-header">
+            <h2 class="panel-title">Active Herd Units (<span id="herd-batch-count">0</span>)</h2>
+            <span style="font-size: 0.8rem; color: var(--text-muted); font-weight: 600;">Saved locally</span>
+          </div>
+          <div id="herd-list"></div>
+
+          <div style="margin-top: 16px;">
+            <h3 style="font-size: 0.94rem; font-weight: 700; margin-bottom: 10px;">Breed Performance Reference (Karnataka)</h3>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Breed</th>
+                    <th>Milk / Day</th>
+                    <th>Fat %</th>
+                    <th>SNF %</th>
+                    <th>Type</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td><strong>Malnad Gidda</strong></td><td>1.5–3 L</td><td>4.0–4.5%</td><td>8.1–8.5%</td><td>Native A2</td></tr>
+                  <tr><td><strong>Gir Cow</strong></td><td>8–15 L</td><td>4.5–5.0%</td><td>8.5–9.0%</td><td>Commercial A2</td></tr>
+                  <tr><td><strong>HF Crossbred</strong></td><td>15–25+ L</td><td>3.5–4.0%</td><td>8.5–8.8%</td><td>Bulk Volume</td></tr>
+                  <tr><td><strong>Murrah Buffalo</strong></td><td>8–15 L</td><td>6.5–7.5%</td><td>9.0–9.5%</td><td>High Fat/SNF</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Live Dairy Shed Microclimate Monitor -->
+      <div id="dairy-monitor-root"></div>
+    </main>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="../scripts/agri-data.js?v=10"></script>
+  <script>
+    window.AgriHelpers.initShell("dairy");
+
+    window.showToast = (msg) => {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      setTimeout(() => t.classList.remove("show"), 2600);
+    };
+
+    const BREED_INFO = {
+      malnad_gidda: { name: "Malnad Gidda (A2)", defaultL: 2.4, fat: "4.3%", snf: "8.3%", fodderKg: 15, defaultPrice: 95 },
+      gir_cow: { name: "Gir Cow (A2)", defaultL: 12.5, fat: "4.7%", snf: "8.8%", fodderKg: 25, defaultPrice: 75 },
+      hf_cross: { name: "HF Crossbred", defaultL: 21.0, fat: "3.8%", snf: "8.6%", fodderKg: 32, defaultPrice: 42 },
+      murrah_buffalo: { name: "Murrah Buffalo", defaultL: 11.8, fat: "7.0%", snf: "9.2%", fodderKg: 30, defaultPrice: 68 }
+    };
+
+    const KEY = "malnad_dairy_herd_v1";
+    const defaultHerd = [
+      { id: "h-1", shed: "Malnad Native A2 Unit", breed: "malnad_gidda", count: 16, litersPerHead: 2.4, price: 95 },
+      { id: "h-2", shed: "Gir & Murrah Milking Wing", breed: "gir_cow", count: 12, litersPerHead: 12.5, price: 75 },
+      { id: "h-3", shed: "HF Commercial Parlor", breed: "hf_cross", count: 14, litersPerHead: 20.5, price: 42 }
+    ];
+
+    function loadHerd() {
+      try {
+        const raw = localStorage.getItem(KEY);
+        if (!raw) {
+          localStorage.setItem(KEY, JSON.stringify(defaultHerd));
+          return defaultHerd;
+        }
+        return JSON.parse(raw);
+      } catch {
+        return defaultHerd;
+      }
+    }
+
+    let herd = loadHerd();
+
+    const breedSel = document.getElementById("d-breed");
+    breedSel.addEventListener("change", () => {
+      const info = BREED_INFO[breedSel.value];
+      document.getElementById("d-liters").value = info.defaultL;
+      document.getElementById("d-price").value = info.defaultPrice;
+    });
+
+    function renderHerd() {
+      const totalAnimals = herd.reduce((s, h) => s + Number(h.count || 0), 0);
+      const totalDailyL = herd.reduce((s, h) => s + Number(h.count) * Number(h.litersPerHead), 0);
+      const dailyRev = herd.reduce((s, h) => s + Number(h.count) * Number(h.litersPerHead) * Number(h.price), 0);
+      const totalFodderKg = herd.reduce((s, h) => s + Number(h.count) * (BREED_INFO[h.breed]?.fodderKg || 25), 0);
+      const napierAcres = (totalFodderKg * 365 / 250000).toFixed(2);
+
+      document.getElementById("dairy-kpis").innerHTML = `
+        <article class="stat-card"><div class="stat-head"><span>Total Milking Herd</span></div><div class="stat-value">${totalAnimals}</div><div class="stat-trend">Across ${herd.length} shed units</div></article>
+        <article class="stat-card"><div class="stat-head"><span>Daily Milk Output</span></div><div class="stat-value">${totalDailyL.toFixed(0)} L</div><div class="stat-trend">${(totalDailyL * 30).toFixed(0)} L / month</div></article>
+        <article class="stat-card"><div class="stat-head"><span>Est. Daily Revenue</span></div><div class="stat-value">₹${Math.round(dailyRev).toLocaleString("en-IN")}</div><div class="stat-trend">A2 + Bulk blend</div></article>
+        <article class="stat-card"><div class="stat-head"><span>Green Fodder Need</span></div><div class="stat-value">${totalFodderKg} kg/d</div><div class="stat-trend">~${napierAcres} ac CO-4 Napier</div></article>
+      `;
+
+      document.getElementById("fodder-advice").innerHTML =
+        `🌾 <strong>CO-4 Super Napier Plan:</strong> ${totalAnimals} cattle/buffalo require <strong>${totalFodderKg} kg/day</strong> green roughage — dedicate <strong>${Math.max(0.5, Number(napierAcres))} acres</strong> of CO-4 Napier + 7-day hydroponic maize trays.`;
+
+      document.getElementById("herd-batch-count").textContent = herd.length;
+      const list = document.getElementById("herd-list");
+      list.innerHTML = "";
+
+      herd.forEach((item) => {
+        const b = BREED_INFO[item.breed] || BREED_INFO.gir_cow;
+        const yieldDay = (item.count * item.litersPerHead).toFixed(1);
+        const div = document.createElement("div");
+        div.className = "herd-card";
+        div.innerHTML = `
+          <div>
+            <div style="font-weight: 800; color: var(--text-primary);">${window.AgriHelpers.escapeHtml(item.shed)}</div>
+            <div style="font-size: 0.8rem; color: var(--text-secondary);">
+              ${b.name} &bull; ${item.count} head &bull; Fat ${b.fat} &bull; SNF ${b.snf}
+            </div>
+          </div>
+          <div style="display: flex; align-items: center; gap: 10px;">
+            <span class="reg-pill" style="background: var(--emerald-100); color: var(--forest-700); padding: 4px 10px; border-radius: 999px; font-size: 0.78rem; font-weight: 700;">${yieldDay} L/day</span>
+            <button type="button" class="danger-btn">Remove</button>
+          </div>
+        `;
+        div.querySelector(".danger-btn").addEventListener("click", () => {
+          herd = herd.filter((x) => x.id !== item.id);
+          localStorage.setItem(KEY, JSON.stringify(herd));
+          renderHerd();
+        });
+        list.appendChild(div);
+      });
+    }
+
+    document.getElementById("herd-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      herd.unshift({
+        id: "h-" + Date.now(),
+        shed: document.getElementById("d-shed").value.trim(),
+        breed: document.getElementById("d-breed").value,
+        count: Number(document.getElementById("d-count").value) || 1,
+        litersPerHead: Number(document.getElementById("d-liters").value) || 5,
+        price: Number(document.getElementById("d-price").value) || 50
+      });
+      localStorage.setItem(KEY, JSON.stringify(herd));
+      document.getElementById("d-shed").value = "";
+      renderHerd();
+      window.showToast("Dairy herd unit added.");
+    });
+
+    renderHerd();
+
+    window.AgriMonitorWidget.mount({
+      containerId: "dairy-monitor-root",
+      landId: "dairy-shed-1",
+      landName: "Malnad Dairy Shed & Fodder Pad",
+      seedMoisture: 74
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Malnad Smart Farms App — Crop &amp; Sensor Monitoring Hub</title>
+  <link rel="stylesheet" href="../styles/agri-style.css?v=8" />
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <div>
+        <a class="brand" href="../dashboard.html">
+          <div class="brand-logo" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0b2217" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z" />
+              <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12" />
+            </svg>
+          </div>
+          <span>Malnad Smart Farms App</span>
+        </a>
+        <div class="sidebar-label">Farm Workspace</div>
+        <nav class="nav-list" id="sidebar-categories" aria-label="Main categories"></nav>
+      </div>
+
+      <div class="sidebar-card">
+        <div class="sidebar-card-title">ESP32 / LoRa Hub</div>
+        <p>Switch between Open Orchards, Polyhouse, Vertical Hydroponics &amp; Dairy Shed nodes.</p>
+        <button type="button" class="logout-btn" id="logout-btn">Sign Out</button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div class="greeting">
+          <h1>📡 Crop &amp; IoT Sensor Monitoring Center</h1>
+          <div class="breadcrumb">
+            <a class="crumb-link" href="../dashboard.html">Smart App Home</a> &rsaquo;
+            <span>Live Telemetry &amp; Weather Hub</span>
+          </div>
+        </div>
+
+        <div class="topbar-actions">
+          <a class="secondary-action" href="crops.html?cat=all">All Crops</a>
+          <div class="user-pill">
+            <div class="avatar" id="user-avatar">DG</div>
+            <div>
+              <div class="user-name" id="user-name">Demo Grower</div>
+              <div class="user-role" id="user-email">you@example.com</div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Zone Selector Tabs -->
+      <div class="option-tabs" id="zone-tabs" role="tablist" aria-label="Select farm zone to monitor">
+        <button type="button" class="option-tab active" data-zone="malnad-areca-1" data-name="Malnad Areca & Pepper Block" data-moist="64">🌴 Areca &amp; Pepper Node</button>
+        <button type="button" class="option-tab" data-zone="polyhouse-bay-1" data-name="Polyhouse Bay #1 (UV Climate)" data-moist="68">🏡 Polyhouse Node</button>
+        <button type="button" class="option-tab" data-zone="vertical-nft-bay-1" data-name="Vertical NFT Facility (Rack 1–6)" data-moist="91">🥬 Vertical Hydroponics Node</button>
+        <button type="button" class="option-tab" data-zone="dairy-shed-1" data-name="Malnad Dairy Shed & Fodder Pad" data-moist="74">🐄 Dairy Shed Node</button>
+      </div>
+
+      <!-- Alert Summary Across Atlas -->
+      <section class="panel" aria-label="Irrigation watch summary">
+        <div class="panel-header">
+          <div>
+            <h2 class="panel-title">💧 Farm-Wide Irrigation &amp; Stress Watch</h2>
+            <p class="section-sub">Crops currently flagged below optimal moisture threshold</p>
+          </div>
+          <a class="secondary-action" href="../dashboard.html">Open Full Telemetry Dashboard &rarr;</a>
+        </div>
+        <div class="subcrop-grid" id="watch-grid"></div>
+      </section>
+
+      <!-- Live Telemetry Widget Mount -->
+      <div id="central-monitor-root"></div>
+    </main>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="../scripts/agri-data.js?v=10"></script>
+  <script>
+    window.AgriHelpers.initShell("monitoring");
+
+    window.showToast = (msg) => {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      setTimeout(() => t.classList.remove("show"), 2600);
+    };
+
+    const watchEntries = window.AgriHelpers.getAllCropEntries().filter((e) => e.crop.status === "attention");
+    const watchGrid = document.getElementById("watch-grid");
+    watchGrid.innerHTML = watchEntries.map(({ cat, subCat, crop }) => `
+      <a class="subcrop-box" href="${window.AgriHelpers.getCropUrl(crop.id)}">
+        <div class="sub-head">
+          <div class="sub-identity">
+            <div class="sub-icon" style="background: ${crop.iconBg}">${crop.icon}</div>
+            <div>
+              <div class="sub-name">${crop.name}</div>
+              <div class="sub-kn">${crop.localName}</div>
+            </div>
+          </div>
+          <span class="sub-status attention">Needs Water</span>
+        </div>
+        <div class="sub-metrics">
+          <div><div class="sub-metric-label">Area</div><div class="sub-metric-val">${crop.area}</div></div>
+          <div><div class="sub-metric-label">Moisture</div><div class="sub-metric-val">${crop.moisture}%</div></div>
+          <div><div class="sub-metric-label">Yield</div><div class="sub-metric-val">${crop.yield}</div></div>
+        </div>
+        <div class="sub-open">
+          <span>${cat.name} &bull; ${subCat.name}</span>
+          <span>Inspect &rarr;</span>
+        </div>
+      </a>
+    `).join("");
+
+    function mountZone(zoneId, zoneName, seedMoist) {
+      window.AgriMonitorWidget.mount({
+        containerId: "central-monitor-root",
+        landId: zoneId,
+        landName: zoneName,
+        seedMoisture: Number(seedMoist)
+      });
+    }
+
+    document.querySelectorAll("#zone-tabs .option-tab").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#zone-tabs .option-tab").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        mountZone(btn.dataset.zone, btn.dataset.name, btn.dataset.moist);
+      });
+    });
+
+    mountZone("malnad-areca-1", "Malnad Areca & Pepper Block", 64);
+  </script>
+</body>
+</html>

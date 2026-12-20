@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Malnad Smart Farms App — Polyhouse &amp; Protected Cultivation</title>
+  <link rel="stylesheet" href="../styles/agri-style.css?v=8" />
+  <style>
+    .poly-banner {
+      position: relative;
+      border-radius: 24px;
+      overflow: hidden;
+      min-height: 270px;
+      display: flex;
+      align-items: flex-end;
+      padding: clamp(22px, 3.5vw, 38px);
+      color: #ffffff;
+      box-shadow: var(--shadow-md);
+      background: #0c2618;
+    }
+
+    .poly-banner img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .poly-banner::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(8, 28, 17, 0.18) 0%, rgba(8, 28, 17, 0.86) 100%);
+    }
+
+    .poly-banner-content {
+      position: relative;
+      z-index: 2;
+      max-width: 680px;
+    }
+
+    .poly-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    .calc-fields {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .calc-field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .calc-field label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+    }
+
+    .calc-field input,
+    .calc-field select {
+      height: 40px;
+      padding: 0 11px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      background: #fbfdfb;
+      font-family: inherit;
+      font-size: 0.88rem;
+    }
+
+    @media (max-width: 1020px) {
+      .poly-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 640px) {
+      .calc-fields { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <div>
+        <a class="brand" href="../dashboard.html">
+          <div class="brand-logo" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0b2217" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z" />
+              <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12" />
+            </svg>
+          </div>
+          <span>Malnad Smart Farms App</span>
+        </a>
+        <div class="sidebar-label">Farm Workspace</div>
+        <nav class="nav-list" id="sidebar-categories" aria-label="Main categories"></nav>
+      </div>
+
+      <div class="sidebar-card">
+        <div class="sidebar-card-title">Protected Cultivation</div>
+        <p>Optimize VPD (kPa), humidity foggers, and fertigation for high-value polyhouse crops.</p>
+        <button type="button" class="logout-btn" id="logout-btn">Sign Out</button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div class="greeting">
+          <h1>🏡 Polyhouse &amp; Protected Cultivation</h1>
+          <div class="breadcrumb">
+            <a class="crumb-link" href="../dashboard.html">Smart App Home</a> &rsaquo;
+            <a class="crumb-link" href="category.html?cat=protected_polyhouse">Polyhouse &amp; Protected</a> &rsaquo;
+            <span>Climate &amp; VPD Console</span>
+          </div>
+        </div>
+
+        <div class="topbar-actions">
+          <a class="secondary-action" href="crops.html?cat=protected_polyhouse">Browse Polyhouse Crops</a>
+          <div class="user-pill">
+            <div class="avatar" id="user-avatar">DG</div>
+            <div>
+              <div class="user-name" id="user-name">Demo Grower</div>
+              <div class="user-role" id="user-email">you@example.com</div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <section class="poly-banner">
+        <img src="../assets/polyhouse-farm.jpg" alt="Inside commercial UV polyhouse with coloured bell peppers and English cucumbers" />
+        <div class="poly-banner-content">
+          <span class="crop-stage-pill">200-Micron UV Film &bull; Insect-Proof 40-Mesh Net</span>
+          <h2 style="font-family: Fraunces, Georgia, serif; font-size: clamp(1.6rem, 2.8vw, 2.3rem); margin-bottom: 6px;">Precision VPD, Fogger &amp; Fertigation Control</h2>
+          <p style="font-size: 0.9rem; color: rgba(255,255,255,0.86);">Calculate live Vapor Pressure Deficit (kPa), plant capacity per m², and target yields for Coloured Capsicum, English Cucumber, Cherry Tomato, and Gerbera.</p>
+        </div>
+      </section>
+
+      <section class="poly-grid">
+        <div class="panel">
+          <div class="panel-header">
+            <h2 class="panel-title">Live VPD &amp; Polyhouse Yield Calculator</h2>
+            <span class="season-tag">Climate Engine</span>
+          </div>
+
+          <div class="calc-fields">
+            <div class="calc-field">
+              <label for="p-crop">Polyhouse Crop</label>
+              <select id="p-crop">
+                <option value="capsicum">Coloured Capsicum (80–100 t/ha)</option>
+                <option value="cucumber">English Cucumber (120–150 t/ha)</option>
+                <option value="cherry">Cherry Tomato (70–90 t/ha)</option>
+                <option value="gerbera">Gerbera Cut Flower (250–300 stems/m²)</option>
+              </select>
+            </div>
+            <div class="calc-field">
+              <label for="p-area">Polyhouse Area (m²)</label>
+              <input type="number" id="p-area" min="100" step="100" value="1000" />
+            </div>
+            <div class="calc-field">
+              <label for="p-temp">Inside Air Temp (&deg;C)</label>
+              <input type="number" id="p-temp" step="0.5" value="27" />
+            </div>
+            <div class="calc-field">
+              <label for="p-rh">Relative Humidity (%)</label>
+              <input type="number" id="p-rh" min="20" max="98" value="65" />
+            </div>
+          </div>
+
+          <div class="stats-grid" style="grid-template-columns: repeat(2, 1fr); margin-top: 16px;" id="poly-results"></div>
+          <div id="poly-advice" class="monitor-advisory" style="margin-top: 14px;"></div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-header">
+            <h2 class="panel-title">Indian Protected Cultivation Standards</h2>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Crop</th>
+                  <th>Day / Night Temp</th>
+                  <th>Target RH</th>
+                  <th>Ideal VPD</th>
+                  <th>Yield (1,000 m²)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>Coloured Capsicum</strong></td><td>25–30 / 18–20&deg;C</td><td>50–70%</td><td>0.8–1.2 kPa</td><td>8–10 t / cycle</td></tr>
+                <tr><td><strong>English Cucumber</strong></td><td>22–28 / 17–19&deg;C</td><td>70–85%</td><td>0.7–1.0 kPa</td><td>12–15 t / yr</td></tr>
+                <tr><td><strong>Cherry Tomato</strong></td><td>22–27 / 16–19&deg;C</td><td>60–70%</td><td>0.8–1.1 kPa</td><td>7–9 t / cycle</td></tr>
+                <tr><td><strong>Gerbera Flower</strong></td><td>22–25 / 12–15&deg;C</td><td>60–75%</td><td>0.8–1.1 kPa</td><td>250k–300k stems</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div style="margin-top: 14px; display: flex; gap: 10px; flex-wrap: wrap;">
+            <a class="primary-action" href="crop-detail.html?id=poly_capsicum">Open Capsicum Guide &rarr;</a>
+            <a class="secondary-action" href="crop-detail.html?id=poly_cucumber">Open Cucumber Guide</a>
+            <a class="secondary-action" href="crop-detail.html?id=gerbera">Open Gerbera Guide</a>
+          </div>
+        </div>
+      </section>
+
+      <div id="poly-monitor-root"></div>
+    </main>
+  </div>
+
+  <script src="../scripts/agri-data.js?v=10"></script>
+  <script>
+    window.AgriHelpers.initShell("polyhouse");
+
+    const POLY_MODELS = {
+      capsicum: { plantsPerSqm: 3.3, unitYield: 9, unitLabel: "tonnes", vpdMin: 0.8, vpdMax: 1.2, dripL: "1.4 L/plant/day" },
+      cucumber: { plantsPerSqm: 2.2, unitYield: 13.5, unitLabel: "tonnes/yr", vpdMin: 0.7, vpdMax: 1.0, dripL: "2.0 L/plant/day" },
+      cherry: { plantsPerSqm: 3.0, unitYield: 8, unitLabel: "tonnes", vpdMin: 0.8, vpdMax: 1.1, dripL: "1.6 L/plant/day" },
+      gerbera: { plantsPerSqm: 6.5, unitYield: 275000, unitLabel: "stems/yr", vpdMin: 0.8, vpdMax: 1.1, dripL: "0.7 L/plant/day" }
+    };
+
+    function calcPoly() {
+      const cropKey = document.getElementById("p-crop").value;
+      const area = Math.max(100, Number(document.getElementById("p-area").value) || 1000);
+      const t = Number(document.getElementById("p-temp").value) || 27;
+      const rh = Math.min(99, Math.max(15, Number(document.getElementById("p-rh").value) || 65));
+
+      // Tetens saturation vapor pressure (kPa) & VPD
+      const svp = 0.6108 * Math.exp((17.27 * t) / (t + 237.3));
+      const vpd = svp * (1 - rh / 100);
+      const m = POLY_MODELS[cropKey];
+      const plants = Math.round(area * m.plantsPerSqm);
+      const estYield = cropKey === "gerbera"
+        ? Math.round((area / 1000) * m.unitYield).toLocaleString("en-IN") + " stems"
+        : ((area / 1000) * m.unitYield).toFixed(1) + " t";
+
+      document.getElementById("poly-results").innerHTML = `
+        <article class="stat-card"><div class="stat-head"><span>Computed VPD</span></div><div class="stat-value">${vpd.toFixed(2)} kPa</div><div class="stat-trend">Ideal ${m.vpdMin}–${m.vpdMax} kPa</div></article>
+        <article class="stat-card"><div class="stat-head"><span>Plant Capacity</span></div><div class="stat-value">${plants.toLocaleString("en-IN")}</div><div class="stat-trend">${m.plantsPerSqm} plants/m²</div></article>
+        <article class="stat-card"><div class="stat-head"><span>Projected Output</span></div><div class="stat-value">${estYield}</div><div class="stat-trend">From ${area} m²</div></article>
+        <article class="stat-card"><div class="stat-head"><span>Drip Requirement</span></div><div class="stat-value" style="font-size: 1.25rem;">${m.dripL}</div><div class="stat-trend">Pulse fertigation</div></article>
+      `;
+
+      const adv = document.getElementById("poly-advice");
+      if (vpd < m.vpdMin) {
+        adv.className = "monitor-advisory warn";
+        adv.textContent = `⚠️ Low VPD (${vpd.toFixed(2)} kPa): High dampness slows Ca uptake & risks fungal mildew. Open side vents & run exhaust fans.`;
+      } else if (vpd > m.vpdMax) {
+        adv.className = "monitor-advisory warn";
+        adv.textContent = `🔥 High VPD (${vpd.toFixed(2)} kPa): Stomata closing / flower drop risk. Activate foggers & cooling pad cycle.`;
+      } else {
+        adv.className = "monitor-advisory";
+        adv.textContent = `✅ Optimal Transpiration VPD (${vpd.toFixed(2)} kPa): Ideal balance between nutrient flow and humidity control.`;
+      }
+    }
+
+    ["p-crop", "p-area", "p-temp", "p-rh"].forEach((id) => {
+      document.getElementById(id).addEventListener("input", calcPoly);
+    });
+    calcPoly();
+
+    window.AgriMonitorWidget.mount({
+      containerId: "poly-monitor-root",
+      landId: "polyhouse-bay-1",
+      landName: "Polyhouse Bay #1 (UV Climate)",
+      seedMoisture: 68
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,4 @@
+agy_*.log
+run_agy_*.sh
+.agent/
+screenshots/

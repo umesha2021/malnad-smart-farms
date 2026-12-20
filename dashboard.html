@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Malnad Smart Farms App — Crop Management</title>
+  <link rel="stylesheet" href="styles/agri-style.css?v=8" />
+</head>
+<body class="agrix-app">
+  <div class="agrix-window">
+    <!-- Top Glass App Header -->
+    <header class="agrix-topbar">
+      <a class="agrix-brand" href="index.html">
+        <div class="agrix-brand-icon" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z" />
+            <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12" />
+          </svg>
+        </div>
+        <span>Malnad Smart Farms App</span>
+      </a>
+
+      <nav class="agrix-nav" aria-label="Application navigation">
+        <a class="agrix-nav-link" href="index.html">Home</a>
+        <a class="agrix-nav-link active" href="dashboard.html">Crop Management</a>
+        <a class="agrix-nav-link" href="app/dairy.html">Dairy Farm</a>
+        <a class="agrix-nav-link" href="app/polyhouse.html">Polyhouse</a>
+        <a class="agrix-nav-link" href="app/hydroponics.html">Vertical &amp; Hydro</a>
+        <a class="agrix-nav-link" href="app/smart-meter.html">Smart Meter</a>
+        <a class="agrix-nav-link" href="app/robotics.html">Robotics</a>
+        <a class="agrix-nav-link" href="app/monitoring.html">Monitoring</a>
+      </nav>
+
+      <div class="agrix-right-tools">
+        <button type="button" class="agrix-icon-btn" id="focus-search-btn" title="Search crops (/)" aria-label="Search crops">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        </button>
+        <a class="agrix-plus-btn" href="app/land-registry.html?crop=all" title="Register New Land & Intercrops">+</a>
+        <button type="button" class="agrix-icon-btn" id="attention-bell-btn" title="Filter crops needing water" aria-label="Irrigation alerts">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+        </button>
+        <div class="agrix-user-pill">
+          <div class="avatar" id="user-avatar">DG</div>
+          <div>
+            <div class="user-name" id="user-name" style="color: #ffffff;">Demo Grower</div>
+            <div class="user-role" id="user-email" style="color: rgba(243,250,245,0.68);">you@example.com</div>
+          </div>
+        </div>
+        <button type="button" class="agrix-icon-btn" id="logout-btn" title="Sign Out" aria-label="Sign Out">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" x2="9" y1="12" y2="12"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Subheader Context -->
+    <div class="agrix-subhead">
+      <div>
+        <div class="agrix-title-row">
+          <h1>Crop Management</h1>
+          <span class="agrix-coords">13.9299&deg; N, 75.5681&deg; E</span>
+        </div>
+        <div class="agrix-meta-row">
+          <span>📍 Malnad Farms, Karnataka</span>
+          <span id="live-clock">📅 Loading date...</span>
+        </div>
+      </div>
+      <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+        <a class="btn-glass-link" href="app/category.html?cat=all" style="height: 38px; padding: 0 14px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.2); background: rgba(255,255,255,0.08); color: #fff; text-decoration: none; font-size: 0.8rem; font-weight: 600; display: inline-flex; align-items: center;">Sub-Categories</a>
+        <a class="btn-glass-link" href="about.html" style="height: 38px; padding: 0 14px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.2); background: rgba(255,255,255,0.08); color: #fff; text-decoration: none; font-size: 0.8rem; font-weight: 600; display: inline-flex; align-items: center;">Company Site</a>
+      </div>
+    </div>
+
+    <!-- 3-Column AgrixAI Glassmorphic Telemetry Bento -->
+    <section class="agrix-bento" aria-label="Crop telemetry overview">
+      <!-- Card 1: Crop Growth Monitoring -->
+      <article class="agrix-card">
+        <div class="agrix-card-head">
+          <h2>🌱 Crop Growth Monitoring</h2>
+          <p>Track crop development across different growth stages</p>
+        </div>
+
+        <div class="agrix-svg-wrap">
+          <svg id="radial-growth-svg" width="184" height="184" viewBox="0 0 200 200" aria-label="Radial growth burst chart"></svg>
+        </div>
+
+        <div class="agrix-mini-grid-4">
+          <div>
+            <div class="agrix-m-lbl">Daily</div>
+            <div class="agrix-m-val">03 <small style="font-size:0.65rem;opacity:.7">CM</small></div>
+            <div class="agrix-m-delta">&uarr; 11.08%</div>
+          </div>
+          <div>
+            <div class="agrix-m-lbl">Monthly</div>
+            <div class="agrix-m-val">36 <small style="font-size:0.65rem;opacity:.7">CM</small></div>
+            <div class="agrix-m-delta">&uarr; 19.06%</div>
+          </div>
+          <div>
+            <div class="agrix-m-lbl">Yearly</div>
+            <div class="agrix-m-val">432 <small style="font-size:0.65rem;opacity:.7">CM</small></div>
+            <div class="agrix-m-delta">&uarr; 26.8%</div>
+          </div>
+          <div>
+            <div class="agrix-m-lbl">All Time</div>
+            <div class="agrix-m-val">930 <small style="font-size:0.65rem;opacity:.7">CM</small></div>
+            <div class="agrix-m-delta">&uarr; 30.8%</div>
+          </div>
+        </div>
+
+        <div class="agrix-list-rows" id="growth-category-rows"></div>
+      </article>
+
+      <!-- Card 2: Crop Harvest Summary -->
+      <article class="agrix-card">
+        <div class="agrix-card-head">
+          <h2>🌾 Crop Harvest Summary</h2>
+          <p>Overview of tracked plots, health &amp; saved farm plans</p>
+        </div>
+
+        <div class="agrix-svg-wrap">
+          <svg id="donut-summary-svg" width="194" height="194" viewBox="0 0 200 200" aria-label="Crop summary donut chart"></svg>
+        </div>
+
+        <div class="agrix-mini-grid-3">
+          <div>
+            <div class="agrix-m-lbl">Optimal Plots</div>
+            <div class="agrix-m-val" id="sum-optimal">0</div>
+          </div>
+          <div>
+            <div class="agrix-m-lbl">Needs Water</div>
+            <div class="agrix-m-val" id="sum-attention" style="color: #f3c66b;">0</div>
+          </div>
+          <div>
+            <div class="agrix-m-lbl">Land Plans</div>
+            <div class="agrix-m-val" id="sum-lands">0</div>
+          </div>
+        </div>
+
+        <div class="agrix-insight-bar">
+          <span>12% yield uplift projected with multi-tier intercropping</span>
+          <span class="agrix-insight-pill">AI Insights</span>
+        </div>
+      </article>
+
+      <!-- Card 3: Field Metrics Overview + Total Crops -->
+      <div class="agrix-right-col">
+        <article class="agrix-card" style="flex: 1;">
+          <div class="agrix-card-head">
+            <h2>🌤️ Field Metrics Overview</h2>
+            <p>Key performance indicators for your fields at a glance</p>
+          </div>
+
+          <div class="agrix-svg-wrap">
+            <svg id="gauge-metrics-svg" width="240" height="136" viewBox="0 0 240 138" aria-label="Field metrics semicircle gauge"></svg>
+          </div>
+
+          <div style="display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; font-size: 0.72rem; color: rgba(243,250,245,0.82);">
+            <span><span style="display:inline-block;width:8px;height:8px;border-radius:2px;background:#8ed84f;margin-right:4px;"></span>Healthy Zones</span>
+            <span><span style="display:inline-block;width:8px;height:8px;border-radius:2px;background:#e8a135;margin-right:4px;"></span>Stressed Zones</span>
+            <span><span style="display:inline-block;width:8px;height:8px;border-radius:2px;background:#e05246;margin-right:4px;"></span>Critical Zones</span>
+          </div>
+
+          <div class="agrix-insight-bar">
+            <span>Optimal drip moisture &amp; pH across active plots</span>
+            <span class="agrix-insight-pill">AI Insights</span>
+          </div>
+        </article>
+
+        <article class="agrix-card" style="gap: 10px;">
+          <div class="agrix-card-head">
+            <h2>🌿 Total Crops</h2>
+          </div>
+          <div class="agrix-progress-track">
+            <div class="agrix-progress-fill" id="total-crops-bar" style="width: 82%;"></div>
+          </div>
+          <div style="display: flex; justify-content: space-between; align-items: baseline; font-size: 0.84rem;">
+            <strong id="total-crops-types" style="font-size: 1.05rem;">40+ Types</strong>
+            <span id="total-crops-delta" style="color: #9ce0b6; font-weight: 600;">4 Categories &bull; 12 Sub-Cats</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Search & Filter Toolbar -->
+    <div class="toolbar">
+      <div class="search-box">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="8" />
+          <path d="m21 21-4.3-4.3" />
+        </svg>
+        <input type="search" id="global-search" class="search-input" placeholder="Press / to search any crop, variety, or Kannada name (e.g. Mango, Ragi, ಮಲ್ಲಿಗೆ)..." />
+      </div>
+
+      <div class="filter-pills" role="group" aria-label="Dashboard view mode">
+        <button type="button" class="filter-btn active" id="view-categories-btn">📦 Categories</button>
+        <button type="button" class="filter-btn" id="view-attention-btn">💧 Needs Water</button>
+        <button type="button" class="filter-btn" id="view-optimal-btn">✅ Optimal Crops</button>
+      </div>
+    </div>
+
+    <!-- Search / Filtered Results Grid -->
+    <section id="search-section" style="display: none;" aria-label="Filtered crops">
+      <div class="section-head">
+        <div>
+          <h2 id="search-heading">Matching Crops</h2>
+          <p class="section-sub">Click any crop box to open its complete dashboard</p>
+        </div>
+      </div>
+      <div class="subcrop-grid" id="search-grid"></div>
+    </section>
+
+    <!-- Main Category Boxes -->
+    <section id="categories-section" aria-label="Crop categories">
+      <div class="section-head">
+        <div>
+          <h2>Select a Crop Category Box</h2>
+          <p class="section-sub">Click any category box to explore sub-categories, agronomic specs, and live field telemetry.</p>
+        </div>
+      </div>
+      <div class="category-grid" id="category-grid"></div>
+    </section>
+  </div>
+
+  <script src="scripts/agri-data.js?v=10"></script>
+  <script>
+    window.AgriHelpers.initShell("home");
+
+    const allEntries = window.AgriHelpers.getAllCropEntries();
+    const summary = window.AgriHelpers.getSummaryStats();
+
+    // Clock in Subheader
+    const updateClock = () => {
+      const now = new Date();
+      const dateStr = now.toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" });
+      const timeStr = now.toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit" });
+      document.getElementById("live-clock").textContent = `📅 ${dateStr}  •  🕒 ${timeStr}`;
+    };
+    updateClock();
+    setInterval(updateClock, 30000);
+
+    // 1) Draw Radial Starburst SVG (Crop Growth Monitoring)
+    (() => {
+      const svg = document.getElementById("radial-growth-svg");
+      const rays = 30;
+      let inner = `<circle cx="100" cy="100" r="24" fill="none" stroke="rgba(212,243,75,0.25)" stroke-width="1.5" />`;
+      for (let i = 0; i < rays; i++) {
+        const angle = (i / rays) * Math.PI * 2 - Math.PI / 2;
+        const r1 = 28;
+        const active = i < 23;
+        const r2 = active ? (74 + ((i * 7) % 16)) : 56;
+        const x1 = 100 + Math.cos(angle) * r1;
+        const y1 = 100 + Math.sin(angle) * r1;
+        const x2 = 100 + Math.cos(angle) * r2;
+        const y2 = 100 + Math.sin(angle) * r2;
+        const color = active ? (i % 3 === 0 ? "#d4f34b" : "#89e059") : "rgba(255,255,255,0.18)";
+        inner += `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="${color}" stroke-width="2.4" stroke-linecap="round" />`;
+      }
+      svg.innerHTML = inner;
+
+      document.getElementById("growth-category-rows").innerHTML = window.AGRI_CATEGORIES.slice(0, 3)
+        .map((cat) => {
+          const count = cat.subCategories.reduce((s, sc) => s + sc.crops.length, 0);
+          return `<div class="agrix-list-row"><span>${cat.icon} ${cat.name.split(" (")[0]}</span><strong>${count} Crops</strong></div>`;
+        })
+        .join("");
+    })();
+
+    // 2) Draw Multi-Segment Donut SVG (Crop Harvest Summary)
+    (() => {
+      const svg = document.getElementById("donut-summary-svg");
+      const r = 70;
+      const circ = 2 * Math.PI * r;
+      const optFrac = summary.optimalCount / Math.max(1, summary.totalCrops);
+      const attnFrac = summary.attentionCount / Math.max(1, summary.totalCrops);
+      const segs = [
+        { frac: optFrac * 0.65, color: "#9ee646" },
+        { frac: optFrac * 0.35, color: "#4aa3ff" },
+        { frac: Math.max(0.14, attnFrac), color: "#eb9a34" },
+        { frac: 0.14, color: "#f3f7f4" }
+      ];
+      const totalFrac = segs.reduce((s, x) => s + x.frac, 0);
+      let offset = 0;
+      let arcs = `<circle cx="100" cy="100" r="${r}" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="16" />`;
+      segs.forEach((seg) => {
+        const norm = (seg.frac / totalFrac) * circ;
+        const dash = Math.max(6, norm - 10);
+        arcs += `<circle cx="100" cy="100" r="${r}" fill="none" stroke="${seg.color}" stroke-width="16" stroke-linecap="round" stroke-dasharray="${dash.toFixed(1)} ${circ.toFixed(1)}" stroke-dashoffset="${(-offset).toFixed(1)}" transform="rotate(-90 100 100)" />`;
+        offset += norm;
+      });
+      arcs += `
+        <text x="100" y="96" fill="#ffffff" font-size="28" font-weight="800" text-anchor="middle">${summary.totalCrops}</text>
+        <text x="100" y="116" fill="rgba(243,250,245,0.7)" font-size="11" font-weight="600" text-anchor="middle">Total Crops</text>
+      `;
+      svg.innerHTML = arcs;
+
+      document.getElementById("sum-optimal").textContent = summary.optimalCount;
+      document.getElementById("sum-attention").textContent = summary.attentionCount;
+      document.getElementById("sum-lands").textContent = summary.registeredLandsCount;
+    })();
+
+    // 3) Draw Semicircle Field Metrics Gauge SVG
+    (() => {
+      const svg = document.getElementById("gauge-metrics-svg");
+      svg.innerHTML = `
+        <path d="M 32 118 A 88 88 0 0 1 118 30" fill="none" stroke="#8ed84f" stroke-width="18" stroke-linecap="round" />
+        <path d="M 124 30 A 88 88 0 0 1 178 52" fill="none" stroke="#e8a135" stroke-width="18" stroke-linecap="round" />
+        <path d="M 184 57 A 88 88 0 0 1 208 118" fill="none" stroke="#f3f7f4" stroke-width="18" stroke-linecap="round" opacity="0.9" />
+        <circle cx="176" cy="50" r="6" fill="#e05246" stroke="#ffffff" stroke-width="2" />
+        <text x="120" y="92" fill="#ffffff" font-size="14" font-weight="700" text-anchor="middle">6.5 pH &bull; 27&deg;C &bull; ${summary.avgMoisture}%</text>
+        <text x="120" y="112" fill="#9ce0b6" font-size="11" font-weight="700" text-anchor="middle">Stable Root Zone</text>
+      `;
+
+      document.getElementById("total-crops-types").textContent = `${summary.totalCrops} Types`;
+      document.getElementById("total-crops-delta").textContent = `${summary.totalCategories} Categories • ${summary.totalSubCategories} Sub-Cats`;
+      const optPct = Math.round((summary.optimalCount / Math.max(1, summary.totalCrops)) * 100);
+      document.getElementById("total-crops-bar").style.width = `${optPct}%`;
+    })();
+
+    // Category Cards
+    const grid = document.getElementById("category-grid");
+    window.AGRI_CATEGORIES.forEach((cat) => {
+      const totalCrops = cat.subCategories.reduce((sum, sc) => sum + sc.crops.length, 0);
+      const subTags = cat.subCategories.map((sc) => `<span class="tag-pill">${sc.icon} ${sc.name}</span>`).join("");
+
+      const card = document.createElement("a");
+      card.className = "box-card";
+      card.href = `category.html?cat=${cat.id}`;
+      card.style.setProperty("--box-accent", cat.accent);
+      card.innerHTML = `
+        <div>
+          <div class="box-top">
+            <div class="box-icon" style="background: ${cat.iconBg}">${cat.icon}</div>
+            <span class="box-badge">${cat.subCategories.length} Sub-Categories &bull; ${totalCrops} Crops</span>
+          </div>
+          <div style="margin-top: 14px;">
+            <div class="box-title">${cat.name}</div>
+            <div class="box-kn">${cat.localName}</div>
+            <div class="box-desc">${cat.desc}</div>
+            <div class="box-tags">${subTags}</div>
+          </div>
+        </div>
+        <div class="box-footer">
+          <span>${cat.totalAcres}</span>
+          <span>Open Sub-Categories &rarr;</span>
+        </div>
+      `;
+      grid.appendChild(card);
+    });
+
+    // Search & Filter Logic
+    const searchInput = document.getElementById("global-search");
+    const searchSection = document.getElementById("search-section");
+    const categoriesSection = document.getElementById("categories-section");
+    const searchGrid = document.getElementById("search-grid");
+    const searchHeading = document.getElementById("search-heading");
+
+    const viewCatBtn = document.getElementById("view-categories-btn");
+    const viewAttnBtn = document.getElementById("view-attention-btn");
+    const viewOptBtn = document.getElementById("view-optimal-btn");
+    let viewMode = "categories";
+
+    function renderCropCards(matches, headingText) {
+      categoriesSection.style.display = "none";
+      searchSection.style.display = "";
+      searchHeading.textContent = headingText;
+      searchGrid.innerHTML = "";
+
+      if (matches.length === 0) {
+        searchGrid.innerHTML = `<div class="agrix-card" style="grid-column: 1 / -1; color: rgba(243,250,245,0.72);">No matching crops found. Try "Mango", "Ragi", "Tomato", "Kharif", or "Cotton".</div>`;
+        return;
+      }
+
+      matches.forEach(({ cat, subCat, crop }) => {
+        const statusLabel = crop.status === "attention" ? "Needs Water" : "Optimal";
+        const box = document.createElement("a");
+        box.className = "subcrop-box";
+        box.href = window.AgriHelpers.getCropUrl(crop.id);
+        box.innerHTML = `
+          <div class="sub-head">
+            <div class="sub-identity">
+              <div class="sub-icon" style="background: ${crop.iconBg}">${crop.icon}</div>
+              <div>
+                <div class="sub-name">${crop.name}</div>
+                <div class="sub-kn">${crop.localName} &bull; <span class="season-tag">${crop.season}</span></div>
+              </div>
+            </div>
+            <span class="sub-status ${crop.status}">${statusLabel}</span>
+          </div>
+          <div class="sub-metrics">
+            <div><div class="sub-metric-label">Area</div><div class="sub-metric-val">${crop.area}</div></div>
+            <div><div class="sub-metric-label">Moisture</div><div class="sub-metric-val">${crop.moisture}%</div></div>
+            <div><div class="sub-metric-label">Yield</div><div class="sub-metric-val">${crop.yield}</div></div>
+          </div>
+          <div class="sub-open">
+            <span>${cat.name} &bull; ${subCat.name}</span>
+            <span>Open &rarr;</span>
+          </div>
+        `;
+        searchGrid.appendChild(box);
+      });
+    }
+
+    function updateDashboardView() {
+      const q = searchInput.value.trim().toLowerCase();
+      viewCatBtn.classList.toggle("active", viewMode === "categories" && !q);
+      viewAttnBtn.classList.toggle("active", viewMode === "attention");
+      viewOptBtn.classList.toggle("active", viewMode === "optimal");
+
+      if (!q && viewMode === "categories") {
+        searchSection.style.display = "none";
+        categoriesSection.style.display = "";
+        return;
+      }
+
+      const matches = allEntries.filter(({ cat, subCat, crop }) => {
+        const matchQuery = !q ||
+          crop.name.toLowerCase().includes(q) ||
+          crop.localName.toLowerCase().includes(q) ||
+          crop.varieties.toLowerCase().includes(q) ||
+          crop.season.toLowerCase().includes(q) ||
+          subCat.name.toLowerCase().includes(q) ||
+          cat.name.toLowerCase().includes(q);
+        const matchStatus =
+          viewMode === "attention" ? crop.status === "attention" :
+          viewMode === "optimal" ? crop.status !== "attention" :
+          true;
+        return matchQuery && matchStatus;
+      });
+
+      const title = q
+        ? `Found ${matches.length} crop${matches.length === 1 ? "" : "s"} for "${searchInput.value.trim()}"`
+        : viewMode === "attention"
+          ? `Crops Needing Water (${matches.length})`
+          : `Optimal Condition Crops (${matches.length})`;
+
+      renderCropCards(matches, title);
+    }
+
+    searchInput.addEventListener("input", updateDashboardView);
+    viewCatBtn.addEventListener("click", () => { viewMode = "categories"; searchInput.value = ""; updateDashboardView(); });
+    viewAttnBtn.addEventListener("click", () => { viewMode = "attention"; updateDashboardView(); });
+    viewOptBtn.addEventListener("click", () => { viewMode = "optimal"; updateDashboardView(); });
+    document.getElementById("focus-search-btn").addEventListener("click", () => searchInput.focus());
+    document.getElementById("attention-bell-btn").addEventListener("click", () => {
+      viewMode = "attention";
+      updateDashboardView();
+      searchSection.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+  </script>
+</body>
+</html>

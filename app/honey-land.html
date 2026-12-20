@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Malnad Smart Farms App — Registered Honey Land Plan</title>
+  <link rel="stylesheet" href="../styles/agri-style.css?v=8" />
+  <style>
+    .honey-hero {
+      background: linear-gradient(135deg, #2d2007 0%, #5c3d0c 55%, #194730 100%);
+      color: #fffaf0;
+      border-radius: var(--radius-lg);
+      padding: 24px 28px;
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 20px;
+      align-items: center;
+      box-shadow: var(--shadow-md);
+    }
+
+    .land-meta-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 14px;
+      padding: 14px;
+    }
+
+    .land-meta-label {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #fde6b8;
+    }
+
+    .land-meta-val {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    .harvest-form {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .harvest-form input {
+      width: 100%;
+      padding: 9px 11px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      font-size: 0.86rem;
+      background: #fbfdfb;
+      outline: none;
+    }
+
+    .log-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 11px 14px;
+      border: 1px solid #ece6d8;
+      background: #fefcf6;
+      border-radius: 12px;
+      font-size: 0.85rem;
+      margin-bottom: 8px;
+    }
+
+    .mini-del {
+      border: none;
+      background: #fdeeee;
+      color: #b42d2d;
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 5px 9px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    @media (max-width: 1080px) {
+      .honey-hero,
+      .two-col {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .harvest-form,
+      .land-meta-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <div>
+        <a class="brand" href="../dashboard.html">
+          <div class="brand-logo" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0b2217" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z" />
+              <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12" />
+            </svg>
+          </div>
+          <span>Malnad Smart Farms App</span>
+        </a>
+        <div class="sidebar-label">Main Categories</div>
+        <nav class="nav-list" id="sidebar-categories" aria-label="Main crop categories"></nav>
+      </div>
+
+      <div class="sidebar-card">
+        <div class="sidebar-card-title">Apiary Plan</div>
+        <p>Species, hive setup, bee water management &amp; honey harvest logs for this registered land.</p>
+        <button type="button" class="logout-btn" id="logout-btn">Sign Out</button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div class="greeting">
+          <h1 id="page-title">🍯 Honey Land Plan</h1>
+          <div class="breadcrumb">
+            <a class="crumb-link" href="../dashboard.html">All Categories</a> &rsaquo;
+            <a class="crumb-link" href="honey.html">Honey / Apiculture</a> &rsaquo;
+            <span id="crumb-owner">Apiary Details</span>
+          </div>
+        </div>
+
+        <div class="topbar-actions">
+          <a class="secondary-action" href="honey.html">&larr; All Honey Lands</a>
+          <div class="user-pill">
+            <div class="avatar" id="user-avatar">DG</div>
+            <div>
+              <div class="user-name" id="user-name">Demo Grower</div>
+              <div class="user-role" id="user-email">you@example.com</div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <section class="honey-hero">
+        <div>
+          <div class="crop-stage-pill" style="background: rgba(255,255,255,0.14); color: #fde6b8;" id="hero-type">Land Type</div>
+          <h2 id="hero-owner">Farmer Name</h2>
+          <p id="hero-location"></p>
+        </div>
+        <div class="land-meta-grid">
+          <div><div class="land-meta-label">Land Area</div><div class="land-meta-val" id="hero-area">-</div></div>
+          <div><div class="land-meta-label">Hive Boxes</div><div class="land-meta-val" id="hero-boxes">-</div></div>
+          <div><div class="land-meta-label">Survey No.</div><div class="land-meta-val" id="hero-survey">-</div></div>
+          <div><div class="land-meta-label">Phone</div><div class="land-meta-val" id="hero-phone">-</div></div>
+        </div>
+      </section>
+
+      <div class="option-tabs" role="tablist" aria-label="Honey land options">
+        <button type="button" class="option-tab active" data-tab-btn="details">📋 Land &amp; Bee Details</button>
+        <button type="button" class="option-tab" data-tab-btn="monitoring">📡 Live Monitoring &amp; Graphs</button>
+        <button type="button" class="option-tab" data-tab-btn="harvest">🍯 Harvest &amp; Colony Log</button>
+        <button type="button" class="option-tab" data-tab-btn="all">👁️ View All</button>
+      </div>
+
+      <div class="tab-panel" data-tab-panel="details">
+        <section class="stats-grid" style="margin-bottom: 18px;">
+          <article class="stat-card">
+            <div class="stat-head"><span>Best Bee Species</span></div>
+            <div class="stat-value" style="font-size: 1.05rem;" id="stat-species">-</div>
+            <div class="stat-trend">Matched to land type</div>
+          </article>
+          <article class="stat-card">
+            <div class="stat-head"><span>Recommended Boxes</span></div>
+            <div class="stat-value" id="stat-rec-boxes">0</div>
+            <div class="stat-trend" id="stat-boxes-sub"></div>
+          </article>
+          <article class="stat-card">
+            <div class="stat-head"><span>Est. Annual Honey</span></div>
+            <div class="stat-value" id="stat-honey">0 kg</div>
+            <div class="stat-trend" id="stat-honey-sub"></div>
+          </article>
+          <article class="stat-card">
+            <div class="stat-head"><span>Pollination Boost</span></div>
+            <div class="stat-value" style="font-size: 1.05rem;" id="stat-boost">-</div>
+            <div class="stat-trend">Crop yield increase</div>
+          </article>
+        </section>
+
+        <section class="panel">
+          <div class="panel-header">
+            <h3 class="panel-title">What Bees Need on This Land Type</h3>
+            <button type="button" class="primary-action" data-open-tab="monitoring">📡 Open Land Data Monitoring (+ Add) &rarr;</button>
+          </div>
+          <div class="agronomy-grid" style="grid-template-columns: 1fr 1fr;" id="needs-grid"></div>
+        </section>
+      </div>
+
+      <div class="tab-panel hidden" data-tab-panel="monitoring">
+        <div id="daily-monitoring-root"></div>
+      </div>
+
+      <div class="tab-panel hidden" data-tab-panel="harvest">
+        <section class="panel">
+          <div class="panel-header">
+            <h3 class="panel-title">Honey Harvest &amp; Colony Log</h3>
+          </div>
+
+          <form id="harvest-form">
+            <div class="harvest-form">
+              <input type="text" id="hl-season" placeholder="Flow Season (e.g. Spring Blossom)" required />
+              <input type="text" id="hl-boxes" placeholder="Boxes Extracted (e.g. 16 boxes)" required />
+              <input type="text" id="hl-kg" placeholder="Honey Yield (e.g. 95 kg)" required />
+              <input type="date" id="hl-date" required />
+            </div>
+            <button type="submit" class="primary-action" style="width: 100%; justify-content: center;">+ Log Honey Harvest</button>
+          </form>
+
+          <div id="harvest-list" style="margin-top: 14px;"></div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="../scripts/agri-data.js?v=10"></script>
+  <script>
+    window.AgriHelpers.initShell("honey");
+
+    const id = window.AgriHelpers.getQueryParam("id");
+    let honeyLands = window.AgriHoneyEngine.loadHoneyLands();
+    let land = honeyLands.find((l) => l.id === id) || honeyLands[0];
+    if (!land) window.location.href = "honey.html";
+
+    if (!Array.isArray(land.harvestLogs)) {
+      land.harvestLogs = [];
+    }
+
+    const plan = window.AgriHoneyEngine.calculatePlan(land.landTypeId, land.area);
+    const lt = plan.landType;
+
+    document.title = `Malnad Smart Farms App — ${land.owner} Honey Plan`;
+    document.getElementById("page-title").textContent = `🍯 ${land.owner} — Honey & Apiculture Plan`;
+    document.getElementById("crumb-owner").textContent = `${land.owner} (${land.surveyNo})`;
+    document.getElementById("hero-type").textContent = lt.name;
+    document.getElementById("hero-owner").textContent = `${land.owner} — ${land.village}`;
+    document.getElementById("hero-location").textContent = `${land.district} • Registered ${land.registeredAt}${land.notes ? " • " + land.notes : ""}`;
+    document.getElementById("hero-area").textContent = land.area;
+    document.getElementById("hero-boxes").textContent = `${land.boxesInstalled} boxes`;
+    document.getElementById("hero-survey").textContent = land.surveyNo;
+    document.getElementById("hero-phone").textContent = land.phone;
+
+    document.getElementById("stat-species").textContent = lt.beeSpecies;
+    document.getElementById("stat-rec-boxes").textContent = `${plan.boxes} Boxes`;
+    document.getElementById("stat-boxes-sub").textContent = `${lt.boxesPerAcre}/ac (${land.boxesInstalled} installed)`;
+    document.getElementById("stat-honey").textContent = `${plan.annualHoneyKg} kg`;
+    document.getElementById("stat-honey-sub").textContent = `~${lt.honeyKgPerBox} kg/box/year`;
+    document.getElementById("stat-boost").textContent = lt.pollinationBoost;
+
+    document.getElementById("needs-grid").innerHTML = [
+      { label: "Nectar & Pollen Flora", val: lt.flora },
+      { label: "Water Setup for Bees", val: lt.waterSetup },
+      { label: "Shade & Ant-Proof Stand", val: lt.shadeSetup },
+      { label: "Seasonal Dearth Care", val: lt.seasonalCare }
+    ].map((x) => `<div class="agro-item"><div class="agro-label">${x.label}</div><div class="agro-val">${x.val}</div></div>`).join("");
+
+    const toast = document.getElementById("toast");
+    let toastTimer;
+    function showToast(msg) {
+      toast.textContent = msg;
+      toast.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove("show"), 2600);
+    }
+
+    function escapeHtml(str) {
+      return String(str || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    }
+
+    function persist() {
+      const idx = honeyLands.findIndex((r) => r.id === land.id);
+      if (idx !== -1) honeyLands[idx] = land;
+      window.AgriHoneyEngine.saveHoneyLands(honeyLands);
+    }
+
+    function renderLogs() {
+      const list = document.getElementById("harvest-list");
+      list.innerHTML = "";
+      if (land.harvestLogs.length === 0) {
+        list.innerHTML = `<p style="color: var(--text-muted); font-size: 0.85rem;">No harvest logged yet. Record one above.</p>`;
+        return;
+      }
+
+      land.harvestLogs.forEach((hl) => {
+        const row = document.createElement("div");
+        row.className = "log-row";
+        row.innerHTML = `
+          <div>
+            <div><strong>${escapeHtml(hl.season)}</strong> &bull; ${escapeHtml(hl.honeyKg)}</div>
+            <div style="font-size: 0.76rem; color: var(--text-muted);">${escapeHtml(hl.boxesHarvested)} &bull; ${escapeHtml(hl.date)}</div>
+          </div>
+          <button type="button" class="mini-del">Remove</button>
+        `;
+        row.querySelector(".mini-del").addEventListener("click", () => {
+          land.harvestLogs = land.harvestLogs.filter((i) => i.id !== hl.id);
+          persist();
+          renderLogs();
+          showToast("Harvest log removed.");
+        });
+        list.appendChild(row);
+      });
+    }
+
+    document.getElementById("hl-date").value = new Date().toISOString().slice(0, 10);
+    document.getElementById("harvest-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const entry = {
+        id: "hl-" + Date.now(),
+        season: document.getElementById("hl-season").value.trim(),
+        boxesHarvested: document.getElementById("hl-boxes").value.trim(),
+        honeyKg: document.getElementById("hl-kg").value.trim(),
+        date: document.getElementById("hl-date").value
+      };
+      land.harvestLogs.unshift(entry);
+      persist();
+      e.target.reset();
+      document.getElementById("hl-date").value = new Date().toISOString().slice(0, 10);
+      renderLogs();
+      showToast(`Logged ${entry.honeyKg} honey harvest!`);
+    });
+
+    renderLogs();
+
+    window.AgriMonitorWidget.mount({
+      containerId: "daily-monitoring-root",
+      landId: land.id,
+      landName: `${land.owner} (Honey • ${land.surveyNo})`,
+      seedMoisture: 65
+    });
+
+    window.AgriHelpers.initLandTabs("details");
+  </script>
+</body>
+</html>

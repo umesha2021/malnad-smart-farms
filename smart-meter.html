@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smart Meter &amp; LoRa Paddy Sensor — Malnad Smart Farms</title>
+  <meta name="description" content="LoRa paddy water level sensor and smart pump meter prototypes built for low-signal Malnad farms by Malnad Smart Farms." />
+  <meta property="og:title" content="Smart Meter & LoRa Paddy Sensor — Malnad Smart Farms" />
+  <meta property="og:description" content="Monitor borewell pumps, solar inverters, drip water flow, and paddy standing water level." />
+  <meta property="og:type" content="website" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f3d2e'/%3E%3Cpath d='M9 24c1-9 6-14 14-16-1 8-6 14-14 16z' fill='%23e0a526'/%3E%3Cpath d='M9 24l9-9' stroke='%230f3d2e' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="styles/company-style.css?v=4" />
+</head>
+<body>
+  <div id="company-navbar"></div>
+
+  <main id="main-content">
+    <section class="hero">
+      <div class="container">
+        <div class="hero-top">
+          <div>
+            <div class="hero-tag">
+              <span class="pulse-dot" aria-hidden="true"></span>
+              <span data-kn="ಲೋರಾ ಸೆನ್ಸಾರ್ ಮತ್ತು ಪಂಪ್ ಮೀಟರ್ • ಪೈಲಟ್ ವಿನ್ಯಾಸ">LoRa Sensor &amp; Pump AMI &bull; Pilot Design</span>
+            </div>
+            <h1 data-kn="ಭತ್ತದ ನೀರಿನ ಸೆನ್ಸಾರ್ ಮತ್ತು ಪಂಪ್‌ಗಳಿಗಾಗಿ ಸ್ಮಾರ್ಟ್ ಮೀಟರ್.">LoRa <em>Paddy Water Sensor</em> &amp; Smart Pump Metering.</h1>
+          </div>
+          <div class="hero-right">
+            <p data-kn="ಬೋರ್‌ವೆಲ್ ಪಂಪ್ ವಿದ್ಯುತ್ ಬಳಕೆ, ನೀರಿನ ಹರಿವು, ಡ್ರೈ-ರನ್ ಎಚ್ಚರಿಕೆ ಮತ್ತು ಭತ್ತದ ಗದ್ದೆಯ ನೀರಿನ ಮಟ್ಟವನ್ನು ಸರಳವಾಗಿ ಗಮನಿಸಿ.">
+              Designed to connect solar pumps, borewells, drip lines, and paddy fields over Sub-GHz RF Mesh / LoRa (865&ndash;868 MHz) where mobile signal is weak.
+            </p>
+            <div class="hero-cta-row">
+              <a class="btn-lime" href="portals/login-smartmeter.html" data-kn="ಸ್ಮಾರ್ಟ್ ಮೀಟರ್ ಪೋರ್ಟಲ್ (ಡೆಮೋ)">Smart Meter Portal (Demo) &rarr;</a>
+              <a class="btn-pill-ghost" href="contact.html?service=LoRa+Paddy+Water+Sensor" data-kn="ಪೈಲಟ್ ಪರೀಕ್ಷೆಗೆ ಸೇರಿ">Join Sensor Pilot</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <img src="assets/smart-meter.jpg" alt="Smart energy and drip water flow meter mounted on a farm post" width="1280" height="720" />
+          <div class="hero-scrim" aria-hidden="true"></div>
+          <div class="hero-float-bottom">
+            <div class="hero-metrics-bar">
+              <div><div class="hm-val">866 MHz</div><div class="hm-lbl" data-kn="ಲೋರಾ / RF ಮೆಶ್">LoRa / Sub-GHz</div></div>
+              <div><div class="hm-val">Solar</div><div class="hm-lbl" data-kn="ಕಡಿಮೆ ವಿದ್ಯುತ್ ಬಳಕೆ">Low-Power Design</div></div>
+              <div><div class="hm-val">Pilot</div><div class="hm-lbl" data-kn="ಪೈಲಟ್ ಹಂತದಲ್ಲಿದೆ">Field Test Stage</div></div>
+            </div>
+            <a class="featured-spotlight" href="portals/login-smartmeter.html">
+              <div style="width: 44px; height: 44px; border-radius: 12px; background: var(--emerald-100); display: grid; place-items: center; font-size: 1.4rem; flex-shrink: 0;" aria-hidden="true">⚡</div>
+              <div>
+                <div style="font-size: 0.76rem; font-weight: 700; color: var(--leaf-dark); text-transform: uppercase;" data-kn="ಡೆಮೋ ಕನ್ಸೋಲ್">Demo Console</div>
+                <div style="font-size: 0.96rem; font-weight: 800; color: var(--forest);" data-kn="ಸ್ಮಾರ್ಟ್ ಮೀಟರ್ ಲಾಗಿನ್">Open Smart Meter &rarr;</div>
+              </div>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div style="margin-bottom: 28px;">
+          <span class="section-eyebrow" data-kn="ತಂತ್ರಜ್ಞಾನದ ವಿವರ">Architecture</span>
+          <h2 class="section-heading" data-kn="ರೈತರ ಪಂಪ್ ಮತ್ತು ಗದ್ದೆಗಾಗಿ ಸರಳ ಸೆನ್ಸಾರ್ ವ್ಯವಸ್ಥೆ">How Our Pump &amp; Field Sensors Work</h2>
+          <p class="section-lead" data-kn="ಕ್ಷೇತ್ರದ ನೋಡ್‌ಗಳಿಂದ ಸರಳ ವೆಬ್ ಡ್ಯಾಶ್‌ಬೋರ್ಡ್‌ಗೆ ತೆರೆದ JSON ಡೇಟಾ.">
+            Built on open hardware ideas (ESP32, LoRa, ultrasonic flow) with clean JSON payloads and no vendor lock-in.
+          </p>
+        </div>
+
+        <div class="grid-3">
+          <article class="card-white">
+            <div class="icon-box" aria-hidden="true">💧</div>
+            <h3 data-kn="ಲೋರಾ ಭತ್ತದ ನೀರಿನ ಸೆನ್ಸಾರ್">LoRa Paddy Water Sensor</h3>
+            <p data-kn="ಗದ್ದೆಯಲ್ಲಿ ನಿಂತ ನೀರಿನ ಆಳ ಮತ್ತು ಮಣ್ಣಿನ ತೇವಾಂಶ ಅಳೆಯಲು ಸೋಲಾರ್ ಚಾಲಿತ ನೋಡ್.">
+              Solar-assisted field node design measuring standing paddy water level and root-zone soil moisture across weak-network valleys.
+            </p>
+          </article>
+          <article class="card-white">
+            <div class="icon-box" aria-hidden="true">📡</div>
+            <h3 data-kn="ಪಂಪ್ ವಿದ್ಯುತ್ ಮತ್ತು ಹರಿವು">Pump Energy &amp; Flow</h3>
+            <p data-kn="ವೋಲ್ಟೇಜ್, ಕರೆಂಟ್ (kWh) ಮತ್ತು ಡ್ರಿಪ್ ನೀರಿನ ಹರಿವು (L/min) ಪರಿಶೀಲಿಸಲು.">
+              Monitors pump voltage, energy (kWh), power factor, and water flow rate (L/min) to spot drops or line leaks early.
+            </p>
+          </article>
+          <article class="card-white">
+            <div class="icon-box" style="background: var(--areca-soft);" aria-hidden="true">🛡️</div>
+            <h3 data-kn="ಡ್ರೈ-ರನ್ ಮತ್ತು ಫೇಸ್ ಎಚ್ಚರಿಕೆ">Dry-Run &amp; Fault Alerts</h3>
+            <p data-kn="ಬೋರ್‌ವೆಲ್ ನೀರು ಖಾಲಿಯಾದರೆ ಅಥವಾ ವೋಲ್ಟೇಜ್ ಸಮಸ್ಯೆ ಇದ್ದರೆ ತಕ್ಷಣ ಎಚ್ಚರಿಕೆ.">
+              Planned dry-run cutoff warnings, phase-fault notifications, and drip-pipe leak checks to protect motors and water.
+            </p>
+          </article>
+        </div>
+
+        <div style="margin-top: 28px; text-align: center;">
+          <a class="btn-lime" href="portals/login-smartmeter.html" data-kn="ಡೆಮೋ ಕನ್ಸೋಲ್ ತೆರೆಯಿರಿ">Open Smart Meter Demo &rarr;</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="company-footer"></div>
+  <script src="scripts/company-ui.js?v=7"></script>
+  <script>
+    window.CompanyUI.mountNavbar("smartmeter");
+    window.CompanyUI.mountFooter();
+  </script>
+</body>
+</html>

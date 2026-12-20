@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Malnad Smart Farms App — Sub-Categories</title>
+  <link rel="stylesheet" href="../styles/agri-style.css?v=8" />
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <div>
+        <a class="brand" href="../dashboard.html">
+          <div class="brand-logo" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0b2217" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z" />
+              <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12" />
+            </svg>
+          </div>
+          <span>Malnad Smart Farms App</span>
+        </a>
+        <div class="sidebar-label">Main Categories</div>
+        <nav class="nav-list" id="sidebar-categories" aria-label="Main crop categories"></nav>
+      </div>
+
+      <div class="sidebar-card">
+        <div class="sidebar-card-title">Sub-Categories</div>
+        <p>Click any Sub-Category Box to open its crops on a dedicated page.</p>
+        <button type="button" class="logout-btn" id="logout-btn">Sign Out</button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div class="greeting">
+          <h1 id="cat-heading">Sub-Categories</h1>
+          <div class="breadcrumb" id="breadcrumb"></div>
+        </div>
+
+        <div class="topbar-actions">
+          <a class="secondary-action" href="../dashboard.html">&larr; All Categories</a>
+          <div class="user-pill">
+            <div class="avatar" id="user-avatar">DG</div>
+            <div>
+              <div class="user-name" id="user-name">Demo Grower</div>
+              <div class="user-role" id="user-email">you@example.com</div>
+            </div>
+          </div>
+          <a class="primary-action" id="open-cat-crops-link" href="crops.html">Open All Crops &rarr;</a>
+        </div>
+      </header>
+
+      <div class="toolbar">
+        <div class="search-box">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8" />
+            <path d="m21 21-4.3-4.3" />
+          </svg>
+          <input type="search" id="subcat-search" class="search-input" placeholder="Search sub-category or crop (e.g. Fruits, Millets, Spices, Mango)..." />
+        </div>
+
+        <div class="filter-pills" id="cat-pills" role="group" aria-label="Filter sub-categories by category"></div>
+      </div>
+
+      <section aria-label="Sub-category boxes">
+        <div class="section-head">
+          <div>
+            <h2 id="subcat-title">Different Sub-Categories</h2>
+            <p class="section-sub" id="subcat-subtitle"></p>
+          </div>
+        </div>
+        <div class="category-grid" id="subcat-grid"></div>
+      </section>
+    </main>
+  </div>
+
+  <script src="../scripts/agri-data.js?v=10"></script>
+  <script>
+    const catParam = window.AgriHelpers.getQueryParam("cat") || "all";
+    let activeFilterCat = catParam === "all" ? "all" : (window.AgriHelpers.getCategory(catParam)?.id || "horticulture");
+
+    window.AgriHelpers.initShell(catParam === "all" ? "all_subcategories" : activeFilterCat);
+
+    const pillsContainer = document.getElementById("cat-pills");
+    const searchInput = document.getElementById("subcat-search");
+    const grid = document.getElementById("subcat-grid");
+
+    function buildPills() {
+      let html = `<button type="button" class="filter-btn ${activeFilterCat === "all" ? "active" : ""}" data-cat="all">All Sub-Categories</button>`;
+      window.AGRI_CATEGORIES.forEach((cat) => {
+        html += `<button type="button" class="filter-btn ${activeFilterCat === cat.id ? "active" : ""}" data-cat="${cat.id}">${cat.icon} ${cat.name.split(" (")[0]}</button>`;
+      });
+      pillsContainer.innerHTML = html;
+
+      pillsContainer.querySelectorAll(".filter-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          activeFilterCat = btn.dataset.cat;
+          buildPills();
+          renderSubCategories();
+        });
+      });
+    }
+
+    function renderSubCategories() {
+      const q = searchInput.value.trim().toLowerCase();
+      const selectedCat = activeFilterCat === "all" ? null : window.AgriHelpers.getCategory(activeFilterCat);
+
+      if (selectedCat) {
+        document.title = `Malnad Smart Farms App — ${selectedCat.name}`;
+        document.getElementById("cat-heading").textContent = `${selectedCat.icon} ${selectedCat.name}`;
+        document.getElementById("breadcrumb").innerHTML = `
+          <a class="crumb-link" href="../dashboard.html">All Categories</a> &rsaquo; <span>${selectedCat.name}</span>
+        `;
+        document.getElementById("open-cat-crops-link").href = `crops.html?cat=${selectedCat.id}&sub=all`;
+        document.getElementById("open-cat-crops-link").innerHTML = `Open All Crops in Category &rarr;`;
+        document.getElementById("subcat-title").textContent = `${selectedCat.name} — Sub-Categories`;
+        document.getElementById("subcat-subtitle").textContent = `${selectedCat.localName} • Click any sub-category box to open its crops`;
+      } else {
+        document.title = "Malnad Smart Farms App — All Sub-Categories";
+        document.getElementById("cat-heading").textContent = "🗂️ All Crop Sub-Categories";
+        document.getElementById("breadcrumb").innerHTML = `
+          <a class="crumb-link" href="../dashboard.html">All Categories</a> &rsaquo; <span>All Sub-Categories</span>
+        `;
+        document.getElementById("open-cat-crops-link").href = "crops.html?cat=all";
+        document.getElementById("open-cat-crops-link").innerHTML = "Open All Crops &rarr;";
+        document.getElementById("subcat-title").textContent = "All Sub-Categories Across Farm";
+        document.getElementById("subcat-subtitle").textContent = "Click any sub-category box to view all crops inside it";
+      }
+
+      const entries = [];
+      window.AGRI_CATEGORIES.forEach((cat) => {
+        if (activeFilterCat !== "all" && cat.id !== activeFilterCat) return;
+        cat.subCategories.forEach((subCat) => {
+          const match = !q ||
+            subCat.name.toLowerCase().includes(q) ||
+            subCat.localName.toLowerCase().includes(q) ||
+            subCat.desc.toLowerCase().includes(q) ||
+            cat.name.toLowerCase().includes(q) ||
+            subCat.crops.some((cr) => cr.name.toLowerCase().includes(q) || cr.localName.toLowerCase().includes(q));
+          if (match) entries.push({ cat, subCat });
+        });
+      });
+
+      grid.innerHTML = "";
+      if (entries.length === 0) {
+        grid.innerHTML = `<div class="panel" style="grid-column: 1 / -1; color: var(--text-muted);">No matching sub-categories found.</div>`;
+        return;
+      }
+
+      entries.forEach(({ cat, subCat }) => {
+        const cropTags = subCat.crops.map((cr) => `<span class="tag-pill">${cr.icon} ${cr.name}</span>`).join("");
+        const box = document.createElement("a");
+        box.className = "box-card";
+        box.href = `crops.html?cat=${cat.id}&sub=${subCat.id}`;
+        box.style.setProperty("--box-accent", subCat.accent);
+        box.innerHTML = `
+          <div>
+            <div class="box-top">
+              <div class="box-icon" style="background: ${subCat.iconBg}">${subCat.icon}</div>
+              <span class="box-badge">${subCat.crops.length} Crops</span>
+            </div>
+            <div style="margin-top: 14px;">
+              <div class="box-title">${subCat.name}</div>
+              <div class="box-kn">${subCat.localName}</div>
+              <div class="box-desc">${subCat.desc}</div>
+              <div class="box-tags">${cropTags}</div>
+            </div>
+          </div>
+          <div class="box-footer">
+            <span>${cat.icon} ${cat.name}</span>
+            <span>Open Crops &rarr;</span>
+          </div>
+        `;
+        grid.appendChild(box);
+      });
+    }
+
+    searchInput.addEventListener("input", renderSubCategories);
+    buildPills();
+    renderSubCategories();
+  </script>
+</body>
+</html>

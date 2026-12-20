@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Malnad Smart Farms App — Crop Dashboard</title>
+  <link rel="stylesheet" href="../styles/agri-style.css?v=8" />
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <div>
+        <a class="brand" href="../dashboard.html">
+          <div class="brand-logo" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0b2217" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z" />
+              <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12" />
+            </svg>
+          </div>
+          <span>Malnad Smart Farms App</span>
+        </a>
+        <div class="sidebar-label">Main Categories</div>
+        <nav class="nav-list" id="sidebar-categories" aria-label="Main crop categories"></nav>
+      </div>
+
+      <div class="sidebar-card">
+        <div class="sidebar-card-title">Complete Crop Profile</div>
+        <p>Includes live moisture telemetry, varieties, soil pH, NPK nutrition, irrigation &amp; pest guide.</p>
+        <button type="button" class="logout-btn" id="logout-btn">Sign Out</button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div class="greeting">
+          <h1 id="detail-heading">Crop Dashboard</h1>
+          <div class="breadcrumb" id="breadcrumb"></div>
+        </div>
+
+        <div class="topbar-actions">
+          <a class="secondary-action" id="back-link" href="crops.html">&larr; Back</a>
+          <div class="user-pill">
+            <div class="avatar" id="user-avatar">DG</div>
+            <div>
+              <div class="user-name" id="user-name">Demo Grower</div>
+              <div class="user-role" id="user-email">you@example.com</div>
+            </div>
+          </div>
+          <a class="secondary-action" id="register-land-link" href="land-registry.html">📋 Register Land &amp; Intercrops</a>
+          <button type="button" class="primary-action" id="irrigate-btn">Run Irrigation Check</button>
+        </div>
+      </header>
+
+      <div class="crop-banner">
+        <div>
+          <div class="crop-stage-pill" id="banner-pill">Category</div>
+          <h2 id="banner-title">Crop Title</h2>
+          <p id="banner-desc"></p>
+        </div>
+        <div class="stage-progress-box">
+          <div class="stage-row">
+            <span id="stage-label">Growth Stage</span>
+            <span id="stage-pct">0%</span>
+          </div>
+          <div class="stage-track">
+            <div class="stage-fill" id="stage-fill" style="width: 0%"></div>
+          </div>
+          <div class="stage-meta" id="stage-meta"></div>
+        </div>
+      </div>
+
+      <div class="stats-grid">
+        <article class="stat-card">
+          <div class="stat-head">
+            <span>Soil Moisture</span>
+            <div class="stat-icon green" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z" />
+              </svg>
+            </div>
+          </div>
+          <div class="stat-value" id="kpi-moisture">0%</div>
+          <div class="stat-trend" id="kpi-moisture-sub"></div>
+        </article>
+
+        <article class="stat-card">
+          <div class="stat-head">
+            <span>Crop Health</span>
+            <div class="stat-icon green" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z" />
+              </svg>
+            </div>
+          </div>
+          <div class="stat-value" id="kpi-health">0%</div>
+          <div class="stat-trend">Canopy NDVI healthy</div>
+        </article>
+
+        <article class="stat-card">
+          <div class="stat-head">
+            <span>Expected Yield</span>
+            <div class="stat-icon gold" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="4" />
+                <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2" />
+              </svg>
+            </div>
+          </div>
+          <div class="stat-value" id="kpi-yield">0 t</div>
+          <div class="stat-trend" id="kpi-yield-sub"></div>
+        </article>
+
+        <article class="stat-card">
+          <div class="stat-head">
+            <span id="kpi-fourth-title">Season &amp; pH</span>
+            <div class="stat-icon gold" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect width="18" height="14" x="3" y="5" rx="2" />
+                <path d="M7 10h10M7 14h6" />
+              </svg>
+            </div>
+          </div>
+          <div class="stat-value" id="kpi-fourth">-</div>
+          <div class="stat-trend" id="kpi-fourth-sub"></div>
+        </article>
+      </div>
+
+      <!-- Complete Agronomic Guide ("All Things" for this crop) -->
+      <section class="panel" aria-label="Complete crop agronomic guide">
+        <div class="panel-header">
+          <h3 class="panel-title" id="guide-title">Complete Crop Guide &amp; Agronomic Specs</h3>
+        </div>
+        <div class="agronomy-grid" id="agronomy-grid"></div>
+      </section>
+
+      <!-- Compatible Intercrops / Multicrops for This Main Crop -->
+      <section class="panel" aria-label="Compatible intercrops">
+        <div class="panel-header">
+          <div>
+            <h3 class="panel-title" id="intercrops-title">Compatible Intercrops / Multicrops</h3>
+            <p class="section-sub">Recommended companion crops you can add when registering land for this main crop</p>
+          </div>
+          <a class="primary-action" id="intercrop-register-btn" href="land-registry.html">Register Land &amp; Add Intercrops &rarr;</a>
+        </div>
+        <div class="agronomy-grid" id="intercrops-grid"></div>
+      </section>
+
+      <div class="workspace-grid">
+        <div class="panel">
+          <div class="panel-header">
+            <h3 class="panel-title" id="table-title">Plot Telemetry</h3>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Plot Name</th>
+                  <th>Variety</th>
+                  <th>Area</th>
+                  <th>Moisture</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="plots-body"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="stack">
+          <div class="panel">
+            <div class="panel-header">
+              <h3 class="panel-title" id="chart-title">7-Day Moisture Trend</h3>
+              <span style="font-size: 0.78rem; color: var(--text-muted); font-weight: 600;">Mon – Sun</span>
+            </div>
+            <svg class="chart-box" id="moisture-chart" viewBox="0 0 360 170" fill="none" xmlns="http://www.w3.org/2000/svg"></svg>
+          </div>
+
+          <div class="panel">
+            <div class="panel-header">
+              <h3 class="panel-title" id="tasks-title">Crop Field Tasks</h3>
+            </div>
+            <div class="task-list" id="task-list"></div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="../scripts/agri-data.js?v=10"></script>
+  <script>
+    const cropId = window.AgriHelpers.getQueryParam("id") || "mango";
+    if (cropId === "arecanut") {
+      window.location.replace("areca.html");
+    }
+    const ctx = window.AgriHelpers.findCropContext(cropId) || {
+      cat: window.AGRI_CATEGORIES[0],
+      subCat: window.AGRI_CATEGORIES[0].subCategories[0],
+      crop: window.AGRI_CATEGORIES[0].subCategories[0].crops[0]
+    };
+
+    const { cat, subCat, crop } = ctx;
+    window.AgriHelpers.initShell(cat.id);
+
+    document.title = `Malnad Smart Farms App — ${crop.name}`;
+    document.getElementById("detail-heading").textContent = `${crop.icon} ${crop.name} Dashboard`;
+    document.getElementById("breadcrumb").innerHTML = `
+      <a class="crumb-link" href="../dashboard.html">All Categories</a> &rsaquo;
+      <a class="crumb-link" href="category.html?cat=${cat.id}">${cat.name}</a> &rsaquo;
+      <a class="crumb-link" href="crops.html?cat=${cat.id}&sub=${subCat.id}">${subCat.name}</a> &rsaquo;
+      <span>${crop.name}</span>
+    `;
+    document.getElementById("back-link").href = `crops.html?cat=${cat.id}&sub=${subCat.id}`;
+    document.getElementById("back-link").innerHTML = `&larr; ${subCat.name}`;
+    document.getElementById("irrigate-btn").textContent = `Irrigate ${crop.name}`;
+
+    document.getElementById("banner-pill").textContent = `${cat.name} • ${subCat.name} • ${crop.area}`;
+    document.getElementById("banner-title").textContent = `${crop.icon} ${crop.name} (${crop.localName})`;
+    document.getElementById("banner-desc").textContent = crop.desc;
+    document.getElementById("stage-label").textContent = `Growth Stage: ${crop.stage}`;
+    document.getElementById("stage-pct").textContent = `${crop.stagePct}%`;
+    document.getElementById("stage-fill").style.width = `${crop.stagePct}%`;
+    document.getElementById("stage-meta").textContent = crop.stageMeta;
+
+    document.getElementById("kpi-moisture").textContent = `${crop.moisture}%`;
+    document.getElementById("kpi-moisture-sub").textContent = crop.status === "attention" ? "Below optimal threshold" : "Ideal root zone";
+    document.getElementById("kpi-health").textContent = crop.health;
+    document.getElementById("kpi-yield").textContent = crop.yield;
+    document.getElementById("kpi-yield-sub").textContent = `From ${crop.area}`;
+    document.getElementById("kpi-fourth-title").textContent = crop.fourthTitle;
+    document.getElementById("kpi-fourth").textContent = crop.fourthVal;
+    document.getElementById("kpi-fourth-sub").textContent = crop.fourthSub;
+
+    // Complete Crop Guide Specs
+    document.getElementById("guide-title").textContent = `${crop.name} (${crop.localName}) — Complete Agronomic Guide`;
+    const specs = [
+      { label: "Season & Duration", val: `${crop.season} • ${crop.duration}` },
+      { label: "Top Varieties / GI", val: crop.varieties },
+      { label: "Ideal Soil & pH", val: `${crop.soil} (pH ${crop.ph})` },
+      { label: "Climate & Rainfall", val: crop.tempRain },
+      { label: "Spacing & Planting", val: crop.spacing },
+      { label: "Fertilizer & NPK", val: crop.npk },
+      { label: "Irrigation Guide", val: crop.irrigation },
+      { label: "Pest & Disease Watch", val: crop.pests }
+    ];
+    document.getElementById("agronomy-grid").innerHTML = specs
+      .map((s) => `<div class="agro-item"><div class="agro-label">${s.label}</div><div class="agro-val">${s.val}</div></div>`)
+      .join("");
+
+    const regHref = `land-registry.html?crop=${crop.id}`;
+    document.getElementById("register-land-link").href = regHref;
+    document.getElementById("intercrop-register-btn").href = regHref;
+    document.getElementById("intercrops-title").textContent = `Main Crop (${crop.name}) — Compatible Intercrops`;
+    const intercrops = window.AgriLandEngine.getIntercropsForCrop(cat.id, subCat.id, crop.id);
+    document.getElementById("intercrops-grid").innerHTML = intercrops
+      .map((ic) => `
+        <div class="agro-item">
+          <div class="agro-label">${ic.name} &bull; ${ic.densityPerAcre} ${ic.unit}/ac</div>
+          <div class="agro-val">${ic.variety}</div>
+          <div style="font-size: 0.78rem; color: var(--text-secondary); margin-top: 4px;">${ic.detail}</div>
+        </div>
+      `)
+      .join("");
+
+    document.getElementById("table-title").textContent = `${crop.name} Plots`;
+    const tbody = document.getElementById("plots-body");
+    crop.plots.forEach((p) => {
+      const tr = document.createElement("tr");
+      const barColor = p.status === "attention" ? "background: #e0a43b;" : "";
+      const badgeText = p.status === "attention" ? "Needs Water" : "Optimal";
+      tr.innerHTML = `
+        <td><strong>${p.plot}</strong></td>
+        <td>${p.variety}</td>
+        <td>${p.area}</td>
+        <td>
+          <span class="progress-bar"><span class="progress-fill" style="width: ${p.moisture}%; ${barColor}"></span></span>${p.moisture}%
+        </td>
+        <td><span class="sub-status ${p.status}">${badgeText}</span></td>
+      `;
+      tbody.appendChild(tr);
+    });
+
+    document.getElementById("chart-title").textContent = `${crop.name} — 7-Day Moisture`;
+    const days = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
+    const bars = crop.chart
+      .map((val, idx) => {
+        const x = 28 + idx * 46;
+        const height = Math.max(18, Math.round((val / 100) * 112));
+        const y = 136 - height;
+        const fill = idx === crop.chart.length - 1 ? subCat.accent : "#2e8b57";
+        const opacity = idx === crop.chart.length - 1 ? "1" : (0.65 + idx * 0.05).toFixed(2);
+        return `
+          <rect x="${x}" y="${y}" width="28" height="${height}" rx="7" fill="${fill}" fill-opacity="${opacity}" />
+          <text x="${x + 14}" y="${y - 6}" fill="#4c6154" font-size="10" font-weight="700" text-anchor="middle">${val}%</text>
+          <text x="${x + 14}" y="156" fill="#758a7d" font-size="11" font-weight="600" text-anchor="middle">${days[idx]}</text>
+        `;
+      })
+      .join("");
+    document.getElementById("moisture-chart").innerHTML =
+      `<line x1="16" y1="136" x2="344" y2="136" stroke="#dde6df" stroke-width="1.5" />${bars}`;
+
+    document.getElementById("tasks-title").textContent = `${crop.name} Field Tasks`;
+    const taskList = document.getElementById("task-list");
+    crop.tasks.forEach((task) => {
+      const label = document.createElement("label");
+      label.className = `task-item${task.done ? " done" : ""}`;
+      label.innerHTML = `
+        <input type="checkbox" ${task.done ? "checked" : ""} />
+        <span class="task-text">${task.text}</span>
+        <span class="task-time">${task.time}</span>
+      `;
+      const checkbox = label.querySelector("input");
+      checkbox.addEventListener("change", () => {
+        task.done = checkbox.checked;
+        label.classList.toggle("done", task.done);
+      });
+      taskList.appendChild(label);
+    });
+
+    const toast = document.getElementById("toast");
+    let toastTimer;
+    document.getElementById("irrigate-btn").addEventListener("click", () => {
+      toast.textContent = `${crop.name} irrigation valve check complete and synced.`;
+      toast.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove("show"), 2600);
+    });
+  </script>
+</body>
+</html>

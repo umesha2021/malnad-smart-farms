@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Malnad Smart Farms App — Areca Land Registration</title>
+  <link rel="stylesheet" href="../styles/agri-style.css?v=8" />
+  <style>
+    .areca-layout {
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 22px;
+      align-items: start;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .form-field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .form-field.full {
+      grid-column: 1 / -1;
+    }
+
+    .form-field label {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+    }
+
+    .form-field input,
+    .form-field select,
+    .form-field textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1.5px solid var(--border);
+      border-radius: 11px;
+      background: #fbfdfb;
+      color: var(--text-primary);
+      font-size: 0.9rem;
+      font-family: inherit;
+      outline: none;
+      transition: border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .form-field input:focus,
+    .form-field select:focus,
+    .form-field textarea:focus {
+      border-color: var(--emerald-500);
+      background: #ffffff;
+      box-shadow: 0 0 0 4px rgba(46, 139, 87, 0.12);
+    }
+
+    .form-actions {
+      display: flex;
+      gap: 10px;
+      margin-top: 16px;
+      flex-wrap: wrap;
+    }
+
+    .registry-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .registry-card {
+      width: 100%;
+      text-align: left;
+      border: 1.5px solid var(--border);
+      background: #fbfdfb;
+      border-radius: 14px;
+      padding: 14px 16px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      transition: border-color 0.16s ease, background 0.16s ease, transform 0.15s ease;
+    }
+
+    .registry-card:hover {
+      border-color: var(--emerald-500);
+      background: #f3faf5;
+      transform: translateY(-1px);
+    }
+
+    .registry-card.active {
+      border-color: var(--forest-700);
+      background: linear-gradient(135deg, #ebf6ef, #fdf8ea);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .reg-owner {
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .reg-meta {
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+      margin-top: 2px;
+    }
+
+    .reg-pill {
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: var(--emerald-100);
+      color: var(--forest-700);
+      white-space: nowrap;
+    }
+
+    /* Clicked Farmer / Land Information Box */
+    .detail-box {
+      margin-top: 16px;
+      border: 1.5px solid rgba(46, 139, 87, 0.25);
+      background: #ffffff;
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .detail-box-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid #ebf1ec;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .detail-box-title {
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: var(--forest-900);
+    }
+
+    .detail-box-sub {
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .info-cell {
+      background: #f7faf8;
+      border: 1px solid #e7efe9;
+      border-radius: 11px;
+      padding: 10px 12px;
+    }
+
+    .info-label {
+      font-size: 0.71rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      font-weight: 700;
+      margin-bottom: 3px;
+    }
+
+    .info-value {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .danger-btn {
+      height: 36px;
+      padding: 0 12px;
+      border: 1px solid #ecc6c6;
+      background: #fdf2f2;
+      color: #b42d2d;
+      border-radius: 9px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .danger-btn:hover {
+      background: #fae2e2;
+    }
+
+    @media (max-width: 1040px) {
+      .areca-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .form-grid,
+      .info-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <div>
+        <a class="brand" href="../dashboard.html">
+          <div class="brand-logo" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0b2217" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z" />
+              <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12" />
+            </svg>
+          </div>
+          <span>Malnad Smart Farms App</span>
+        </a>
+        <div class="sidebar-label">Main Categories</div>
+        <nav class="nav-list" id="sidebar-categories" aria-label="Main crop categories"></nav>
+      </div>
+
+      <div class="sidebar-card">
+        <div class="sidebar-card-title">Areca Land Registry</div>
+        <p>Register Areca (ಅಡಿಕೆ) lands and click any registered owner to view their details.</p>
+        <button type="button" class="logout-btn" id="logout-btn">Sign Out</button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div class="greeting">
+          <h1>🌴 Areca (ಅಡಿಕೆ) Land Registration</h1>
+          <div class="breadcrumb">
+            <a class="crumb-link" href="../dashboard.html">All Categories</a> &rsaquo;
+            <a class="crumb-link" href="category.html?cat=horticulture">Thotagarike Bele</a> &rsaquo;
+            <a class="crumb-link" href="crops.html?cat=horticulture&sub=plantation">Plantation Crops</a> &rsaquo;
+            <span>Areca Land Registry</span>
+          </div>
+        </div>
+
+        <div class="topbar-actions">
+          <a class="secondary-action" href="crops.html?cat=horticulture&sub=plantation">&larr; Plantation Crops</a>
+          <div class="user-pill">
+            <div class="avatar" id="user-avatar">DG</div>
+            <div>
+              <div class="user-name" id="user-name">Demo Grower</div>
+              <div class="user-role" id="user-email">you@example.com</div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <section class="areca-layout">
+        <!-- Left: Register Areca Land Form -->
+        <div class="panel">
+          <div class="panel-header">
+            <h2 class="panel-title" id="form-heading">Register Areca Land</h2>
+          </div>
+
+          <form id="areca-form">
+            <div class="form-grid">
+              <div class="form-field full">
+                <label for="owner-name">Who Registered / Farmer Name *</label>
+                <input type="text" id="owner-name" placeholder="e.g. Mahesh Hegde" required />
+              </div>
+
+              <div class="form-field">
+                <label for="phone">Mobile Number *</label>
+                <input type="tel" id="phone" placeholder="e.g. 9845012345" required />
+              </div>
+
+              <div class="form-field">
+                <label for="survey-no">Survey No. / RTC No. *</label>
+                <input type="text" id="survey-no" placeholder="e.g. Sy. 142/2B" required />
+              </div>
+
+              <div class="form-field">
+                <label for="village">Village / Hobli *</label>
+                <input type="text" id="village" placeholder="e.g. Banavasi" required />
+              </div>
+
+              <div class="form-field">
+                <label for="taluk-district">Taluk &amp; District *</label>
+                <input type="text" id="taluk-district" placeholder="e.g. Sirsi, Uttara Kannada" required />
+              </div>
+
+              <div class="form-field">
+                <label for="land-area">Areca Land Area *</label>
+                <input type="text" id="land-area" placeholder="e.g. 3 Acres 20 Guntas" required />
+              </div>
+
+              <div class="form-field">
+                <label for="variety">Areca Variety</label>
+                <select id="variety">
+                  <option value="Mangala">Mangala</option>
+                  <option value="Sumangala">Sumangala</option>
+                  <option value="Sreemangala">Sreemangala</option>
+                  <option value="Sirsi Local">Sirsi Local</option>
+                  <option value="Mohitnagar">Mohitnagar</option>
+                  <option value="Intercrop (Areca + Pepper)">Intercrop (Areca + Pepper)</option>
+                </select>
+              </div>
+
+              <div class="form-field">
+                <label for="palm-count">Total Palms / Trees</label>
+                <input type="number" id="palm-count" min="1" placeholder="e.g. 1600" />
+              </div>
+
+              <div class="form-field">
+                <label for="irrigation">Water / Irrigation Source</label>
+                <select id="irrigation">
+                  <option value="Borewell Drip">Borewell Drip</option>
+                  <option value="Micro-Sprinkler">Micro-Sprinkler</option>
+                  <option value="Open Well / Kere">Open Well / Kere</option>
+                  <option value="Stream / Canal">Stream / Canal</option>
+                  <option value="Rainfed">Rainfed</option>
+                </select>
+              </div>
+
+              <div class="form-field full">
+                <label for="notes">Land Notes (Optional)</label>
+                <textarea id="notes" rows="2" placeholder="Soil type, intercrop details, or boundary notes..."></textarea>
+              </div>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" class="primary-action" id="save-btn">Register Areca Land</button>
+              <button type="button" class="secondary-action" id="reset-btn">Clear</button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Right: Who Registered + Click to View Only Selected Information -->
+        <div class="panel">
+          <div class="panel-header">
+            <h2 class="panel-title" id="list-heading">Registered Farmers &amp; Lands</h2>
+          </div>
+
+          <div class="search-box" style="max-width: none;">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8" />
+              <path d="m21 21-4.3-4.3" />
+            </svg>
+            <input type="search" id="reg-search" class="search-input" placeholder="Search registered farmer, village, or survey no..." />
+          </div>
+
+          <div class="registry-list" id="registry-list"></div>
+          <p style="margin-top: 12px; font-size: 0.8rem; color: var(--text-muted);">
+            Click any registered land above to open its dedicated page with land requirements, multicrop plan &amp; water management.
+          </p>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="../scripts/agri-data.js?v=10"></script>
+  <script>
+    window.AgriHelpers.initShell("areca");
+
+    const STORAGE_KEY = "verdant_areca_lands_v2";
+    const DEFAULT_RECORDS = [];
+
+    function loadRecords() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(DEFAULT_RECORDS));
+          return [...DEFAULT_RECORDS];
+        }
+        return JSON.parse(raw);
+      } catch {
+        return [...DEFAULT_RECORDS];
+      }
+    }
+
+    function saveRecords(records) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(records));
+    }
+
+    let records = loadRecords();
+
+    const form = document.getElementById("areca-form");
+    const listEl = document.getElementById("registry-list");
+    const searchEl = document.getElementById("reg-search");
+    const toast = document.getElementById("toast");
+    let toastTimer;
+
+    function showToast(msg) {
+      toast.textContent = msg;
+      toast.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove("show"), 2600);
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function renderList() {
+      const q = searchEl.value.trim().toLowerCase();
+      const filtered = records.filter((r) =>
+        !q ||
+        r.owner.toLowerCase().includes(q) ||
+        r.village.toLowerCase().includes(q) ||
+        r.district.toLowerCase().includes(q) ||
+        r.surveyNo.toLowerCase().includes(q)
+      );
+
+      document.getElementById("list-heading").textContent = `Registered Farmers & Lands (${records.length})`;
+      listEl.innerHTML = "";
+
+      if (filtered.length === 0) {
+        listEl.innerHTML = `<p style="color: var(--text-muted); font-size: 0.88rem; padding: 12px 0;">No registered Areca land matches your search.</p>`;
+        return;
+      }
+
+      filtered.forEach((rec) => {
+        const card = document.createElement("a");
+        card.className = "registry-card";
+        card.style.textDecoration = "none";
+        card.href = `areca-land.html?id=${encodeURIComponent(rec.id)}`;
+        card.innerHTML = `
+          <div>
+            <div class="reg-owner">${escapeHtml(rec.owner)}</div>
+            <div class="reg-meta">${escapeHtml(rec.village)}, ${escapeHtml(rec.district)} &bull; ${escapeHtml(rec.surveyNo)}</div>
+          </div>
+          <div style="display: flex; align-items: center; gap: 8px;">
+            <span class="reg-pill">${escapeHtml(rec.area)} &rarr;</span>
+            <button type="button" class="danger-btn" title="Delete entry">Del</button>
+          </div>
+        `;
+        card.querySelector(".danger-btn").addEventListener("click", (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          records = records.filter((r) => r.id !== rec.id);
+          saveRecords(records);
+          renderList();
+          showToast("Registered land entry removed.");
+        });
+        listEl.appendChild(card);
+      });
+    }
+
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const newRec = {
+        id: "rec-" + Date.now(),
+        owner: document.getElementById("owner-name").value.trim(),
+        phone: document.getElementById("phone").value.trim(),
+        surveyNo: document.getElementById("survey-no").value.trim(),
+        village: document.getElementById("village").value.trim(),
+        district: document.getElementById("taluk-district").value.trim(),
+        area: document.getElementById("land-area").value.trim(),
+        variety: document.getElementById("variety").value,
+        palms: document.getElementById("palm-count").value.trim() || "—",
+        irrigation: document.getElementById("irrigation").value,
+        notes: document.getElementById("notes").value.trim(),
+        registeredAt: new Date().toISOString().slice(0, 10)
+      };
+
+      records.unshift(newRec);
+      saveRecords(records);
+      form.reset();
+      renderList();
+      showToast(`Registered ${newRec.owner}'s Areca land! Click it to open land plan.`);
+    });
+
+    document.getElementById("reset-btn").addEventListener("click", () => form.reset());
+    searchEl.addEventListener("input", renderList);
+
+    renderList();
+  </script>
+</body>
+</html>

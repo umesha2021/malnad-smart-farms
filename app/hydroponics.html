@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Malnad Smart Farms App — Vertical Farming &amp; Hydroponics</title>
+  <link rel="stylesheet" href="../styles/agri-style.css?v=8" />
+  <style>
+    .hydro-banner {
+      position: relative;
+      border-radius: 24px;
+      overflow: hidden;
+      min-height: 270px;
+      display: flex;
+      align-items: flex-end;
+      padding: clamp(22px, 3.5vw, 38px);
+      color: #ffffff;
+      box-shadow: var(--shadow-md);
+      background: #082019;
+    }
+
+    .hydro-banner img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .hydro-banner::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(8, 28, 22, 0.16) 0%, rgba(8, 28, 22, 0.88) 100%);
+    }
+
+    .hydro-banner-content {
+      position: relative;
+      z-index: 2;
+      max-width: 700px;
+    }
+
+    .hydro-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    .calc-fields {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .calc-field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .calc-field label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+    }
+
+    .calc-field input,
+    .calc-field select {
+      height: 40px;
+      padding: 0 11px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      background: #fbfdfb;
+      font-family: inherit;
+      font-size: 0.88rem;
+    }
+
+    @media (max-width: 1020px) {
+      .hydro-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 640px) {
+      .calc-fields { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <div>
+        <a class="brand" href="../dashboard.html">
+          <div class="brand-logo" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0b2217" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z" />
+              <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12" />
+            </svg>
+          </div>
+          <span>Malnad Smart Farms App</span>
+        </a>
+        <div class="sidebar-label">Farm Workspace</div>
+        <nav class="nav-list" id="sidebar-categories" aria-label="Main categories"></nav>
+      </div>
+
+      <div class="sidebar-card">
+        <div class="sidebar-card-title">Vertical &amp; NFT Hydro</div>
+        <p>Monitor EC (mS/cm), PPM, pH, Chiller Temp &amp; LED PPFD across multi-tier NFT racks.</p>
+        <button type="button" class="logout-btn" id="logout-btn">Sign Out</button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div class="greeting">
+          <h1>🥬 Vertical Farming &amp; Hydroponics Lab</h1>
+          <div class="breadcrumb">
+            <a class="crumb-link" href="../dashboard.html">Smart App Home</a> &rsaquo;
+            <a class="crumb-link" href="category.html?cat=vertical_hydroponics">Vertical &amp; Hydroponics</a> &rsaquo;
+            <span>NFT / EC / pH Console</span>
+          </div>
+        </div>
+
+        <div class="topbar-actions">
+          <a class="secondary-action" href="crops.html?cat=vertical_hydroponics">Browse Hydro Crops</a>
+          <div class="user-pill">
+            <div class="avatar" id="user-avatar">DG</div>
+            <div>
+              <div class="user-name" id="user-name">Demo Grower</div>
+              <div class="user-role" id="user-email">you@example.com</div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <section class="hydro-banner">
+        <img src="../assets/vertical-hydroponics.jpg" alt="Multi-tier indoor vertical hydroponic NFT facility with lettuce and sweet basil" />
+        <div class="hydro-banner-content">
+          <span class="crop-stage-pill">Soil-Less NFT &amp; Aeroponic Towers &bull; 95% Less Water</span>
+          <h2 style="font-family: Fraunces, Georgia, serif; font-size: clamp(1.6rem, 2.8vw, 2.3rem); margin-bottom: 6px;">Multi-Tier Nutrient Film &amp; EC/pH Precision</h2>
+          <p style="font-size: 0.9rem; color: rgba(255,255,255,0.86);">Size vertical rack capacity, compute live PPM (500 &amp; 700 scale) from EC, and avoid Pythium root-rot &amp; tip-burn across Lettuce, Basil, Microgreens, and Strawberries.</p>
+        </div>
+      </section>
+
+      <section class="hydro-grid">
+        <div class="panel">
+          <div class="panel-header">
+            <h2 class="panel-title">NFT Rack &amp; Nutrient Reservoir Calculator</h2>
+            <span class="season-tag">Hydro Engine</span>
+          </div>
+
+          <div class="calc-fields">
+            <div class="calc-field">
+              <label for="h-crop">Vertical Crop</label>
+              <select id="h-crop">
+                <option value="lettuce">Butterhead / Romaine Lettuce (EC 0.8–1.4)</option>
+                <option value="basil">Genovese Sweet Basil (EC 1.0–1.6)</option>
+                <option value="microgreens">Vertical Tray Microgreens (EC 0.4–0.8)</option>
+                <option value="strawberry">Hydroponic Strawberry Fruiting (EC 1.8–2.4)</option>
+              </select>
+            </div>
+            <div class="calc-field">
+              <label for="h-tiers">Rack Tiers (Levels)</label>
+              <input type="number" id="h-tiers" min="1" max="12" value="6" />
+            </div>
+            <div class="calc-field">
+              <label for="h-sites">Net Pots / Channels per Tier</label>
+              <input type="number" id="h-sites" min="10" step="10" value="120" />
+            </div>
+            <div class="calc-field">
+              <label for="h-ec">Measured Reservoir EC (mS/cm)</label>
+              <input type="number" id="h-ec" step="0.1" min="0.2" max="4.0" value="1.1" />
+            </div>
+            <div class="calc-field">
+              <label for="h-ph">Measured pH</label>
+              <input type="number" id="h-ph" step="0.1" min="4.0" max="8.0" value="5.8" />
+            </div>
+            <div class="calc-field">
+              <label for="h-wtemp">Water Temp (&deg;C)</label>
+              <input type="number" id="h-wtemp" step="0.5" min="12" max="32" value="20" />
+            </div>
+          </div>
+
+          <div class="stats-grid" style="grid-template-columns: repeat(2, 1fr); margin-top: 16px;" id="hydro-results"></div>
+          <div id="hydro-advice" class="monitor-advisory" style="margin-top: 14px;"></div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-header">
+            <h2 class="panel-title">NFT Water Chemistry Reference Table</h2>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Crop</th>
+                  <th>Target pH</th>
+                  <th>EC (mS/cm)</th>
+                  <th>PPM (500)</th>
+                  <th>Cycle</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>Lettuce (NFT)</strong></td><td>5.8 (5.5–6.2)</td><td>0.8 – 1.4</td><td>400 – 700</td><td>30–35 days</td></tr>
+                <tr><td><strong>Sweet Basil</strong></td><td>5.5 (4.5–6.5)</td><td>1.0 – 1.6</td><td>500 – 800</td><td>35–45 days</td></tr>
+                <tr><td><strong>Microgreens</strong></td><td>6.0 (5.5–6.5)</td><td>0.4 – 0.8</td><td>200 – 400</td><td>7–14 days</td></tr>
+                <tr><td><strong>Strawberry (Veg)</strong></td><td>5.8 (5.5–6.2)</td><td>1.2 – 1.6</td><td>600 – 800</td><td>Establishment</td></tr>
+                <tr><td><strong>Strawberry (Fruit)</strong></td><td>5.8 (5.5–6.2)</td><td>1.8 – 2.4</td><td>900 – 1200</td><td>90–120 days</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div style="margin-top: 14px; display: flex; gap: 10px; flex-wrap: wrap;">
+            <a class="primary-action" href="crop-detail.html?id=hydro_lettuce">Open Lettuce Guide &rarr;</a>
+            <a class="secondary-action" href="crop-detail.html?id=hydro_basil">Open Basil Guide</a>
+            <a class="secondary-action" href="crop-detail.html?id=microgreens">Open Microgreens</a>
+          </div>
+        </div>
+      </section>
+
+      <div id="hydro-monitor-root"></div>
+    </main>
+  </div>
+
+  <script src="../scripts/agri-data.js?v=10"></script>
+  <script>
+    window.AgriHelpers.initShell("hydroponics");
+
+    const HYDRO_MODELS = {
+      lettuce: { ecMin: 0.8, ecMax: 1.4, phMin: 5.5, phMax: 6.2, targetPh: 5.8, kgPerSite: 0.18, flow: "1.5 L/min/ch" },
+      basil: { ecMin: 1.0, ecMax: 1.6, phMin: 4.5, phMax: 6.5, targetPh: 5.5, kgPerSite: 0.14, flow: "1.5 L/min/ch" },
+      microgreens: { ecMin: 0.4, ecMax: 0.8, phMin: 5.5, phMax: 6.5, targetPh: 6.0, kgPerSite: 0.12, flow: "Ebb & Flow 2x/d" },
+      strawberry: { ecMin: 1.8, ecMax: 2.4, phMin: 5.5, phMax: 6.2, targetPh: 5.8, kgPerSite: 0.45, flow: "Pulse Drip" }
+    };
+
+    function calcHydro() {
+      const key = document.getElementById("h-crop").value;
+      const tiers = Math.max(1, Number(document.getElementById("h-tiers").value) || 6);
+      const sites = Math.max(10, Number(document.getElementById("h-sites").value) || 120);
+      const ec = Number(document.getElementById("h-ec").value) || 1.1;
+      const ph = Number(document.getElementById("h-ph").value) || 5.8;
+      const wtemp = Number(document.getElementById("h-wtemp").value) || 20;
+
+      const m = HYDRO_MODELS[key];
+      const totalSites = tiers * sites;
+      const estKg = (totalSites * m.kgPerSite).toFixed(1);
+      const ppm500 = Math.round(ec * 500);
+      const ppm700 = Math.round(ec * 700);
+
+      document.getElementById("hydro-results").innerHTML = `
+        <article class="stat-card"><div class="stat-head"><span>Total Plant Sites</span></div><div class="stat-value">${totalSites.toLocaleString("en-IN")}</div><div class="stat-trend">${tiers} tiers &times; ${sites}/tier</div></article>
+        <article class="stat-card"><div class="stat-head"><span>Cycle Harvest</span></div><div class="stat-value">${estKg} kg</div><div class="stat-trend">${m.flow}</div></article>
+        <article class="stat-card"><div class="stat-head"><span>TDS (500 / 700)</span></div><div class="stat-value">${ppm500} ppm</div><div class="stat-trend">700-scale: ${ppm700} ppm</div></article>
+        <article class="stat-card"><div class="stat-head"><span>Target pH / EC</span></div><div class="stat-value">${m.targetPh} pH</div><div class="stat-trend">EC ${m.ecMin}–${m.ecMax} mS/cm</div></article>
+      `;
+
+      const adv = document.getElementById("hydro-advice");
+      const issues = [];
+      if (wtemp > 22) issues.push(`Water temp ${wtemp}°C > 22°C (Pythium / low DO risk — enable chiller)`);
+      if (ec < m.ecMin || ec > m.ecMax) issues.push(`EC ${ec} outside ${m.ecMin}–${m.ecMax} mS/cm`);
+      if (ph < m.phMin || ph > m.phMax) issues.push(`pH ${ph} drifted outside ${m.phMin}–${m.phMax}`);
+
+      if (issues.length) {
+        adv.className = "monitor-advisory warn";
+        adv.textContent = `⚠️ Action Needed: ${issues.join(" • ")}.`;
+      } else {
+        adv.className = "monitor-advisory";
+        adv.textContent = `✅ Reservoir Chemistry Optimal: EC ${ec} mS/cm (${ppm500} ppm), pH ${ph}, Water ${wtemp}°C (high Dissolved Oxygen).`;
+      }
+    }
+
+    ["h-crop", "h-tiers", "h-sites", "h-ec", "h-ph", "h-wtemp"].forEach((id) => {
+      document.getElementById(id).addEventListener("input", calcHydro);
+    });
+    calcHydro();
+
+    window.AgriMonitorWidget.mount({
+      containerId: "hydro-monitor-root",
+      landId: "vertical-nft-bay-1",
+      landName: "Vertical NFT Facility (Rack 1–6)",
+      seedMoisture: 91
+    });
+  </script>
+</body>
+</html>

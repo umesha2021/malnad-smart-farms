@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Malnad Smart Farms App — Crops</title>
+  <link rel="stylesheet" href="../styles/agri-style.css?v=8" />
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <div>
+        <a class="brand" href="../dashboard.html">
+          <div class="brand-logo" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0b2217" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z" />
+              <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12" />
+            </svg>
+          </div>
+          <span>Malnad Smart Farms App</span>
+        </a>
+        <div class="sidebar-label">Main Categories</div>
+        <nav class="nav-list" id="sidebar-categories" aria-label="Main crop categories"></nav>
+      </div>
+
+      <div class="sidebar-card">
+        <div class="sidebar-card-title">Crop Boxes</div>
+        <p>Filter by season or search any crop, then click its box for full agronomic &amp; plot details.</p>
+        <button type="button" class="logout-btn" id="logout-btn">Sign Out</button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div class="greeting">
+          <h1 id="crops-heading">Sub-Crops</h1>
+          <div class="breadcrumb" id="breadcrumb"></div>
+        </div>
+
+        <div class="topbar-actions">
+          <a class="secondary-action" id="back-link" href="../dashboard.html">&larr; Back</a>
+          <div class="user-pill">
+            <div class="avatar" id="user-avatar">DG</div>
+            <div>
+              <div class="user-name" id="user-name">Demo Grower</div>
+              <div class="user-role" id="user-email">you@example.com</div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <div class="toolbar">
+        <div class="search-box">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8" />
+            <path d="m21 21-4.3-4.3" />
+          </svg>
+          <input type="search" id="crop-search" class="search-input" placeholder="Search crop, variety, or Kannada name..." />
+        </div>
+
+        <div class="filter-pills" id="season-pills" role="group" aria-label="Filter by season">
+          <button type="button" class="filter-btn active" data-season="all">All Seasons</button>
+          <button type="button" class="filter-btn" data-season="kharif">Kharif</button>
+          <button type="button" class="filter-btn" data-season="rabi">Rabi</button>
+          <button type="button" class="filter-btn" data-season="zaid">Zaid</button>
+          <button type="button" class="filter-btn" data-season="perennial">Perennial</button>
+        </div>
+      </div>
+
+      <section aria-label="Crop boxes">
+        <div class="section-head">
+          <div>
+            <h2 id="crops-title">Select a Crop Box</h2>
+            <p class="section-sub" id="crops-subtitle"></p>
+          </div>
+        </div>
+        <div class="subcrop-grid" id="crops-grid"></div>
+      </section>
+    </main>
+  </div>
+
+  <script src="../scripts/agri-data.js?v=10"></script>
+  <script>
+    const catParam = window.AgriHelpers.getQueryParam("cat") || "all";
+    const subParam = window.AgriHelpers.getQueryParam("sub") || "all";
+
+    let items = [];
+    if (catParam === "all") {
+      window.AgriHelpers.initShell("all_crops");
+      items = window.AgriHelpers.getAllCropEntries();
+      document.title = "Malnad Smart Farms App — All Crops";
+      document.getElementById("crops-heading").textContent = `🌍 All Crops (${items.length})`;
+      document.getElementById("breadcrumb").innerHTML = `
+        <a class="crumb-link" href="../dashboard.html">All Categories</a> &rsaquo; <span>All Crops</span>
+      `;
+      document.getElementById("back-link").href = "../dashboard.html";
+      document.getElementById("back-link").innerHTML = "&larr; All Categories";
+      document.getElementById("crops-subtitle").textContent = "All crops across every category and sub-category • Click any box to open its full dashboard";
+    } else {
+      const cat = window.AgriHelpers.getCategory(catParam) || window.AGRI_CATEGORIES[0];
+      window.AgriHelpers.initShell(cat.id);
+      const subCat = subParam !== "all" ? window.AgriHelpers.getSubCategory(cat, subParam) : null;
+
+      if (subCat) {
+        items = subCat.crops.map((crop) => ({ cat, subCat, crop }));
+        document.title = `Malnad Smart Farms App — ${subCat.name}`;
+        document.getElementById("crops-heading").textContent = `${subCat.icon} ${subCat.name}`;
+        document.getElementById("breadcrumb").innerHTML = `
+          <a class="crumb-link" href="../dashboard.html">All Categories</a> &rsaquo;
+          <a class="crumb-link" href="category.html?cat=${cat.id}">${cat.name}</a> &rsaquo;
+          <span>${subCat.name}</span>
+        `;
+        document.getElementById("crops-subtitle").textContent = `${subCat.localName} • ${items.length} crops • Click any box to open its dashboard`;
+      } else {
+        cat.subCategories.forEach((sc) => {
+          sc.crops.forEach((crop) => items.push({ cat, subCat: sc, crop }));
+        });
+        document.title = `Malnad Smart Farms App — ${cat.name} Crops`;
+        document.getElementById("crops-heading").textContent = `${cat.icon} All ${cat.name}`;
+        document.getElementById("breadcrumb").innerHTML = `
+          <a class="crumb-link" href="../dashboard.html">All Categories</a> &rsaquo;
+          <a class="crumb-link" href="category.html?cat=${cat.id}">${cat.name}</a> &rsaquo;
+          <span>All Crops</span>
+        `;
+        document.getElementById("crops-subtitle").textContent = `All ${items.length} crops in ${cat.name} • Click any box to open its dashboard`;
+      }
+      document.getElementById("back-link").href = `category.html?cat=${cat.id}`;
+      document.getElementById("back-link").innerHTML = `&larr; ${cat.name}`;
+    }
+
+    let activeSeason = "all";
+    const searchInput = document.getElementById("crop-search");
+    const grid = document.getElementById("crops-grid");
+    const titleEl = document.getElementById("crops-title");
+
+    function renderGrid() {
+      const q = searchInput.value.trim().toLowerCase();
+      const filtered = items.filter(({ cat, subCat, crop }) => {
+        const matchSeason = activeSeason === "all" || crop.season.toLowerCase().includes(activeSeason);
+        const matchQuery = !q ||
+          crop.name.toLowerCase().includes(q) ||
+          crop.localName.toLowerCase().includes(q) ||
+          crop.varieties.toLowerCase().includes(q) ||
+          subCat.name.toLowerCase().includes(q) ||
+          cat.name.toLowerCase().includes(q);
+        return matchSeason && matchQuery;
+      });
+
+      titleEl.textContent = `Select a Crop Box (${filtered.length})`;
+      grid.innerHTML = "";
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div class="panel" style="grid-column: 1 / -1; color: var(--text-muted);">No crops match this search or season filter.</div>`;
+        return;
+      }
+
+      filtered.forEach(({ cat, subCat, crop }) => {
+        const statusLabel = crop.status === "attention" ? "Needs Water" : "Optimal";
+        const box = document.createElement("a");
+        box.className = "subcrop-box";
+        box.href = window.AgriHelpers.getCropUrl(crop.id);
+        box.innerHTML = `
+          <div class="sub-head">
+            <div class="sub-identity">
+              <div class="sub-icon" style="background: ${crop.iconBg}">${crop.icon}</div>
+              <div>
+                <div class="sub-name">${crop.name}</div>
+                <div class="sub-kn">${crop.localName} &bull; <span class="season-tag">${crop.season}</span></div>
+              </div>
+            </div>
+            <span class="sub-status ${crop.status}">${statusLabel}</span>
+          </div>
+
+          <div class="sub-metrics">
+            <div>
+              <div class="sub-metric-label">Area</div>
+              <div class="sub-metric-val">${crop.area}</div>
+            </div>
+            <div>
+              <div class="sub-metric-label">Moisture</div>
+              <div class="sub-metric-val">${crop.moisture}%</div>
+            </div>
+            <div>
+              <div class="sub-metric-label">Yield</div>
+              <div class="sub-metric-val">${crop.yield}</div>
+            </div>
+          </div>
+
+          <div class="sub-open">
+            <span>${subCat.name} &bull; ${crop.duration}</span>
+            <span>Open &rarr;</span>
+          </div>
+        `;
+        grid.appendChild(box);
+      });
+    }
+
+    searchInput.addEventListener("input", renderGrid);
+    document.querySelectorAll("#season-pills .filter-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#season-pills .filter-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeSeason = btn.dataset.season;
+        renderGrid();
+      });
+    });
+
+    renderGrid();
+  </script>
+</body>
+</html>

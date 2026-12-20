@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Malnad Smart Farms App — Areca Land Management</title>
+  <link rel="stylesheet" href="../styles/agri-style.css?v=8" />
+  <style>
+    .land-hero {
+      background: linear-gradient(135deg, var(--forest-950) 0%, var(--forest-800) 65%, var(--forest-700) 100%);
+      color: #f4faf6;
+      border-radius: var(--radius-lg);
+      padding: 24px 28px;
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 20px;
+      align-items: center;
+      box-shadow: var(--shadow-md);
+    }
+
+    .land-hero h2 {
+      font-size: clamp(1.3rem, 2.2vw, 1.7rem);
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .land-hero p {
+      font-size: 0.9rem;
+      color: rgba(244, 250, 246, 0.85);
+    }
+
+    .land-meta-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      background: rgba(255, 255, 255, 0.09);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 14px;
+      padding: 14px;
+    }
+
+    .land-meta-label {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #bfe6cd;
+    }
+
+    .land-meta-val {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    .req-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .req-card {
+      background: #f8fbf9;
+      border: 1px solid #e4ede6;
+      border-radius: 14px;
+      padding: 14px 16px;
+    }
+
+    .req-title {
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--emerald-500);
+      margin-bottom: 5px;
+    }
+
+    .req-main {
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 4px;
+    }
+
+    .req-desc {
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+      line-height: 1.45;
+    }
+
+    .multicrop-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .mc-card {
+      border: 1.5px solid var(--border);
+      background: #fbfdfb;
+      border-radius: 14px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      transition: border-color 0.16s ease, background 0.16s ease;
+    }
+
+    .mc-card.added {
+      border-color: var(--emerald-500);
+      background: linear-gradient(145deg, #edf7f0, #ffffff);
+    }
+
+    .mc-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .mc-title {
+      font-size: 0.94rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .mc-sub {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .mc-detail {
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+    }
+
+    .mc-btn {
+      height: 34px;
+      border-radius: 9px;
+      border: 1.5px solid var(--emerald-500);
+      background: #ffffff;
+      color: var(--forest-700);
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .mc-card.added .mc-btn {
+      background: var(--emerald-500);
+      color: #ffffff;
+    }
+
+    .water-form {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 12px;
+      margin-bottom: 16px;
+    }
+
+    .water-form input,
+    .water-form select {
+      width: 100%;
+      padding: 9px 11px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      font-size: 0.86rem;
+      background: #fbfdfb;
+      outline: none;
+    }
+
+    .water-form input:focus,
+    .water-form select:focus {
+      border-color: var(--emerald-500);
+      background: #ffffff;
+    }
+
+    .water-log-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .water-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 11px 14px;
+      border: 1px solid #e6eee8;
+      background: #f9fcfa;
+      border-radius: 12px;
+      font-size: 0.84rem;
+    }
+
+    .water-row-sub {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+    }
+
+    .mini-del {
+      border: none;
+      background: #fdeeee;
+      color: #b42d2d;
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 5px 9px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    @media (max-width: 1120px) {
+      .land-hero,
+      .two-col {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .req-grid,
+      .multicrop-list,
+      .water-form,
+      .land-meta-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <div>
+        <a class="brand" href="../dashboard.html">
+          <div class="brand-logo" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0b2217" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z" />
+              <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12" />
+            </svg>
+          </div>
+          <span>Malnad Smart Farms App</span>
+        </a>
+        <div class="sidebar-label">Main Categories</div>
+        <nav class="nav-list" id="sidebar-categories" aria-label="Main crop categories"></nav>
+      </div>
+
+      <div class="sidebar-card">
+        <div class="sidebar-card-title">Registered Land View</div>
+        <p>Managing land requirements, multicrops, and water schedules for this Areca estate.</p>
+        <button type="button" class="logout-btn" id="logout-btn">Sign Out</button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div class="greeting">
+          <h1 id="page-title">🌴 Areca Land Plan</h1>
+          <div class="breadcrumb">
+            <a class="crumb-link" href="../dashboard.html">All Categories</a> &rsaquo;
+            <a class="crumb-link" href="areca.html">Areca Land Registry</a> &rsaquo;
+            <span id="crumb-owner">Land Details</span>
+          </div>
+        </div>
+
+        <div class="topbar-actions">
+          <a class="secondary-action" href="areca.html">&larr; All Registered Lands</a>
+          <div class="user-pill">
+            <div class="avatar" id="user-avatar">DG</div>
+            <div>
+              <div class="user-name" id="user-name">Demo Grower</div>
+              <div class="user-role" id="user-email">you@example.com</div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Registered Farmer & Land Header -->
+      <section class="land-hero" aria-label="Registered land summary">
+        <div>
+          <div class="crop-stage-pill" id="hero-survey">Survey No.</div>
+          <h2 id="hero-owner">Farmer Name</h2>
+          <p id="hero-location">Village, District • Variety • Registered Date</p>
+        </div>
+        <div class="land-meta-grid">
+          <div>
+            <div class="land-meta-label">Land Area</div>
+            <div class="land-meta-val" id="hero-area">-</div>
+          </div>
+          <div>
+            <div class="land-meta-label">Total Palms</div>
+            <div class="land-meta-val" id="hero-palms">-</div>
+          </div>
+          <div>
+            <div class="land-meta-label">Water Source</div>
+            <div class="land-meta-val" id="hero-water">-</div>
+          </div>
+          <div>
+            <div class="land-meta-label">Phone</div>
+            <div class="land-meta-val" id="hero-phone">-</div>
+          </div>
+        </div>
+      </section>
+
+      <div class="option-tabs" role="tablist" aria-label="Areca land options">
+        <button type="button" class="option-tab active" data-tab-btn="details">📋 Land Details &amp; Requirements</button>
+        <button type="button" class="option-tab" data-tab-btn="monitoring">📡 Live Monitoring &amp; Graphs</button>
+        <button type="button" class="option-tab" data-tab-btn="intercrops">🌱 Multicrops / Intercrops</button>
+        <button type="button" class="option-tab" data-tab-btn="water">💧 Water Management</button>
+        <button type="button" class="option-tab" data-tab-btn="all">👁️ View All</button>
+      </div>
+
+      <div class="tab-panel" data-tab-panel="details">
+        <section class="panel" style="margin-bottom: 18px;" aria-label="Registered land and owner view">
+          <div class="panel-header">
+            <h3 class="panel-title">Registered Owner &amp; Land Information</h3>
+            <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+              <button type="button" class="secondary-action" data-open-tab="all">👁️ View All Sections</button>
+              <button type="button" class="primary-action" data-open-tab="monitoring">📡 Live Monitoring &amp; Graphs &rarr;</button>
+            </div>
+          </div>
+          <div class="agronomy-grid" id="owner-info-grid"></div>
+        </section>
+
+        <section class="stats-grid" style="margin-bottom: 18px;" aria-label="Real land resource requirements">
+          <article class="stat-card">
+            <div class="stat-head"><span>Daily Water Need (Summer)</span></div>
+            <div class="stat-value" id="stat-water">-</div>
+            <div class="stat-trend" id="stat-water-sub">20 L/palm/day (CPCRI std)</div>
+          </article>
+          <article class="stat-card">
+            <div class="stat-head"><span>Annual Organic FYM</span></div>
+            <div class="stat-value" id="stat-fym">-</div>
+            <div class="stat-trend">12 kg compost / palm / year</div>
+          </article>
+          <article class="stat-card">
+            <div class="stat-head"><span>Annual NPK Fertilizers</span></div>
+            <div class="stat-value" id="stat-npk">-</div>
+            <div class="stat-trend">100:40:140 g N:P:K / palm</div>
+          </article>
+          <article class="stat-card">
+            <div class="stat-head"><span>Est. Dry Chali Yield</span></div>
+            <div class="stat-value" id="stat-yield">-</div>
+            <div class="stat-trend" id="stat-yield-sub">Plus active multicrops</div>
+          </article>
+        </section>
+
+        <section class="panel" aria-label="What this land needs">
+          <div class="panel-header">
+            <h3 class="panel-title">What This Land Needs (Real ICAR-CPCRI Plan)</h3>
+            <button type="button" class="primary-action" data-open-tab="monitoring">📡 Open Land Data Monitoring (+ Add) &rarr;</button>
+          </div>
+          <div class="req-grid" id="req-grid"></div>
+        </section>
+      </div>
+
+      <div class="tab-panel hidden" data-tab-panel="monitoring">
+        <div id="daily-monitoring-root"></div>
+      </div>
+
+      <div class="tab-panel hidden" data-tab-panel="intercrops">
+        <section class="panel" aria-label="Land multicrop planner">
+          <div class="panel-header">
+            <div>
+              <h3 class="panel-title">Land Multicrop / Intercrop Plan</h3>
+              <p class="section-sub" id="mc-summary">Add compatible crops under your Areca shade canopy</p>
+            </div>
+          </div>
+          <div class="multicrop-list" id="multicrop-list"></div>
+        </section>
+      </div>
+
+      <div class="tab-panel hidden" data-tab-panel="water">
+        <section class="panel" aria-label="Water management">
+          <div class="panel-header">
+            <div>
+              <h3 class="panel-title">Water Management &amp; Irrigation Schedule</h3>
+              <p class="section-sub" id="water-advice">Real seasonal schedule + zone pump log for this land</p>
+            </div>
+          </div>
+
+          <div class="req-grid" style="margin-bottom: 16px;" id="water-seasons"></div>
+
+          <form id="water-form">
+            <div class="water-form">
+              <input type="text" id="w-zone" placeholder="Zone / Plot (e.g. Block A North)" required />
+              <select id="w-method">
+                <option value="Micro-Sprinkler">Micro-Sprinkler (20 L/palm)</option>
+                <option value="Inline Drip">Inline Drip (2 drippers/palm)</option>
+                <option value="Basin Flood">Basin Irrigation</option>
+                <option value="Fertigation">Drip + Liquid NPK</option>
+              </select>
+              <input type="text" id="w-duration" placeholder="Duration / Litres (e.g. 45 mins • 18,000 L)" required />
+              <select id="w-slot">
+                <option value="Morning 06:00 AM">Morning 06:00 AM</option>
+                <option value="Evening 05:30 PM">Evening 05:30 PM</option>
+                <option value="Alternate Days">Alternate Days</option>
+                <option value="Every 3 Days">Every 3 Days</option>
+              </select>
+            </div>
+            <button type="submit" class="primary-action" style="width: 100%; justify-content: center;">+ Add Water Schedule / Log</button>
+          </form>
+
+          <div class="water-log-list" id="water-log-list" style="margin-top: 16px;"></div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="../scripts/agri-data.js?v=10"></script>
+  <script>
+    window.AgriHelpers.initShell("areca");
+
+    const STORAGE_KEY = "verdant_areca_lands_v2";
+    const MULTICROP_CATALOG = [
+      {
+        id: "pepper",
+        name: "Black Pepper (ಕರಿಮೆಣಸು)",
+        variety: "Panniyur-1 / Karimunda",
+        densityPerAcre: 550,
+        unit: "vines",
+        yieldPerUnitKg: 1.5,
+        detail: "Trained directly on bearing Areca palms (1 vine/palm). Adds 1.2–1.8 kg dry pepper/vine."
+      },
+      {
+        id: "banana",
+        name: "Banana (ಬಾಳೆ)",
+        variety: "Yelakki / Grand Naine",
+        densityPerAcre: 200,
+        unit: "plants",
+        yieldPerUnitKg: 16,
+        detail: "Inter-row spacing provides quick cash flow & natural shade in young gardens."
+      },
+      {
+        id: "cocoa",
+        name: "Cocoa (ಕೋಕೋ)",
+        variety: "VTLCC-1 / Forastero",
+        densityPerAcre: 220,
+        unit: "trees",
+        yieldPerUnitKg: 2.2,
+        detail: "Planted in alternate inter-rows (3m × 5.4m). Thrives in 50% Areca canopy shade."
+      },
+      {
+        id: "cardamom",
+        name: "Small Cardamom (ಏಲಕ್ಕಿ)",
+        variety: "Coorg Green / ICRI-2",
+        densityPerAcre: 400,
+        unit: "clumps",
+        yieldPerUnitKg: 0.45,
+        detail: "Best for humid Malnad/Uttara Kannada gardens with cool micro-sprinkler mist."
+      },
+      {
+        id: "turmeric_ginger",
+        name: "Turmeric / Ginger (ಅರಿಶಿನ/ಶುಂಠಿ)",
+        variety: "Prathibha / Varada",
+        densityPerAcre: 1,
+        unit: "ac beds",
+        yieldPerUnitKg: 4200,
+        detail: "Raised inter-row beds utilize filtered sunlight efficiently without hurting palm roots."
+      },
+      {
+        id: "pineapple",
+        name: "Pineapple (ಅನಾನಸ್)",
+        variety: "Kew / Mauritius",
+        densityPerAcre: 1400,
+        unit: "suckers",
+        yieldPerUnitKg: 1.3,
+        detail: "Paired rows in interspaces reduce soil erosion on slopes and suppress weeds."
+      }
+    ];
+
+    function parseAcres(areaStr) {
+      const s = String(areaStr || "").toLowerCase();
+      let acres = 0;
+      const acMatch = s.match(/([\d.]+)\s*(ac|acre|acres)?/);
+      if (acMatch) acres = parseFloat(acMatch[1]) || 0;
+      const guntaMatch = s.match(/([\d.]+)\s*(gunta|guntas|g)/);
+      if (guntaMatch && s.includes("acre")) {
+        acres += (parseFloat(guntaMatch[1]) || 0) / 40;
+      }
+      return Math.max(0.25, acres || 2.0);
+    }
+
+    function parsePalms(palmStr, acres) {
+      const num = parseInt(String(palmStr || "").replace(/[^\d]/g, ""), 10);
+      return num > 0 ? num : Math.round(acres * 550);
+    }
+
+    function loadRecords() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+      } catch {
+        return [];
+      }
+    }
+
+    function saveRecords(records) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(records));
+    }
+
+    const landId = window.AgriHelpers.getQueryParam("id");
+    let records = loadRecords();
+    let land = records.find((r) => r.id === landId) || records[0];
+
+    if (!land) {
+      window.location.href = "areca.html";
+    }
+
+    // Ensure per-land multicrops & water logs exist with realistic defaults
+    if (!Array.isArray(land.multicrops)) {
+      land.multicrops = [];
+    }
+    if (!Array.isArray(land.waterLogs)) {
+      land.waterLogs = [];
+      saveRecords(records);
+    }
+
+    const acres = parseAcres(land.area);
+    const palms = parsePalms(land.palms, acres);
+    const dailyWaterL = palms * 20; // ICAR-CPCRI summer std: ~20 L/palm/day
+    const annualFymTon = ((palms * 12) / 1000).toFixed(1);
+    const ureaKg = Math.round(palms * 0.22); // 100g N ≈ 220g Urea
+    const sspKg = Math.round(palms * 0.25);  // 40g P2O5 ≈ 250g SSP
+    const mopKg = Math.round(palms * 0.235); // 140g K2O ≈ 235g MOP
+    const dryChaliKg = Math.round(palms * 1.9); // ~1.8–2.0 kg dry supari/palm/yr
+
+    // Populate Header & KPIs
+    document.title = `Malnad Smart Farms App — ${land.owner}'s Areca Land`;
+    document.getElementById("page-title").textContent = `🌴 ${land.owner} — Areca Land Plan`;
+    document.getElementById("crumb-owner").textContent = `${land.owner} (${land.surveyNo})`;
+    document.getElementById("hero-survey").textContent = `${land.surveyNo} • ${land.variety}`;
+    document.getElementById("hero-owner").textContent = `${land.owner} — ${land.village}`;
+    document.getElementById("hero-location").textContent = `${land.district} • Registered ${land.registeredAt}${land.notes ? " • " + land.notes : ""}`;
+    document.getElementById("hero-area").textContent = land.area;
+    document.getElementById("hero-palms").textContent = `${palms.toLocaleString()} palms`;
+    document.getElementById("hero-water").textContent = land.irrigation;
+    document.getElementById("hero-phone").textContent = land.phone;
+
+    window.AgriHelpers.renderRegisteredInfoGrid("owner-info-grid", [
+      { label: "Registered By (Owner)", val: land.owner },
+      { label: "Mobile Number", val: land.phone },
+      { label: "Survey / RTC No.", val: land.surveyNo },
+      { label: "Village / Hobli", val: land.village },
+      { label: "Taluk & District", val: land.district },
+      { label: "Areca Land Area", val: land.area },
+      { label: "Areca Variety", val: land.variety },
+      { label: "Palms & Water Source", val: `${palms.toLocaleString()} palms • ${land.irrigation}` }
+    ]);
+
+    document.getElementById("stat-water").textContent = `${dailyWaterL.toLocaleString()} L`;
+    document.getElementById("stat-water-sub").textContent = `For ${palms.toLocaleString()} palms in summer`;
+    document.getElementById("stat-fym").textContent = `${annualFymTon} Tons`;
+    document.getElementById("stat-npk").textContent = `${ureaKg + sspKg + mopKg} kg`;
+    document.getElementById("stat-yield").textContent = `${(dryChaliKg / 1000).toFixed(2)} t`;
+    document.getElementById("stat-yield-sub").textContent = `~${dryChaliKg.toLocaleString()} kg dry supari/yr`;
+
+    // What This Land Needs (Real Agronomic Specs)
+    const requirements = [
+      {
+        title: "Spacing & Palm Capacity",
+        main: `2.7m × 2.7m (${palms.toLocaleString()} Palms)`,
+        desc: `For ${acres.toFixed(2)} acres, standard spacing holds ~550 palms/acre. Maintain 5–8% spare seedlings for gap-filling.`
+      },
+      {
+        title: "Exact Fertilizer Split (2×/yr)",
+        main: `${ureaKg} kg Urea • ${sspKg} kg SSP • ${mopKg} kg MOP`,
+        desc: `Apply 50% in May–June (pre-monsoon) and 50% in Sept–Oct along with ${annualFymTon} t FYM/compost in palm basins.`
+      },
+      {
+        title: "Koleroga (Mahali) Protection",
+        main: `1% Bordeaux Mixture (${Math.round(palms * 1.5).toLocaleString()} L)`,
+        desc: `Spray bunches twice: late May (pre-monsoon) and 40 days later. Add 2 kg neem cake/palm against root grub.`
+      },
+      {
+        title: "Monsoon Drainage Channels",
+        main: `${Math.round(acres * 420)} m Trenching`,
+        desc: `Cut 60–75 cm deep drainage channels every 2 palm rows before June rains to prevent waterlogging and yellow leaf.`
+      },
+      {
+        title: "Irrigation Hardware Required",
+        main: `${palms.toLocaleString()} Micro-Sprinklers / ${palms * 2} Drippers`,
+        desc: `Requires 16 mm lateral lines (${Math.round(acres * 1450)} m) + 1× main filter + 1× solenoid valve for automated watering.`
+      },
+      {
+        title: "IoT Sensor Kit Required",
+        main: `1× ESP32/LoRa + 1× DHT22 + ${Math.max(2, Math.ceil(acres))} Soil Probes`,
+        desc: `Air Temp & Humidity sensor (DHT22/BME280), capacitive soil moisture probes at 30 cm root depth, and tipping-bucket rain gauge.`
+      }
+    ];
+    document.getElementById("req-grid").innerHTML = requirements
+      .map((r) => `<div class="req-card"><div class="req-title">${r.title}</div><div class="req-main">${r.main}</div><div class="req-desc">${r.desc}</div></div>`)
+      .join("");
+
+    // Water Seasonal Schedule Cards
+    const waterSeasons = [
+      {
+        title: "Summer (Feb – May)",
+        main: `${dailyWaterL.toLocaleString()} L / day`,
+        desc: `Run ${land.irrigation} 20 L/palm/day (or 40 L every 2 days) + husk mulch around basins.`
+      },
+      {
+        title: "Post-Monsoon (Oct – Jan)",
+        main: `${Math.round(palms * 14).toLocaleString()} L / day`,
+        desc: `Irrigate every 3–4 days. Ideal window for liquid bio-fertilizer & potash fertigation.`
+      }
+    ];
+    document.getElementById("water-seasons").innerHTML = waterSeasons
+      .map((w) => `<div class="req-card"><div class="req-title">${w.title}</div><div class="req-main">${w.main}</div><div class="req-desc">${w.desc}</div></div>`)
+      .join("");
+
+    const toast = document.getElementById("toast");
+    let toastTimer;
+    function showToast(msg) {
+      toast.textContent = msg;
+      toast.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove("show"), 2600);
+    }
+
+    function persistLand() {
+      const idx = records.findIndex((r) => r.id === land.id);
+      if (idx !== -1) records[idx] = land;
+      saveRecords(records);
+    }
+
+    function renderMulticrops() {
+      const container = document.getElementById("multicrop-list");
+      container.innerHTML = "";
+      document.getElementById("mc-summary").textContent =
+        `${land.multicrops.length} active multicrops on ${land.area} (${land.owner})`;
+
+      MULTICROP_CATALOG.forEach((mc) => {
+        const isAdded = land.multicrops.includes(mc.id);
+        const estUnits = Math.max(1, Math.round(mc.densityPerAcre * acres));
+        const estKg = Math.round(estUnits * mc.yieldPerUnitKg);
+
+        const card = document.createElement("div");
+        card.className = `mc-card${isAdded ? " added" : ""}`;
+        card.innerHTML = `
+          <div>
+            <div class="mc-head">
+              <div>
+                <div class="mc-title">${mc.name}</div>
+                <div class="mc-sub">${mc.variety}</div>
+              </div>
+              <span class="season-tag">${estUnits.toLocaleString()} ${mc.unit}</span>
+            </div>
+            <p class="mc-detail" style="margin-top: 8px;">${mc.detail}</p>
+            <p class="mc-detail" style="margin-top: 5px; font-weight: 700; color: var(--forest-700);">Est. Bonus Harvest: ~${estKg.toLocaleString()} kg/yr</p>
+          </div>
+          <button type="button" class="mc-btn">${isAdded ? "✓ Added to Land (Click to Remove)" : "+ Add to This Land"}</button>
+        `;
+
+        card.querySelector(".mc-btn").addEventListener("click", () => {
+          if (isAdded) {
+            land.multicrops = land.multicrops.filter((id) => id !== mc.id);
+            showToast(`Removed ${mc.name} from ${land.owner}'s land.`);
+          } else {
+            land.multicrops.push(mc.id);
+            showToast(`Added ${mc.name} (~${estUnits.toLocaleString()} ${mc.unit}) to ${land.owner}'s land.`);
+          }
+          persistLand();
+          renderMulticrops();
+        });
+
+        container.appendChild(card);
+      });
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function renderWaterLogs() {
+      const list = document.getElementById("water-log-list");
+      list.innerHTML = "";
+      if (land.waterLogs.length === 0) {
+        list.innerHTML = `<p style="color: var(--text-muted); font-size: 0.85rem;">No water schedule logged yet. Add one above.</p>`;
+        return;
+      }
+
+      land.waterLogs.forEach((wl) => {
+        const row = document.createElement("div");
+        row.className = "water-row";
+        row.innerHTML = `
+          <div>
+            <div><strong>${escapeHtml(wl.zone)}</strong> &bull; ${escapeHtml(wl.method)}</div>
+            <div class="water-row-sub">${escapeHtml(wl.duration)} &bull; ${escapeHtml(wl.slot)}</div>
+          </div>
+          <button type="button" class="mini-del">Remove</button>
+        `;
+        row.querySelector(".mini-del").addEventListener("click", () => {
+          land.waterLogs = land.waterLogs.filter((item) => item.id !== wl.id);
+          persistLand();
+          renderWaterLogs();
+          showToast("Water schedule removed.");
+        });
+        list.appendChild(row);
+      });
+    }
+
+    document.getElementById("water-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const entry = {
+        id: "wl-" + Date.now(),
+        zone: document.getElementById("w-zone").value.trim(),
+        method: document.getElementById("w-method").value,
+        duration: document.getElementById("w-duration").value.trim(),
+        slot: document.getElementById("w-slot").value
+      };
+      land.waterLogs.unshift(entry);
+      persistLand();
+      e.target.reset();
+      renderWaterLogs();
+      showToast(`Saved water schedule for ${entry.zone}.`);
+    });
+
+    renderMulticrops();
+    renderWaterLogs();
+
+    window.AgriMonitorWidget.mount({
+      containerId: "daily-monitoring-root",
+      landId: land.id,
+      landName: `${land.owner} (Areca • ${land.surveyNo})`,
+      seedMoisture: 71
+    });
+
+    window.AgriHelpers.initLandTabs("details");
+  </script>
+</body>
+</html>

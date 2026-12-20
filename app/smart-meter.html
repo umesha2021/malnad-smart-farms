@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Malnad Smart Farms App — Smart Meter &amp; Pump AMI</title>
+  <link rel="stylesheet" href="../styles/agri-style.css?v=10" />
+  <style>
+    .ami-banner {
+      position: relative;
+      border-radius: 24px;
+      overflow: hidden;
+      min-height: 270px;
+      display: flex;
+      align-items: flex-end;
+      padding: clamp(22px, 3.5vw, 38px);
+      color: #ffffff;
+      box-shadow: var(--shadow-md);
+      background: #0a1f28;
+    }
+
+    .ami-banner img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .ami-banner::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(6, 22, 30, 0.22) 0%, rgba(6, 22, 30, 0.9) 100%);
+    }
+
+    .ami-banner-content {
+      position: relative;
+      z-index: 2;
+      max-width: 740px;
+    }
+
+    .ami-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .form-field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .form-field.full { grid-column: 1 / -1; }
+
+    .form-field label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+    }
+
+    .form-field input,
+    .form-field select {
+      height: 40px;
+      padding: 0 11px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      background: #fbfdfb;
+      font-family: inherit;
+      font-size: 0.88rem;
+    }
+
+    @media (max-width: 1020px) {
+      .ami-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 640px) {
+      .form-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <div>
+        <a class="brand" href="../dashboard.html">
+          <div class="brand-logo" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0b2217" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z" />
+              <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12" />
+            </svg>
+          </div>
+          <span>Malnad Smart Farms App</span>
+        </a>
+        <div class="sidebar-label">Farm Workspace</div>
+        <nav class="nav-list" id="sidebar-categories" aria-label="Main categories"></nav>
+      </div>
+
+      <div class="sidebar-card">
+        <div class="sidebar-card-title">Agri-AMI &amp; RF Mesh</div>
+        <p>Sub-GHz 865–868 MHz smart energy &amp; drip water metering with UHES, MDM &amp; leak detection.</p>
+        <button type="button" class="logout-btn" id="logout-btn">Sign Out</button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div class="greeting">
+          <h1>⚡ Smart Meter &amp; Pump AMI Console</h1>
+          <div class="breadcrumb">
+            <a class="crumb-link" href="../dashboard.html">Smart App Home</a> &rsaquo;
+            <a class="crumb-link" href="../smart-meter.html">Smart Meter Overview</a> &rsaquo;
+            <span>UHES &amp; MDM Telemetry</span>
+          </div>
+        </div>
+
+        <div class="topbar-actions">
+          <a class="secondary-action" href="monitoring.html">📡 Sensor Hub</a>
+          <div class="user-pill">
+            <div class="avatar" id="user-avatar">DG</div>
+            <div>
+              <div class="user-name" id="user-name">Demo Grower</div>
+              <div class="user-role" id="user-email">you@example.com</div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <section class="ami-banner">
+        <img src="../assets/smart-meter.jpg" alt="Smart energy and water flow meter mounted on solar farm irrigation post" />
+        <div class="ami-banner-content">
+          <span class="crop-stage-pill">RF Mesh 865–868 MHz &bull; UHES &bull; MDM &bull; Water NRW</span>
+          <h2 style="font-family: Fraunces, Georgia, serif; font-size: clamp(1.6rem, 2.8vw, 2.3rem); margin-bottom: 6px;">Agricultural Energy &amp; Irrigation Water AMI</h2>
+          <p style="font-size: 0.9rem; color: rgba(255,255,255,0.88);">Unified Head End System (UHES) and Meter Data Management (MDM) for solar farm pumps, 3-phase borewells, and pressurized drip manifolds with dry-run &amp; leak alerts.</p>
+        </div>
+      </section>
+
+      <div class="stats-grid" id="ami-kpis"></div>
+
+      <section class="ami-grid">
+        <div class="panel">
+          <div class="panel-header">
+            <h2 class="panel-title">UHES Connected Smart Meters</h2>
+            <button type="button" class="secondary-action" id="poll-meters-btn">⚡ Poll RF Mesh Nodes</button>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Meter ID / Location</th>
+                  <th>Energy (kWh)</th>
+                  <th>Flow (L/min)</th>
+                  <th>Voltage / PF</th>
+                  <th>AMI Health</th>
+                </tr>
+              </thead>
+              <tbody id="meter-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-header">
+            <h2 class="panel-title">Register Smart Meter Node</h2>
+            <span class="season-tag">MDM Provisioning</span>
+          </div>
+
+          <form id="meter-form">
+            <div class="form-grid">
+              <div class="form-field full">
+                <label for="sm-name">Pump / Manifold Name *</label>
+                <input type="text" id="sm-name" placeholder="e.g. Borewell #3 + Areca Drip" required />
+              </div>
+              <div class="form-field">
+                <label for="sm-type">Meter Type</label>
+                <select id="sm-type">
+                  <option value="3-Phase Solar AMI">3-Phase Solar Pump + Flow AMI</option>
+                  <option value="Ultrasonic Water AMI">Ultrasonic Drip Water Meter</option>
+                  <option value="Polyhouse Energy AMI">Polyhouse Fan-Pad Energy Meter</option>
+                </select>
+              </div>
+              <div class="form-field">
+                <label for="sm-proto">Communication Link</label>
+                <select id="sm-proto">
+                  <option value="RF Mesh 866 MHz">RF Mesh 865–868 MHz</option>
+                  <option value="LoRaWAN">LoRaWAN Class C</option>
+                  <option value="NB-IoT / 4G">NB-IoT / 4G LTE</option>
+                </select>
+              </div>
+              <div class="form-field">
+                <label for="sm-hp">Pump Load (HP)</label>
+                <input type="number" id="sm-hp" min="1" max="50" value="5" />
+              </div>
+              <div class="form-field">
+                <label for="sm-flow">Rated Flow (L/min)</label>
+                <input type="number" id="sm-flow" min="10" value="180" />
+              </div>
+            </div>
+            <div style="margin-top: 14px;">
+              <button type="submit" class="primary-action">+ Provision Meter Node</button>
+            </div>
+          </form>
+
+          <div id="ami-advisory" class="monitor-advisory" style="margin-top: 14px;"></div>
+        </div>
+      </section>
+
+      <div id="ami-monitor-root"></div>
+    </main>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="../scripts/agri-data.js?v=10"></script>
+  <script>
+    window.AgriHelpers.initShell("smart_meter");
+
+    window.showToast = (msg) => {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      setTimeout(() => t.classList.remove("show"), 2600);
+    };
+
+    const KEY = "malnad_smart_meters_v1";
+    const defaults = [
+      { id: "AMI-M101", name: "Solar Borewell #1 (Areca)", type: "3-Phase Solar AMI", proto: "RF Mesh 866 MHz", kwh: 428.1, flow: 184, volts: "415V • 0.96", status: "healthy" },
+      { id: "AMI-W204", name: "Polyhouse Drip Manifold", type: "Ultrasonic Water AMI", proto: "LoRaWAN", kwh: 64.5, flow: 92, volts: "232V • 0.98", status: "healthy" },
+      { id: "AMI-M309", name: "East Paddy Lift Pump", type: "3-Phase Solar AMI", proto: "RF Mesh 866 MHz", kwh: 312.0, flow: 142, volts: "388V • 0.89", status: "attention" }
+    ];
+
+    function loadMeters() {
+      try {
+        const raw = localStorage.getItem(KEY);
+        if (!raw) {
+          localStorage.setItem(KEY, JSON.stringify(defaults));
+          return defaults;
+        }
+        return JSON.parse(raw);
+      } catch {
+        return defaults;
+      }
+    }
+
+    let meters = loadMeters();
+
+    function renderMeters() {
+      const totalKwh = meters.reduce((s, m) => s + Number(m.kwh), 0).toFixed(1);
+      const totalFlow = meters.reduce((s, m) => s + Number(m.flow), 0);
+      const alerts = meters.filter((m) => m.status === "attention").length;
+
+      document.getElementById("ami-kpis").innerHTML = `
+        <article class="stat-card"><div class="stat-head"><span>UHES Active Meters</span></div><div class="stat-value">${meters.length}</div><div class="stat-trend">RF Mesh + LoRaWAN</div></article>
+        <article class="stat-card"><div class="stat-head"><span>Cumulative Energy</span></div><div class="stat-value">${totalKwh} kWh</div><div class="stat-trend">Solar + Grid Net</div></article>
+        <article class="stat-card"><div class="stat-head"><span>Live Drip Flow</span></div><div class="stat-value">${totalFlow} L/m</div><div class="stat-trend">NRW Leak Loss &lt; 2.1%</div></article>
+        <article class="stat-card"><div class="stat-head"><span>Voltage / Dry Alerts</span></div><div class="stat-value" style="color:${alerts ? "#b77b16" : "var(--emerald-500)"};">${alerts}</div><div class="stat-trend">${alerts ? "Check phase balance" : "All feeders normal"}</div></article>
+      `;
+
+      const tbody = document.getElementById("meter-tbody");
+      tbody.innerHTML = meters.map((m) => `
+        <tr>
+          <td><strong>${window.AgriHelpers.escapeHtml(m.id)}</strong><div style="font-size:0.76rem;color:var(--text-muted);">${window.AgriHelpers.escapeHtml(m.name)} (${window.AgriHelpers.escapeHtml(m.proto)})</div></td>
+          <td><strong>${m.kwh}</strong> kWh</td>
+          <td>${m.flow} L/min</td>
+          <td>${window.AgriHelpers.escapeHtml(m.volts)}</td>
+          <td><span class="sub-status ${m.status}">${m.status === "attention" ? "Low Voltage" : "Online"}</span></td>
+        </tr>
+      `).join("");
+
+      const adv = document.getElementById("ami-advisory");
+      if (alerts > 0) {
+        adv.className = "monitor-advisory warn";
+        adv.textContent = `⚠️ MDM Alert: ${alerts} pump feeder showing low voltage (<395V). Auto dry-run guard armed.`;
+      } else {
+        adv.className = "monitor-advisory";
+        adv.textContent = `✅ AMI Mesh Healthy: All ${meters.length} smart meters reporting with zero tamper or NRW pipe leak alarms.`;
+      }
+    }
+
+    document.getElementById("poll-meters-btn").addEventListener("click", () => {
+      meters = meters.map((m) => ({
+        ...m,
+        kwh: Number((Number(m.kwh) + Math.random() * 1.4).toFixed(1)),
+        flow: Math.max(40, Math.round(Number(m.flow) + (Math.random() * 10 - 5)))
+      }));
+      localStorage.setItem(KEY, JSON.stringify(meters));
+      renderMeters();
+      window.showToast("Polled RF Mesh UHES nodes.");
+    });
+
+    document.getElementById("meter-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const hp = Number(document.getElementById("sm-hp").value) || 5;
+      meters.unshift({
+        id: "AMI-" + Math.floor(400 + Math.random() * 500),
+        name: document.getElementById("sm-name").value.trim(),
+        type: document.getElementById("sm-type").value,
+        proto: document.getElementById("sm-proto").value,
+        kwh: Number((hp * 3.8).toFixed(1)),
+        flow: Number(document.getElementById("sm-flow").value) || 180,
+        volts: "412V • 0.95",
+        status: "healthy"
+      });
+      localStorage.setItem(KEY, JSON.stringify(meters));
+      document.getElementById("sm-name").value = "";
+      renderMeters();
+      window.showToast("Smart meter node provisioned in UHES.");
+    });
+
+    renderMeters();
+
+    window.AgriMonitorWidget.mount({
+      containerId: "ami-monitor-root",
+      landId: "smart-meter-ami-1",
+      landName: "Smart Meter Pump & Drip Manifold AMI",
+      seedMoisture: 66
+    });
+  </script>
+</body>
+</html>

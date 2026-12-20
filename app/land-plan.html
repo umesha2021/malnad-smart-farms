@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Malnad Smart Farms App — Land Plan, Intercrops &amp; Water Management</title>
+  <link rel="stylesheet" href="../styles/agri-style.css?v=8" />
+  <style>
+    .land-hero {
+      background: linear-gradient(135deg, var(--forest-950) 0%, var(--forest-800) 65%, var(--forest-700) 100%);
+      color: #f4faf6;
+      border-radius: var(--radius-lg);
+      padding: 24px 28px;
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 20px;
+      align-items: center;
+      box-shadow: var(--shadow-md);
+    }
+
+    .land-hero h2 {
+      font-size: clamp(1.3rem, 2.2vw, 1.7rem);
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .land-hero p {
+      font-size: 0.9rem;
+      color: rgba(244, 250, 246, 0.85);
+    }
+
+    .land-meta-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      background: rgba(255, 255, 255, 0.09);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 14px;
+      padding: 14px;
+    }
+
+    .land-meta-label {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #bfe6cd;
+    }
+
+    .land-meta-val {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    .req-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .req-card {
+      background: #f8fbf9;
+      border: 1px solid #e4ede6;
+      border-radius: 14px;
+      padding: 14px 16px;
+    }
+
+    .req-title {
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--emerald-500);
+      margin-bottom: 5px;
+    }
+
+    .req-main {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 4px;
+    }
+
+    .req-desc {
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+      line-height: 1.45;
+    }
+
+    .multicrop-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .mc-card {
+      border: 1.5px solid var(--border);
+      background: #fbfdfb;
+      border-radius: 14px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      transition: border-color 0.16s ease, background 0.16s ease;
+    }
+
+    .mc-card.added {
+      border-color: var(--emerald-500);
+      background: linear-gradient(145deg, #edf7f0, #ffffff);
+    }
+
+    .mc-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .mc-title {
+      font-size: 0.94rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .mc-sub {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .mc-detail {
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+    }
+
+    .mc-btn {
+      height: 34px;
+      border-radius: 9px;
+      border: 1.5px solid var(--emerald-500);
+      background: #ffffff;
+      color: var(--forest-700);
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .mc-card.added .mc-btn {
+      background: var(--emerald-500);
+      color: #ffffff;
+    }
+
+    .water-form {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 12px;
+      margin-bottom: 16px;
+    }
+
+    .water-form input,
+    .water-form select {
+      width: 100%;
+      padding: 9px 11px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      font-size: 0.86rem;
+      background: #fbfdfb;
+      outline: none;
+    }
+
+    .water-form input:focus,
+    .water-form select:focus {
+      border-color: var(--emerald-500);
+      background: #ffffff;
+    }
+
+    .water-log-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .water-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 11px 14px;
+      border: 1px solid #e6eee8;
+      background: #f9fcfa;
+      border-radius: 12px;
+      font-size: 0.84rem;
+    }
+
+    .water-row-sub {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+    }
+
+    .mini-del {
+      border: none;
+      background: #fdeeee;
+      color: #b42d2d;
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 5px 9px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    @media (max-width: 1120px) {
+      .land-hero,
+      .two-col {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .req-grid,
+      .multicrop-list,
+      .water-form,
+      .land-meta-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <div>
+        <a class="brand" href="../dashboard.html">
+          <div class="brand-logo" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0b2217" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z" />
+              <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12" />
+            </svg>
+          </div>
+          <span>Malnad Smart Farms App</span>
+        </a>
+        <div class="sidebar-label">Main Categories</div>
+        <nav class="nav-list" id="sidebar-categories" aria-label="Main crop categories"></nav>
+      </div>
+
+      <div class="sidebar-card">
+        <div class="sidebar-card-title">Registered Land Plan</div>
+        <p>Main crop requirements, compatible intercrops, and water schedule for this registered land.</p>
+        <button type="button" class="logout-btn" id="logout-btn">Sign Out</button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div class="greeting">
+          <h1 id="page-title">🌱 Land Plan</h1>
+          <div class="breadcrumb" id="breadcrumb"></div>
+        </div>
+
+        <div class="topbar-actions">
+          <a class="secondary-action" id="back-reg-link" href="land-registry.html?crop=all">&larr; Registered Lands</a>
+          <div class="user-pill">
+            <div class="avatar" id="user-avatar">DG</div>
+            <div>
+              <div class="user-name" id="user-name">Demo Grower</div>
+              <div class="user-role" id="user-email">you@example.com</div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <section class="land-hero" aria-label="Registered land summary">
+        <div>
+          <div class="crop-stage-pill" id="hero-survey">Survey No.</div>
+          <h2 id="hero-owner">Farmer Name</h2>
+          <p id="hero-location"></p>
+        </div>
+        <div class="land-meta-grid">
+          <div>
+            <div class="land-meta-label">Main Crop</div>
+            <div class="land-meta-val" id="hero-crop">-</div>
+          </div>
+          <div>
+            <div class="land-meta-label">Land Area</div>
+            <div class="land-meta-val" id="hero-area">-</div>
+          </div>
+          <div>
+            <div class="land-meta-label">Water Source</div>
+            <div class="land-meta-val" id="hero-water">-</div>
+          </div>
+          <div>
+            <div class="land-meta-label">Phone</div>
+            <div class="land-meta-val" id="hero-phone">-</div>
+          </div>
+        </div>
+      </section>
+
+      <div class="option-tabs" role="tablist" aria-label="Land options">
+        <button type="button" class="option-tab active" data-tab-btn="details">📋 Land Details &amp; Requirements</button>
+        <button type="button" class="option-tab" data-tab-btn="monitoring">📡 Live Monitoring &amp; Graphs</button>
+        <button type="button" class="option-tab" data-tab-btn="intercrops">🌱 Intercrops / Multicrops</button>
+        <button type="button" class="option-tab" data-tab-btn="water">💧 Water Management</button>
+        <button type="button" class="option-tab" data-tab-btn="honey">🍯 Honey Plan</button>
+        <button type="button" class="option-tab" data-tab-btn="all">👁️ View All</button>
+      </div>
+
+      <div class="tab-panel" data-tab-panel="details">
+        <section class="panel" style="margin-bottom: 18px;" aria-label="Registered land and owner view">
+          <div class="panel-header">
+            <h3 class="panel-title">Registered Owner &amp; Land Information</h3>
+            <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+              <button type="button" class="secondary-action" data-open-tab="all">👁️ View All Sections</button>
+              <button type="button" class="primary-action" data-open-tab="monitoring">📡 Live Monitoring &amp; Graphs &rarr;</button>
+            </div>
+          </div>
+          <div class="agronomy-grid" id="owner-info-grid"></div>
+        </section>
+
+        <section class="stats-grid" style="margin-bottom: 18px;" aria-label="Real land requirements">
+          <article class="stat-card">
+            <div class="stat-head"><span>Daily Water (Summer)</span></div>
+            <div class="stat-value" id="stat-water">-</div>
+            <div class="stat-trend" id="stat-water-sub"></div>
+          </article>
+          <article class="stat-card">
+            <div class="stat-head"><span>Organic FYM / Compost</span></div>
+            <div class="stat-value" id="stat-fym">-</div>
+            <div class="stat-trend">Recommended basal dose</div>
+          </article>
+          <article class="stat-card">
+            <div class="stat-head"><span>Plant / Crop Capacity</span></div>
+            <div class="stat-value" id="stat-plants">-</div>
+            <div class="stat-trend" id="stat-spacing"></div>
+          </article>
+          <article class="stat-card">
+            <div class="stat-head"><span>Est. Main Crop Yield</span></div>
+            <div class="stat-value" id="stat-yield">-</div>
+            <div class="stat-trend" id="stat-yield-sub">Plus active intercrops</div>
+          </article>
+        </section>
+
+        <section class="panel" aria-label="What this land needs">
+          <div class="panel-header">
+            <h3 class="panel-title" id="req-heading">What This Land Needs (Real Crop Plan)</h3>
+            <button type="button" class="primary-action" data-open-tab="monitoring">📡 Open Land Data Monitoring (+ Add) &rarr;</button>
+          </div>
+          <div class="req-grid" id="req-grid"></div>
+        </section>
+      </div>
+
+      <div class="tab-panel hidden" data-tab-panel="monitoring">
+        <div id="daily-monitoring-root"></div>
+      </div>
+
+      <div class="tab-panel hidden" data-tab-panel="intercrops">
+        <section class="panel" aria-label="Compatible intercrops">
+          <div class="panel-header">
+            <div>
+              <h3 class="panel-title" id="mc-heading">Main Crop + Compatible Intercrops</h3>
+              <p class="section-sub" id="mc-summary"></p>
+            </div>
+          </div>
+          <div class="multicrop-list" id="multicrop-list"></div>
+        </section>
+      </div>
+
+      <div class="tab-panel hidden" data-tab-panel="water">
+        <section class="panel" aria-label="Water management">
+          <div class="panel-header">
+            <div>
+              <h3 class="panel-title">Water Management &amp; Irrigation Schedule</h3>
+              <p class="section-sub">Real seasonal schedule + zone pump log for this land</p>
+            </div>
+          </div>
+
+          <div class="req-grid" style="margin-bottom: 16px;" id="water-seasons"></div>
+
+          <form id="water-form">
+            <div class="water-form">
+              <input type="text" id="w-zone" placeholder="Zone / Plot (e.g. North Block)" required />
+              <select id="w-method">
+                <option value="Inline Drip">Inline Drip</option>
+                <option value="Micro-Sprinkler">Micro-Sprinkler</option>
+                <option value="Sprinkler">Sprinkler</option>
+                <option value="Fertigation">Drip + Liquid NPK</option>
+              </select>
+              <input type="text" id="w-duration" placeholder="Duration / Litres (e.g. 45 mins • 16,000 L)" required />
+              <select id="w-slot">
+                <option value="Morning 06:00 AM">Morning 06:00 AM</option>
+                <option value="Evening 05:30 PM">Evening 05:30 PM</option>
+                <option value="Alternate Days">Alternate Days</option>
+                <option value="Every 3 Days">Every 3 Days</option>
+              </select>
+            </div>
+            <button type="submit" class="primary-action" style="width: 100%; justify-content: center;">+ Add Water Schedule / Log</button>
+          </form>
+
+          <div class="water-log-list" id="water-log-list" style="margin-top: 16px;"></div>
+        </section>
+      </div>
+
+      <div class="tab-panel hidden" data-tab-panel="honey">
+        <section class="panel" aria-label="Honey plan for this land type">
+          <div class="panel-header">
+            <div>
+              <h3 class="panel-title">🍯 Honey / Beekeeping Plan for This Land Type</h3>
+              <p class="section-sub" id="honey-type-sub"></p>
+            </div>
+            <a class="secondary-action" href="honey.html">Open Honey Registry &rarr;</a>
+          </div>
+          <div class="req-grid" id="honey-plan-grid"></div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="../scripts/agri-data.js?v=10"></script>
+  <script>
+    window.AgriHelpers.initShell("land_registry");
+
+    const landId = window.AgriHelpers.getQueryParam("id");
+    let lands = window.AgriLandEngine.loadLands();
+    let land = lands.find((l) => l.id === landId) || lands[0];
+    if (!land) window.location.href = "land-registry.html?crop=all";
+
+    const ctx = window.AgriHelpers.findCropContext(land.cropId) || {
+      cat: window.AGRI_CATEGORIES[0],
+      subCat: window.AGRI_CATEGORIES[0].subCategories[0],
+      crop: window.AGRI_CATEGORIES[0].subCategories[0].crops[0]
+    };
+    const { cat, subCat, crop } = ctx;
+    const profile = window.AgriLandEngine.getCropAgronomyProfile(cat.id, subCat.id, crop.id);
+    const intercropCatalog = window.AgriLandEngine.getIntercropsForCrop(cat.id, subCat.id, crop.id);
+
+    const acres = window.AgriLandEngine.parseAcres(land.area);
+    const estPlants = parseInt(String(land.plants || "").replace(/[^\d]/g, ""), 10) || Math.round(acres * profile.densityPerAcre);
+    const summerWaterL = Math.round(acres * profile.summerWaterPerAcre);
+    const postWaterL = Math.round(acres * profile.postWaterPerAcre);
+    const fymTons = (acres * profile.fymTonsPerAcre).toFixed(1);
+    const mainYieldKg = Math.round(acres * profile.yieldPerAcreKg);
+
+    if (!Array.isArray(land.intercrops)) {
+      land.intercrops = [];
+    }
+    if (!Array.isArray(land.waterLogs)) {
+      land.waterLogs = [];
+      window.AgriLandEngine.saveLands(lands);
+    }
+
+    document.title = `Malnad Smart Farms App — ${land.owner} (${crop.name})`;
+    document.getElementById("page-title").textContent = `${crop.icon} ${land.owner} — ${crop.name} Land Plan`;
+    document.getElementById("back-reg-link").href = `land-registry.html?crop=${crop.id}`;
+    document.getElementById("breadcrumb").innerHTML = `
+      <a class="crumb-link" href="../dashboard.html">All Categories</a> &rsaquo;
+      <a class="crumb-link" href="land-registry.html?crop=${crop.id}">${crop.name} Land Registry</a> &rsaquo;
+      <span>${land.owner}</span>
+    `;
+
+    document.getElementById("hero-survey").textContent = `${land.surveyNo} • ${land.variety} • ${crop.season}`;
+    document.getElementById("hero-owner").textContent = `${land.owner} — ${land.village}`;
+    document.getElementById("hero-location").textContent = `${land.district} • Registered ${land.registeredAt}${land.notes ? " • " + land.notes : ""}`;
+    document.getElementById("hero-crop").textContent = `${crop.icon} ${crop.name}`;
+    document.getElementById("hero-area").textContent = land.area;
+    document.getElementById("hero-water").textContent = land.irrigation;
+    document.getElementById("hero-phone").textContent = land.phone;
+
+    window.AgriHelpers.renderRegisteredInfoGrid("owner-info-grid", [
+      { label: "Registered By (Owner)", val: land.owner },
+      { label: "Mobile Number", val: land.phone },
+      { label: "Main Crop", val: `${crop.name} (${land.variety})` },
+      { label: "Survey / RTC No.", val: land.surveyNo },
+      { label: "Village / Hobli", val: land.village },
+      { label: "Taluk & District", val: land.district },
+      { label: "Land Area", val: land.area },
+      { label: "Water Source", val: land.irrigation }
+    ]);
+
+    document.getElementById("stat-water").textContent = `${summerWaterL.toLocaleString()} L`;
+    document.getElementById("stat-water-sub").textContent = `For ${acres.toFixed(2)} acres (${crop.name})`;
+    document.getElementById("stat-fym").textContent = `${fymTons} Tons`;
+    document.getElementById("stat-plants").textContent = estPlants.toLocaleString();
+    document.getElementById("stat-spacing").textContent = `${profile.unitLabel} • ${crop.spacing}`;
+    document.getElementById("stat-yield").textContent = mainYieldKg >= 1000 ? `${(mainYieldKg / 1000).toFixed(1)} t` : `${mainYieldKg} kg`;
+    document.getElementById("stat-yield-sub").textContent = `${crop.duration} cycle`;
+
+    document.getElementById("req-heading").textContent = `What This ${crop.name} Land Needs (Real Data)`;
+    const requirements = [
+      { title: "Soil, pH & Climate", main: `${crop.soil} (pH ${crop.ph})`, desc: `${crop.tempRain}. Season: ${crop.season} (${crop.duration}).` },
+      { title: "Fertilizer & Nutrition", main: crop.npk, desc: `Pair with ${fymTons} t organic FYM/compost across ${land.area}.` },
+      { title: "Irrigation Guidance", main: land.irrigation, desc: crop.irrigation },
+      { title: "Pest & Disease Watch", main: "Preventive IPM Plan", desc: crop.pests },
+      { title: "Planting & Seed Requirement", main: `${estPlants.toLocaleString()} ${profile.unitLabel}`, desc: `Standard spacing ${crop.spacing} across ${land.area}. Keep 5% extra for gap-filling.` },
+      { title: "IoT Hardware Kit Required", main: `1× ESP32/LoRa + 1× DHT22 + ${Math.max(2, Math.ceil(acres))} Soil Probes`, desc: `Recommended sensor node for live humidity, temp, rainfall & soil moisture automation.` }
+    ];
+    document.getElementById("req-grid").innerHTML = requirements
+      .map((r) => `<div class="req-card"><div class="req-title">${r.title}</div><div class="req-main">${r.main}</div><div class="req-desc">${r.desc}</div></div>`)
+      .join("");
+
+    document.getElementById("water-seasons").innerHTML = [
+      { title: "Peak / Summer Demand", main: `${summerWaterL.toLocaleString()} L / day`, desc: `Based on ${acres.toFixed(2)} acres of ${crop.name} using ${land.irrigation}.` },
+      { title: "Cool / Post-Monsoon", main: `${postWaterL.toLocaleString()} L / day`, desc: `Reduced evapotranspiration; ideal window for drip fertigation.` }
+    ].map((w) => `<div class="req-card"><div class="req-title">${w.title}</div><div class="req-main">${w.main}</div><div class="req-desc">${w.desc}</div></div>`).join("");
+
+    const toast = document.getElementById("toast");
+    let toastTimer;
+    function showToast(msg) {
+      toast.textContent = msg;
+      toast.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove("show"), 2600);
+    }
+
+    function persistLand() {
+      const idx = lands.findIndex((r) => r.id === land.id);
+      if (idx !== -1) lands[idx] = land;
+      window.AgriLandEngine.saveLands(lands);
+    }
+
+    function renderIntercrops() {
+      const container = document.getElementById("multicrop-list");
+      container.innerHTML = "";
+      document.getElementById("mc-heading").textContent = `Main Crop (${crop.name}) + Compatible Intercrops`;
+      document.getElementById("mc-summary").textContent = `${land.intercrops.length} active intercrops on ${land.area} (${land.owner})`;
+
+      intercropCatalog.forEach((ic) => {
+        const isAdded = land.intercrops.includes(ic.id);
+        const estUnits = Math.max(1, Math.round(ic.densityPerAcre * acres));
+        const estKg = Math.round(estUnits * ic.yieldPerUnitKg);
+
+        const card = document.createElement("div");
+        card.className = `mc-card${isAdded ? " added" : ""}`;
+        card.innerHTML = `
+          <div>
+            <div class="mc-head">
+              <div>
+                <div class="mc-title">${ic.name}</div>
+                <div class="mc-sub">${ic.variety}</div>
+              </div>
+              <span class="season-tag">${estUnits.toLocaleString()} ${ic.unit}</span>
+            </div>
+            <p class="mc-detail" style="margin-top: 8px;">${ic.detail}</p>
+            <p class="mc-detail" style="margin-top: 5px; font-weight: 700; color: var(--forest-700);">Est. Bonus Yield: ~${estKg.toLocaleString()} kg</p>
+          </div>
+          <button type="button" class="mc-btn">${isAdded ? "✓ Added to Land (Click to Remove)" : "+ Add Intercrop"}</button>
+        `;
+
+        card.querySelector(".mc-btn").addEventListener("click", () => {
+          if (isAdded) {
+            land.intercrops = land.intercrops.filter((id) => id !== ic.id);
+            showToast(`Removed ${ic.name}.`);
+          } else {
+            land.intercrops.push(ic.id);
+            showToast(`Added ${ic.name} to ${land.owner}'s ${crop.name} land.`);
+          }
+          persistLand();
+          renderIntercrops();
+        });
+        container.appendChild(card);
+      });
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function renderWaterLogs() {
+      const list = document.getElementById("water-log-list");
+      list.innerHTML = "";
+      if (land.waterLogs.length === 0) {
+        list.innerHTML = `<p style="color: var(--text-muted); font-size: 0.85rem;">No water schedule logged yet. Add one above.</p>`;
+        return;
+      }
+
+      land.waterLogs.forEach((wl) => {
+        const row = document.createElement("div");
+        row.className = "water-row";
+        row.innerHTML = `
+          <div>
+            <div><strong>${escapeHtml(wl.zone)}</strong> &bull; ${escapeHtml(wl.method)}</div>
+            <div class="water-row-sub">${escapeHtml(wl.duration)} &bull; ${escapeHtml(wl.slot)}</div>
+          </div>
+          <button type="button" class="mini-del">Remove</button>
+        `;
+        row.querySelector(".mini-del").addEventListener("click", () => {
+          land.waterLogs = land.waterLogs.filter((item) => item.id !== wl.id);
+          persistLand();
+          renderWaterLogs();
+          showToast("Water schedule removed.");
+        });
+        list.appendChild(row);
+      });
+    }
+
+    document.getElementById("water-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const entry = {
+        id: "wl-" + Date.now(),
+        zone: document.getElementById("w-zone").value.trim(),
+        method: document.getElementById("w-method").value,
+        duration: document.getElementById("w-duration").value.trim(),
+        slot: document.getElementById("w-slot").value
+      };
+      land.waterLogs.unshift(entry);
+      persistLand();
+      e.target.reset();
+      renderWaterLogs();
+      showToast(`Saved water schedule for ${entry.zone}.`);
+    });
+
+    renderIntercrops();
+    renderWaterLogs();
+
+    const inferredType = land.landTypeId || window.AgriHoneyEngine.inferLandTypeFromCrop(cat.id, subCat.id, crop.id);
+    const honeyPlan = window.AgriHoneyEngine.calculatePlan(inferredType, land.area);
+    const hlt = honeyPlan.landType;
+    document.getElementById("honey-type-sub").textContent = hlt.name;
+    document.getElementById("honey-plan-grid").innerHTML = [
+      { title: "Bee Species & Boxes", main: `${honeyPlan.boxes} Boxes (${hlt.boxesPerAcre}/ac)`, desc: hlt.beeSpecies },
+      { title: "Honey & Pollination", main: `~${honeyPlan.annualHoneyKg} kg Honey / yr`, desc: `${hlt.pollinationBoost}. Flora: ${hlt.flora}` },
+      { title: "Bee Water Setup", main: "Trough & Shade", desc: hlt.waterSetup },
+      { title: "Stand & Dearth Care", main: "Ant-Proof Stand", desc: `${hlt.shadeSetup} ${hlt.seasonalCare}` }
+    ].map((x) => `<div class="req-card"><div class="req-title">${x.title}</div><div class="req-main">${x.main}</div><div class="req-desc">${x.desc}</div></div>`).join("");
+
+    window.AgriMonitorWidget.mount({
+      containerId: "daily-monitoring-root",
+      landId: land.id,
+      landName: `${land.owner} (${crop.name} • ${land.surveyNo})`,
+      seedMoisture: crop.moisture || 64
+    });
+
+    window.AgriHelpers.initLandTabs("details");
+  </script>
+</body>
+</html>
