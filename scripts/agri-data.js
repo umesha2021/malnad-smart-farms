@@ -1255,6 +1255,15 @@
     },
     getActiveModuleId() {
       try {
+        const urlMod = new URLSearchParams(window.location.search).get("module");
+        if (urlMod && Object.prototype.hasOwnProperty.call(MSF_MODULES, urlMod)) {
+          sessionStorage.setItem(this.STORAGE_KEY, urlMod);
+          if (urlMod !== "all") return urlMod;
+        }
+      } catch {
+        // ignore
+      }
+      try {
         const val = sessionStorage.getItem(this.STORAGE_KEY);
         if (val && Object.prototype.hasOwnProperty.call(MSF_MODULES, val) && val !== "all") {
           return val;
@@ -1399,6 +1408,12 @@
       ];
     },
     buildSidebarHtml(modId, activeKey, currentPage) {
+      const inner = this.buildModuleSidebarHtml(modId, activeKey, currentPage);
+      if (modId === "all") return inner;
+      const back = `<a class="cat-nav-item" href="${ROOT_PREFIX}dashboard.html?module=all"><span class="cat-nav-left"><span aria-hidden="true">⬅️</span><span data-kn="ಎಲ್ಲಾ ವಿಭಾಗಗಳು">All Modules</span></span></a>`;
+      return back + inner;
+    },
+    buildModuleSidebarHtml(modId, activeKey, currentPage) {
       const mod = this.getModule(modId);
       const esc = (s) => window.AgriHelpers.escapeHtml(s);
       const params = new URLSearchParams(window.location.search);
@@ -1551,40 +1566,17 @@
         return html;
       }
 
-      // "all": everything (as before)
-      const totalSubCats = window.AGRI_CATEGORIES.reduce((sum, c) => sum + c.subCategories.length, 0);
-      const totalItems = window.AgriHelpers.getAllCropEntries().length;
+      // "all" = the app home: one entry per module; each module then shows only its own things (owner's rule).
       let html = `
-        ${navItem(`${ROOT_PREFIX}index.html`, "🏡", "Company Home", "ಕಂಪನಿ ಮುಖಪುಟ", "Web", false)}
-        ${navItem(`${ROOT_PREFIX}services.html`, "🛰️", "Services & Plans", "ಸೇವೆಗಳು ಮತ್ತು ಯೋಜನೆಗಳು", "Info", false)}
-        ${navItem(`${ROOT_PREFIX}dashboard.html`, "📦", "Smart App Home", "ಸ್ಮಾರ್ಟ್ ಆ್ಯಪ್ ಮುಖಪುಟ", window.AGRI_CATEGORIES.length, isActive("home"))}
-        ${navItem(`${APP_PREFIX}category.html?cat=all`, "🗂️", "All Sub-Categories", "ಎಲ್ಲಾ ಉಪ-ವಿಭಾಗಗಳು", totalSubCats, isActive("all_subcategories"))}
-        ${navItem(`${APP_PREFIX}crops.html?cat=all`, "🌍", "All Crops & Items", "ಎಲ್ಲಾ ಬೆಳೆಗಳು ಮತ್ತು ಅಂಶಗಳು", totalItems, isActive("all_crops"))}
-        ${sectionLabel("Advanced Systems", "ಮುಂದುವರಿದ ವ್ಯವಸ್ಥೆಗಳು")}
-        ${navItem(`${APP_PREFIX}dairy.html`, "🐄", "Dairy Farm & Breeds", "ಡೈರಿ ಫಾರ್ಮ್ ಮತ್ತು ತಳಿಗಳು", "Herd", isActive("dairy"))}
-        ${navItem(`${APP_PREFIX}polyhouse.html`, "🏡", "Polyhouse & VPD", "ಪಾಲಿಹೌಸ್ ಮತ್ತು ವಿಪಿಡಿ", "Climate", isActive("polyhouse"))}
-        ${navItem(`${APP_PREFIX}hydroponics.html`, "🥬", "Vertical & Hydro", "ಲಂಬ ಕೃಷಿ ಮತ್ತು ಹೈಡ್ರೋ", "NFT", isActive("hydroponics"))}
-        ${navItem(`${APP_PREFIX}robotics.html`, "🤖", "Robotics & Sensors", "ರೋಬೋಟಿಕ್ಸ್ ಮತ್ತು ಸೆನ್ಸರ್", "Fleet", isActive("robotics"))}
-        ${navItem(`${APP_PREFIX}smart-meter.html`, "⚡", "Smart Meter AMI", "ಸ್ಮಾರ್ಟ್ ಮೀಟರ್", "AMI", isActive("smart_meter"))}
-        ${navItem(`${APP_PREFIX}monitoring.html`, "📡", "Crop Monitoring", "ಬೆಳೆ ಮೇಲ್ವಿಚಾರಣೆ", "IoT", isActive("monitoring"))}
-        ${sectionLabel("Land & Planners", "ಜಮೀನು ಮತ್ತು ಯೋಜನೆ")}
-        ${navItem(`${APP_PREFIX}land-registry.html?crop=all`, "📋", "Land Registry", "ಜಮೀನು ನೋಂದಣಿ", "Reg", isActive("land_registry"))}
-        ${navItem(`${APP_PREFIX}areca.html`, "🌴", "Areca Registry", "ಅಡಿಕೆ ಜಮೀನು", "Areca", isActive("areca"))}
-        ${navItem(`${APP_PREFIX}honey.html`, "🍯", "Honey / Apiculture", "ಜೇನು ಕೃಷಿ", "Bees", isActive("honey"))}
-        ${sectionLabel("Categories", "ವಿಭಾಗಗಳು")}
+        ${navItem(`${ROOT_PREFIX}dashboard.html?module=all`, "🌿", "App Home: All Modules", "ಆ್ಯಪ್ ಮುಖಪುಟ: ಎಲ್ಲಾ ವಿಭಾಗಗಳು", null, currentPage === "dashboard.html")}
+        ${sectionLabel("Modules", "ವಿಭಾಗಗಳು")}
       `;
-      window.AGRI_CATEGORIES.forEach((cat) => {
-        const shortEn = cat.name.split(" (")[0];
-        const count = window.AgriHelpers.getCategoryItemCount(cat);
-        html += navItem(
-          `${APP_PREFIX}category.html?cat=${cat.id}`,
-          cat.icon,
-          shortEn,
-          cat.localName.split(" •")[0],
-          count,
-          isActive(cat.id)
-        );
+      ["farming", "dairy", "smartmeter", "vertical", "robotics"].forEach((id) => {
+        const m = this.getModule(id);
+        html += navItem(`${ROOT_PREFIX}${m.homeHref}?module=${id}`, m.icon, m.shortName, m.knShortName, null, false);
       });
+      html += sectionLabel("More", "ಇನ್ನಷ್ಟು");
+      html += navItem(`${ROOT_PREFIX}index.html`, "🏡", "Company Home", "ಕಂಪನಿ ಮುಖಪುಟ", "Web", false);
       html += signOutBtn();
       return html;
     }
@@ -2035,6 +2027,35 @@
       backLink.dataset.fullText = backLink.textContent.trim();
       backLink.setAttribute("aria-label", backLink.dataset.fullText);
     },
+    // App home for the main login: big tiles, one per module; the farming dashboard content is hidden here.
+    showModuleLauncher() {
+      const esc = (t) => window.AgriHelpers.escapeHtml(t);
+      const sub = document.querySelector(".agrix-subhead");
+      if (!sub || document.getElementById("module-launcher")) return;
+      let el = sub.nextElementSibling;
+      while (el) { if (el.tagName !== "SCRIPT") el.style.display = "none"; el = el.nextElementSibling; }
+      const title = sub.querySelector("h1");
+      if (title) { title.textContent = "Choose a Module"; title.setAttribute("data-kn", "ಒಂದು ವಿಭಾಗ ಆಯ್ಕೆಮಾಡಿ"); }
+      const tiles = ["farming", "dairy", "smartmeter", "vertical", "robotics"].map((id) => {
+        const m = window.AgriModules.getModule(id);
+        return `<a class="module-tile" href="${m.homeHref}?module=${id}" style="--tile-accent:${m.accent};--tile-soft:${m.accentSoft}">
+          <span class="module-tile-icon" aria-hidden="true">${m.icon}</span>
+          <strong data-kn="${esc(m.knName)}">${esc(m.name)}</strong>
+          <span class="module-tile-desc" data-kn="${esc(m.cardDescKn)}">${esc(m.cardDesc)}</span>
+          <span class="module-tile-go" data-kn="ತೆರೆಯಿರಿ →">Open →</span></a>`;
+      }).join("");
+      const sec = document.createElement("section");
+      sec.id = "module-launcher"; sec.setAttribute("aria-label", "Modules");
+      sec.innerHTML = `<style>
+        #module-launcher{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:18px;margin:8px 0 28px}
+        .module-tile{display:flex;flex-direction:column;gap:8px;padding:22px;border-radius:16px;background:#fff;color:#1c2321;text-decoration:none;
+          border-top:5px solid var(--tile-accent);box-shadow:0 6px 18px rgba(15,61,46,.10);min-height:180px;transition:transform .15s}
+        .module-tile:hover,.module-tile:focus-visible{transform:translateY(-3px);outline:3px solid var(--tile-soft)}
+        .module-tile-icon{font-size:34px;width:56px;height:56px;display:grid;place-items:center;border-radius:14px;background:var(--tile-soft)}
+        .module-tile strong{font-size:1.15rem}.module-tile-desc{font-size:.95rem;color:#4b5563;flex:1}
+        .module-tile-go{font-weight:700;color:var(--tile-accent)}</style>${tiles}`;
+      sub.after(sec);
+    },
     initShell(activeKey) {
       const currentPage = window.location.pathname.split("/").pop() || "dashboard.html";
       const currentRel = IN_APP
@@ -2052,6 +2073,7 @@
       const mod = window.AgriModules.getActiveModule();
       const ownerMod = ownerModId ? window.AgriModules.getModule(ownerModId) : null;
       document.body.dataset.module = mod.id;
+      if (currentPage === "dashboard.html" && mod.id === "all") this.showModuleLauncher();
       document.documentElement.style.setProperty("--module-accent", mod.accent);
       document.documentElement.style.setProperty("--module-accent-soft", mod.accentSoft);
 
