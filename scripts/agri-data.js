@@ -1212,7 +1212,7 @@
       icon: "🌾",
       accent: "#3f8f4f",
       accentSoft: "#e7f3ea",
-      homeHref: "dashboard.html",
+      homeHref: "app/farming.html",
       companyHref: "smart-farming-app.html",
       companyLinkEn: "Company Farming App Page",
       companyLinkKn: "ಕಂಪನಿ ಫಾರ್ಮಿಂಗ್ ಆ್ಯಪ್ ಪುಟ",
@@ -1324,6 +1324,7 @@
       const params = new URLSearchParams(searchStr || "");
       const p = String(pageName || "").toLowerCase();
       if (p === "dairy.html") return "dairy";
+      if (p === "farming.html") return "farming";
       if (p === "smart-meter.html" || p === "monitoring.html") return "smartmeter";
       if (p === "hydroponics.html" || p === "polyhouse.html") return "vertical";
       if (p === "robotics.html") return "robotics";
@@ -1539,7 +1540,7 @@
         const totalSubCats = farmingCats.reduce((sum, c) => sum + c.subCategories.length, 0);
         const totalCrops = this.getScopedEntries("farming").length;
         let html = `
-          ${navItem(`${ROOT_PREFIX}dashboard.html`, "📦", "Smart Farming Home", "ಸ್ಮಾರ್ಟ್ ಫಾರ್ಮಿಂಗ್ ಮುಖಪುಟ", farmingCats.length, isActive("home"))}
+          ${navItem(`${APP_PREFIX}farming.html`, "📦", "Smart Farming Home", "ಸ್ಮಾರ್ಟ್ ಫಾರ್ಮಿಂಗ್ ಮುಖಪುಟ", farmingCats.length, isActive("home"))}
           ${navItem(`${APP_PREFIX}category.html?cat=all`, "🗂️", "Crop Sub-Categories", "ಬೆಳೆ ಉಪ-ವಿಭಾಗಗಳು", totalSubCats, isActive("all_subcategories"))}
           ${navItem(`${APP_PREFIX}crops.html?cat=all`, "🌍", "All Crops", "ಎಲ್ಲಾ ಬೆಳೆಗಳು", totalCrops, isActive("all_crops"))}
           ${sectionLabel("Land & Planners", "ಜಮೀನು ಮತ್ತು ಯೋಜನೆ")}
@@ -2138,7 +2139,7 @@
       const ownerMod = ownerModId ? window.AgriModules.getModule(ownerModId) : null;
       document.body.dataset.module = mod.id;
       if (currentPage === "dashboard.html" && mod.id === "all") this.showModuleLauncher();
-      if (currentPage === "dashboard.html" && mod.id === "farming") this.showFarmingModules();
+      if (currentPage === "dashboard.html" && mod.id === "farming") { window.location.replace(`${ROOT_PREFIX}app/farming.html`); return; }
       document.documentElement.style.setProperty("--module-accent", mod.accent);
       document.documentElement.style.setProperty("--module-accent-soft", mod.accentSoft);
 

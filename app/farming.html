@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smart Farming App — Dashboard</title>
+  <link rel="stylesheet" href="../styles/agri-style.css?v=11" />
+  <style>
+    /* Dark dashboard look for the Smart Farming home (sidebar + cards + charts) */
+    body { background: #06140d; }
+    .main.fd-main { background: radial-gradient(1200px 600px at 80% -10%, rgba(140, 214, 68, 0.16), transparent 60%),
+      radial-gradient(900px 500px at 0% 100%, rgba(20, 120, 80, 0.22), transparent 60%), #071a11; color: #eaf3ec; min-height: 100vh; }
+    .fd-main .topbar h1, .fd-main .greeting h1 { color: #ffffff; }
+    .fd-main .breadcrumb, .fd-main .breadcrumb a { color: rgba(255, 255, 255, 0.65); }
+    .fd-main .user-pill { background: rgba(255, 255, 255, 0.07); border-color: rgba(255, 255, 255, 0.14); }
+    .fd-main .user-name { color: #fff; } .fd-main .user-role { color: rgba(255, 255, 255, 0.6); }
+
+    .fd-card { background: linear-gradient(160deg, rgba(255, 255, 255, 0.09), rgba(255, 255, 255, 0.03));
+      border: 1px solid rgba(255, 255, 255, 0.12); border-radius: 20px; padding: 20px; box-shadow: 0 20px 40px -24px rgba(0, 0, 0, 0.6);
+      backdrop-filter: blur(10px); min-width: 0; }
+    .fd-card h2 { font-size: 1rem; margin: 0; color: #fff; }
+    .fd-sub { font-size: 0.8rem; color: rgba(255, 255, 255, 0.6); margin-top: 3px; }
+    .fd-up { color: #8cd644; font-weight: 700; } .fd-warn { color: #f5b84b; font-weight: 700; }
+    .fd-sample { font-size: 0.7rem; color: #f6e27f; border: 1px solid rgba(246, 226, 127, 0.4); border-radius: 999px; padding: 1px 8px; margin-left: 6px; white-space: nowrap; }
+
+    .fd-kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin: 18px 0; }
+    .fd-kpi { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 16px 18px; text-decoration: none; color: inherit; }
+    .fd-kpi small { display: block; font-size: 0.78rem; color: rgba(255, 255, 255, 0.62); }
+    .fd-kpi b { font-size: 1.45rem; color: #fff; } .fd-kpi b span { font-size: 0.8rem; margin-left: 6px; }
+    .fd-kpi-ic { width: 46px; height: 46px; border-radius: 14px; display: grid; place-items: center; font-size: 22px; flex: none;
+      background: linear-gradient(135deg, #d4f34b, #8cd644); box-shadow: 0 8px 18px -8px rgba(140, 214, 68, 0.8); }
+    a.fd-kpi:hover { border-color: rgba(212, 243, 75, 0.5); }
+
+    .fd-row { display: grid; gap: 16px; margin-bottom: 16px; }
+    .fd-row-1 { grid-template-columns: 1.5fr 1fr 1.25fr; }
+    .fd-row-2 { grid-template-columns: 1.6fr 1fr; }
+    .fd-row-3 { grid-template-columns: 1.6fr 1fr; }
+
+    .fd-welcome { position: relative; overflow: hidden; min-height: 250px; display: flex; flex-direction: column; justify-content: space-between; }
+    .fd-welcome img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.55; }
+    .fd-welcome::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(5, 20, 12, 0.95) 0%, rgba(5, 20, 12, 0.55) 60%, rgba(5, 20, 12, 0.15) 100%); }
+    .fd-welcome > * { position: relative; z-index: 1; }
+    .fd-welcome small { color: rgba(255, 255, 255, 0.7); }
+    .fd-welcome h2 { font-size: 1.7rem; margin: 4px 0 8px; }
+    .fd-welcome p { color: rgba(255, 255, 255, 0.78); max-width: 300px; font-size: 0.92rem; }
+    .fd-link { color: #d4f34b; font-weight: 700; text-decoration: none; font-size: 0.9rem; }
+    .fd-link:hover { text-decoration: underline; }
+
+    .fd-gauge { display: flex; flex-direction: column; align-items: center; text-align: center; }
+    .fd-gauge svg { width: 100%; max-width: 220px; margin-top: 10px; }
+    .fd-gauge-box { margin-top: -18px; background: rgba(0, 0, 0, 0.3); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 16px;
+      padding: 8px 18px; display: flex; align-items: center; gap: 16px; }
+    .fd-gauge-box b { font-size: 1.5rem; color: #fff; } .fd-gauge-box span { font-size: 0.72rem; color: rgba(255, 255, 255, 0.55); }
+
+    .fd-water { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; align-items: center; margin-top: 14px; }
+    .fd-mini { background: rgba(0, 0, 0, 0.28); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 14px; padding: 12px 14px; margin-bottom: 10px;
+      display: block; text-decoration: none; color: inherit; }
+    .fd-mini small { display: block; font-size: 0.74rem; color: rgba(255, 255, 255, 0.6); } .fd-mini b { color: #fff; font-size: 1.05rem; }
+    a.fd-mini:hover { border-color: rgba(212, 243, 75, 0.5); }
+    .fd-ring { position: relative; width: 100%; max-width: 160px; justify-self: center; }
+    .fd-ring-tx { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; }
+    .fd-ring-tx b { font-size: 2rem; color: #fff; display: block; line-height: 1; } .fd-ring-tx span { font-size: 0.72rem; color: rgba(255, 255, 255, 0.6); }
+
+    .fd-chart svg { width: 100%; height: auto; display: block; margin-top: 12px; }
+    .fd-bars { background: rgba(0, 0, 0, 0.3); border-radius: 16px; padding: 12px 10px 4px; margin-top: 12px; }
+    .fd-bar-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 16px; }
+    .fd-bar-stats small { display: flex; align-items: center; gap: 6px; font-size: 0.74rem; color: rgba(255, 255, 255, 0.6); }
+    .fd-bar-stats small i { width: 22px; height: 22px; border-radius: 7px; display: grid; place-items: center; background: rgba(212, 243, 75, 0.18); font-style: normal; font-size: 12px; }
+    .fd-bar-stats b { display: block; color: #fff; margin: 4px 0 6px; }
+    .fd-track { height: 4px; border-radius: 4px; background: rgba(255, 255, 255, 0.12); overflow: hidden; }
+    .fd-track > span { display: block; height: 100%; background: linear-gradient(90deg, #8cd644, #d4f34b); border-radius: 4px; }
+
+    .fd-table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 0.88rem; }
+    .fd-table th { text-align: left; font-size: 0.7rem; letter-spacing: 0.06em; text-transform: uppercase; color: rgba(255, 255, 255, 0.5); font-weight: 600; padding: 8px 6px; border-bottom: 1px solid rgba(255, 255, 255, 0.1); }
+    .fd-table td { padding: 12px 6px; border-bottom: 1px solid rgba(255, 255, 255, 0.07); vertical-align: middle; color: #fff; }
+    .fd-table tr:last-child td { border-bottom: 0; }
+    .fd-mod { display: flex; align-items: center; gap: 10px; color: #fff; text-decoration: none; font-weight: 700; }
+    .fd-mod span:first-child { width: 36px; height: 36px; border-radius: 11px; display: grid; place-items: center; background: rgba(212, 243, 75, 0.14); font-size: 18px; flex: none; }
+    .fd-mod:hover { color: #d4f34b; }
+    .fd-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+    .fd-chip { font-size: 0.76rem; padding: 4px 9px; border-radius: 999px; text-decoration: none; color: #eaf3ec; background: rgba(255, 255, 255, 0.07); border: 1px solid rgba(255, 255, 255, 0.12); white-space: nowrap; }
+    .fd-chip:hover { background: rgba(212, 243, 75, 0.2); border-color: #d4f34b; }
+    .fd-health { min-width: 90px; } .fd-health b { font-size: 0.8rem; display: block; margin-bottom: 5px; }
+
+    .fd-list { list-style: none; margin: 12px 0 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
+    .fd-list a { display: flex; align-items: center; gap: 12px; padding: 10px 8px; border-radius: 12px; text-decoration: none; color: #fff; }
+    .fd-list a:hover { background: rgba(255, 255, 255, 0.06); }
+    .fd-list .ic { width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; background: rgba(245, 184, 75, 0.16); flex: none; }
+    .fd-list .ic.ok { background: rgba(140, 214, 68, 0.16); }
+    .fd-list small { display: block; color: rgba(255, 255, 255, 0.58); font-size: 0.76rem; }
+    .fd-tools { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 14px; }
+    .fd-tool { display: flex; align-items: center; gap: 8px; padding: 10px 12px; border-radius: 12px; text-decoration: none; color: #fff; font-weight: 600; font-size: 0.88rem;
+      background: rgba(255, 255, 255, 0.07); border: 1px solid rgba(255, 255, 255, 0.12); }
+    .fd-tool:hover { background: linear-gradient(135deg, #d4f34b, #8cd644); color: #081c13; }
+
+    @media (max-width: 1200px) { .fd-kpis { grid-template-columns: repeat(2, 1fr); } .fd-row-1 { grid-template-columns: 1fr 1fr; } .fd-welcome { grid-column: 1 / -1; } }
+    @media (max-width: 900px) { .fd-row-2, .fd-row-3 { grid-template-columns: 1fr; } }
+    @media (max-width: 640px) { .fd-kpis, .fd-row-1 { grid-template-columns: 1fr; } .fd-bar-stats { grid-template-columns: repeat(2, 1fr); }
+      .fd-table .fd-hide { display: none; } .fd-water { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <div>
+        <a class="brand" href="farming.html">
+          <div class="brand-logo" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0b2217" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z" />
+              <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12" />
+            </svg>
+          </div>
+          <span>Malnad Smart Farms App</span>
+        </a>
+        <div class="sidebar-label">Farm Workspace</div>
+        <nav class="nav-list" id="sidebar-categories" aria-label="Main categories"></nav>
+      </div>
+
+      <div class="sidebar-card">
+        <div class="sidebar-card-title" data-kn="ಸ್ಮಾರ್ಟ್ ಫಾರ್ಮಿಂಗ್">Smart Farming</div>
+        <p data-kn="ಬೆಳೆ ಮಾರ್ಗದರ್ಶಿ, ಜಮೀನು ದಾಖಲೆ, ಅಡಿಕೆ ಮತ್ತು ಜೇನು ಯೋಜನೆ.">Crop guides, land records, areca and honey planners.</p>
+        <button type="button" class="logout-btn" id="logout-btn" data-kn="ಸೈನ್ ಔಟ್">Sign Out</button>
+      </div>
+    </aside>
+
+    <main class="main fd-main">
+      <header class="topbar">
+        <div class="greeting">
+          <div class="breadcrumb"><span data-kn="ಸ್ಮಾರ್ಟ್ ಫಾರ್ಮಿಂಗ್ ಆ್ಯಪ್">Smart Farming App</span> / <span data-kn="ಡ್ಯಾಶ್‌ಬೋರ್ಡ್">Dashboard</span></div>
+          <h1 data-kn="ಸ್ಮಾರ್ಟ್ ಫಾರ್ಮಿಂಗ್ ಡ್ಯಾಶ್‌ಬೋರ್ಡ್">Smart Farming Dashboard</h1>
+        </div>
+        <div class="topbar-actions">
+          <div class="user-pill">
+            <div class="avatar" id="user-avatar">DG</div>
+            <div>
+              <div class="user-name" id="user-name">Demo Grower</div>
+              <div class="user-role" id="user-email">you@example.com</div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <section class="fd-kpis" id="fd-kpis" aria-label="Key numbers"></section>
+
+      <section class="fd-row fd-row-1">
+        <article class="fd-card fd-welcome">
+          <img src="../assets/hero-farm.jpg" alt="" />
+          <div>
+            <small data-kn="ಮತ್ತೆ ಸ್ವಾಗತ,">Welcome back,</small>
+            <h2 id="fd-hello">Farmer</h2>
+            <p data-kn="ನಿಮ್ಮ ಬೆಳೆ, ಜಮೀನು ಮತ್ತು ನೀರಿನ ಸ್ಥಿತಿ ಒಂದೇ ಕಡೆ.">Your crops, land and water status in one place. Tap any box to open it.</p>
+          </div>
+          <a class="fd-link" href="land-registry.html?crop=all" data-kn="ಜಮೀನು ನೋಂದಾಯಿಸಿ →">Register your land →</a>
+        </article>
+
+        <article class="fd-card fd-gauge">
+          <div style="align-self: stretch; text-align: left;">
+            <h2 data-kn="ಬೆಳೆ ಆರೋಗ್ಯ">Crop Health</h2>
+            <div class="fd-sub"><span data-kn="ಎಲ್ಲಾ ಬೆಳೆ ಮಾರ್ಗದರ್ಶಿಗಳಿಂದ">From all crop guides</span><span class="fd-sample" data-kn="ಮಾದರಿ">sample</span></div>
+          </div>
+          <svg viewBox="0 0 200 120" id="fd-gauge-svg" aria-hidden="true"></svg>
+          <div class="fd-gauge-box"><span>0%</span><div><b id="fd-gauge-val">0%</b><br /><span data-kn="ಸರಿಯಾದ ಸ್ಥಿತಿ">in good condition</span></div><span>100%</span></div>
+        </article>
+
+        <article class="fd-card">
+          <h2 data-kn="ಮಣ್ಣು ಮತ್ತು ನೀರು">Soil &amp; Water</h2>
+          <div class="fd-sub"><span data-kn="ಸರಾಸರಿ ಮಣ್ಣಿನ ತೇವಾಂಶ">Average soil moisture</span><span class="fd-sample" data-kn="ಮಾದರಿ">sample</span></div>
+          <div class="fd-water">
+            <div>
+              <a class="fd-mini" href="crops.html?cat=all" id="fd-mini-water"></a>
+              <a class="fd-mini" href="land-registry.html?crop=all" id="fd-mini-land"></a>
+            </div>
+            <div class="fd-ring"><svg viewBox="0 0 120 120" id="fd-ring-svg" aria-hidden="true"></svg>
+              <div class="fd-ring-tx"><div><b id="fd-ring-val">0</b><span data-kn="ತೇವಾಂಶ %">moisture %</span></div></div></div>
+          </div>
+        </article>
+      </section>
+
+      <section class="fd-row fd-row-2">
+        <article class="fd-card fd-chart">
+          <h2 data-kn="ಮಲೆನಾಡು ತಿಂಗಳ ಮಳೆ">Monthly Rainfall — Malnad</h2>
+          <div class="fd-sub"><span data-kn="ಸಾಮಾನ್ಯ ಮಳೆ ಮಾದರಿ (ಅಂದಾಜು, ಮಿ.ಮೀ.)">Typical pattern (approximate, mm) — plan sowing before June</span><span class="fd-sample" data-kn="ಅಂದಾಜು">approx.</span></div>
+          <svg viewBox="0 0 640 250" id="fd-area-svg" role="img" aria-label="Approximate monthly rainfall in Malnad, highest in July"></svg>
+        </article>
+        <article class="fd-card">
+          <div class="fd-bars"><svg viewBox="0 0 320 170" id="fd-bar-svg" role="img" aria-label="Crop guides in each module"></svg></div>
+          <h2 style="margin-top: 16px;" data-kn="ಪ್ರತಿ ವಿಭಾಗದಲ್ಲಿ ಬೆಳೆಗಳು">Crops in Each Module</h2>
+          <div class="fd-sub" id="fd-bar-sub"></div>
+          <div class="fd-bar-stats" id="fd-bar-stats"></div>
+        </article>
+      </section>
+
+      <section class="fd-row fd-row-3">
+        <article class="fd-card">
+          <h2 data-kn="ಎಲ್ಲಾ ವಿಭಾಗಗಳು">All Modules</h2>
+          <div class="fd-sub" id="fd-mod-sub"></div>
+          <div style="overflow-x: auto;">
+            <table class="fd-table">
+              <thead><tr><th data-kn="ವಿಭಾಗ">Module</th><th class="fd-hide" data-kn="ಉಪ-ವಿಭಾಗಗಳು">Sub-modules</th><th data-kn="ಬೆಳೆಗಳು">Crops</th><th data-kn="ಆರೋಗ್ಯ">Health</th></tr></thead>
+              <tbody id="fd-mod-body"></tbody>
+            </table>
+          </div>
+        </article>
+        <article class="fd-card">
+          <h2 data-kn="ಗಮನ ಬೇಕಾದ ಬೆಳೆಗಳು">Needs Attention</h2>
+          <div class="fd-sub" id="fd-att-sub"></div>
+          <ul class="fd-list" id="fd-att-list"></ul>
+          <h2 style="margin-top: 18px;" data-kn="ಜಮೀನು ಮತ್ತು ಯೋಜನೆ">Land &amp; Planners</h2>
+          <div class="fd-tools">
+            <a class="fd-tool" href="land-registry.html?crop=all"><span aria-hidden="true">📋</span><span data-kn="ಜಮೀನು ನೋಂದಣಿ">Land Registry</span></a>
+            <a class="fd-tool" href="land-plan.html"><span aria-hidden="true">🗺️</span><span data-kn="ಜಮೀನು ಯೋಜನೆ">Land Plan</span></a>
+            <a class="fd-tool" href="areca.html"><span aria-hidden="true">🌴</span><span data-kn="ಅಡಿಕೆ">Areca</span></a>
+            <a class="fd-tool" href="honey.html"><span aria-hidden="true">🍯</span><span data-kn="ಜೇನು">Honey</span></a>
+          </div>
+        </article>
+      </section>
+    </main>
+  </div>
+
+  <script src="../scripts/agri-data.js?v=19"></script>
+  <script>
+    window.AgriHelpers.initShell("home");
+    (() => {
+      const esc = (t) => window.AgriHelpers.escapeHtml(String(t));
+      const cats = window.AgriModules.getScopedCategories("farming");
+      const entries = window.AgriModules.getScopedEntries("farming");
+      const stats = window.AgriHelpers.getSummaryStats("farming");
+      const crops = entries.filter((e) => e.itemType === "crop");
+      const attention = crops.filter((e) => e.crop.status === "attention");
+      const total = entries.length;
+      const subs = cats.reduce((n, c) => n + c.subCategories.length, 0);
+      const healthPct = crops.length ? Math.round(((crops.length - attention.length) / crops.length) * 100) : 0;
+      const moisture = stats.avgMoisture || Math.round(crops.reduce((s, e) => s + Number(e.crop.moisture || 0), 0) / Math.max(1, crops.length));
+      const lands = stats.registeredLandsCount || 0;
+
+      const name = sessionStorage.getItem("verdant_user_name") || "Farmer";
+      document.getElementById("fd-hello").textContent = name;
+
+      // KPI row
+      const kpi = (href, en, kn, val, extra, icon) => `<a class="fd-card fd-kpi" href="${href}"><div><small data-kn="${esc(kn)}">${esc(en)}</small><b>${esc(val)}${extra}</b></div><span class="fd-kpi-ic" aria-hidden="true">${icon}</span></a>`;
+      document.getElementById("fd-kpis").innerHTML =
+        kpi("crops.html?cat=all", "Crop Guides", "ಬೆಳೆ ಮಾರ್ಗದರ್ಶಿಗಳು", total, `<span class="fd-up">${cats.length} modules</span>`, "🌾") +
+        kpi("category.html?cat=all", "Sub-modules", "ಉಪ-ವಿಭಾಗಗಳು", subs, `<span class="fd-up">open all</span>`, "🗂️") +
+        kpi("crops.html?cat=all", "Good Condition", "ಸರಿಯಾದ ಸ್ಥಿತಿ", crops.length - attention.length, `<span class="fd-up">${healthPct}%</span>`, "✅") +
+        kpi("crops.html?cat=all", "Needs Water", "ನೀರು ಬೇಕು", attention.length, `<span class="fd-warn">check</span>`, "💧");
+
+      // Gauge (half circle)
+      const arc = (pct) => { const a = Math.PI * (1 - pct / 100); return `${(100 + 80 * Math.cos(a)).toFixed(1)} ${(100 - 80 * Math.sin(a)).toFixed(1)}`; };
+      document.getElementById("fd-gauge-svg").innerHTML = `<defs><linearGradient id="g1" x1="0" x2="1"><stop offset="0" stop-color="#8cd644"/><stop offset="1" stop-color="#d4f34b"/></linearGradient></defs>
+        <path d="M20 100 A80 80 0 0 1 180 100" fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="14" stroke-linecap="round"/>
+        <path d="M20 100 A80 80 0 0 1 ${arc(healthPct)}" fill="none" stroke="url(#g1)" stroke-width="14" stroke-linecap="round"/>
+        <circle cx="100" cy="78" r="20" fill="#8cd644"/><text x="100" y="85" text-anchor="middle" font-size="20">🌱</text>`;
+      document.getElementById("fd-gauge-val").textContent = healthPct + "%";
+
+      // Ring
+      const C = 2 * Math.PI * 48;
+      document.getElementById("fd-ring-svg").innerHTML = `<circle cx="60" cy="60" r="48" fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="10"/>
+        <circle cx="60" cy="60" r="48" fill="none" stroke="#4fc3a1" stroke-width="10" stroke-linecap="round" stroke-dasharray="${(C * moisture / 100).toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 60 60)"/>`;
+      document.getElementById("fd-ring-val").textContent = moisture;
+      document.getElementById("fd-mini-water").innerHTML = `<small data-kn="ನೀರು ಬೇಕಾದ ಬೆಳೆಗಳು">Crops needing water</small><b>${attention.length}</b>`;
+      document.getElementById("fd-mini-land").innerHTML = `<small data-kn="ನೋಂದಾಯಿತ ಜಮೀನು">Registered land records</small><b>${lands}</b>`;
+
+      // Area chart: approximate typical Malnad monthly rainfall (mm)
+      const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+      const rain = [2, 3, 12, 50, 110, 520, 780, 520, 230, 170, 60, 12];
+      const W = 640, H = 250, L = 44, R = 12, T = 14, B = 30, max = 800;
+      const x = (i) => L + (i * (W - L - R)) / 11, y = (v) => T + (H - T - B) * (1 - v / max);
+      let grid = "";
+      for (let v = 0; v <= max; v += 200) grid += `<line x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}" stroke="rgba(255,255,255,0.08)"/><text x="${L - 8}" y="${y(v) + 4}" text-anchor="end" font-size="11" fill="rgba(255,255,255,0.5)">${v}</text>`;
+      const pts = rain.map((v, i) => [x(i), y(v)]);
+      let d = `M${pts[0][0]} ${pts[0][1]}`;
+      for (let i = 1; i < pts.length; i++) { const cx = (pts[i - 1][0] + pts[i][0]) / 2; d += ` C${cx} ${pts[i - 1][1]} ${cx} ${pts[i][1]} ${pts[i][0]} ${pts[i][1]}`; }
+      const labels = months.map((m, i) => `<text x="${x(i)}" y="${H - 8}" text-anchor="middle" font-size="11" fill="rgba(255,255,255,0.55)">${m}</text>`).join("");
+      document.getElementById("fd-area-svg").innerHTML = `<defs><linearGradient id="ga" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4fc3a1" stop-opacity="0.55"/><stop offset="1" stop-color="#4fc3a1" stop-opacity="0"/></linearGradient></defs>
+        ${grid}<path d="${d} L${x(11)} ${y(0)} L${x(0)} ${y(0)} Z" fill="url(#ga)"/><path d="${d}" fill="none" stroke="#7fe0c2" stroke-width="3"/>
+        ${pts.map((p) => `<circle cx="${p[0]}" cy="${p[1]}" r="3.5" fill="#d4f34b"/>`).join("")}${labels}`;
+
+      // Bar chart: crop guides in each module (real counts)
+      const counts = cats.map((c) => c.subCategories.reduce((n, s) => n + s.crops.length, 0));
+      const bmax = Math.max(...counts, 1), bw = 320 / cats.length;
+      document.getElementById("fd-bar-svg").innerHTML = cats.map((c, i) => {
+        const h = (counts[i] / bmax) * 120, cx = bw * i + bw / 2;
+        return `<a href="category.html?cat=${c.id}"><rect x="${cx - 7}" y="${140 - h}" width="14" height="${h}" rx="7" fill="#ffffff"/>
+          <text x="${cx}" y="${132 - h}" text-anchor="middle" font-size="11" fill="#d4f34b" font-weight="700">${counts[i]}</text>
+          <text x="${cx}" y="160" text-anchor="middle" font-size="15">${c.icon}</text><title>${esc(c.name)}</title></a>`;
+      }).join("");
+      document.getElementById("fd-bar-sub").innerHTML = `<span class="fd-up">${total}</span> <span data-kn="ಬೆಳೆ ಮಾರ್ಗದರ್ಶಿಗಳು">crop guides</span> · <span>${cats.length}</span> <span data-kn="ವಿಭಾಗಗಳು">modules</span>`;
+      const bs = (icon, en, kn, val, pct) => `<div><small><i>${icon}</i><span data-kn="${esc(kn)}">${esc(en)}</span></small><b>${esc(val)}</b><div class="fd-track"><span style="width:${pct}%"></span></div></div>`;
+      document.getElementById("fd-bar-stats").innerHTML = bs("🌾", "Crops", "ಬೆಳೆಗಳು", total, 100) + bs("🗂️", "Sub-mods", "ಉಪ-ವಿಭಾಗ", subs, Math.min(100, subs * 5))
+        + bs("✅", "Healthy", "ಆರೋಗ್ಯ", healthPct + "%", healthPct) + bs("💧", "Moisture", "ತೇವಾಂಶ", moisture + "%", moisture);
+
+      // Modules table
+      document.getElementById("fd-mod-sub").innerHTML = `<span class="fd-up">${cats.length}</span> <span data-kn="ವಿಭಾಗಗಳು, ಯಾವುದನ್ನಾದರೂ ಒತ್ತಿ">modules — tap a name or sub-module to open</span>`;
+      document.getElementById("fd-mod-body").innerHTML = cats.map((c) => {
+        const cs = c.subCategories.flatMap((s) => s.crops);
+        const att = entries.filter((e) => e.cat.id === c.id && e.itemType === "crop" && e.crop.status === "attention").length;
+        const pct = cs.length ? Math.round(((cs.length - att) / cs.length) * 100) : 0;
+        const chips = c.subCategories.map((s) => `<a class="fd-chip" href="crops.html?cat=${c.id}&sub=${s.id}" data-kn="${esc(s.localName || s.name)}">${esc(s.name.split(" (")[0])}</a>`).join("");
+        return `<tr><td><a class="fd-mod" href="category.html?cat=${c.id}"><span aria-hidden="true">${c.icon}</span><span data-kn="${esc(c.localName.split(" •")[0])}">${esc(c.name.split(" (")[0])}</span></a>
+          <div class="fd-chips" style="margin-top:8px">${chips}</div></td>
+          <td class="fd-hide">${c.subCategories.length}</td><td>${cs.length}</td>
+          <td class="fd-health"><b>${pct}%</b><div class="fd-track"><span style="width:${pct}%"></span></div></td></tr>`;
+      }).join("");
+
+      // Needs attention list
+      document.getElementById("fd-att-sub").innerHTML = `<span class="fd-warn">${attention.length}</span> <span data-kn="ಬೆಳೆಗಳಿಗೆ ನೀರು ಬೇಕು (ಮಾದರಿ)">crops need water (sample)</span>`;
+      const list = attention.length ? attention.slice(0, 5) : crops.slice(0, 3);
+      document.getElementById("fd-att-list").innerHTML = list.map((e) => `<li><a href="crop-detail.html?id=${encodeURIComponent(e.crop.id)}">
+          <span class="ic ${attention.length ? "" : "ok"}" aria-hidden="true">${e.crop.icon || "🌱"}</span>
+          <span><b>${esc(e.crop.name)}</b><small>${esc(e.subCat.name.split(" (")[0])} · ${esc(e.crop.moisture)}% <span data-kn="ತೇವಾಂಶ">moisture</span></small></span></a></li>`).join("");
+
+      window.AgriI18n.applyDOM();
+    })();
+  </script>
+</body>
+</html>

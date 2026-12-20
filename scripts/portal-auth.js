@@ -8,7 +8,7 @@
       desc: "Explore 81+ English & Kannada crop guides, Land Registry, intercrop & beekeeping planners for farmers everywhere.",
       backHref: "../index.html",
       backLabel: "← Main Site",
-      nextDefault: "../dashboard.html",
+      nextDefault: "../app/farming.html",
       img: "../assets/hero-farm.jpg",
       kpis: [
         { label: "Crop Guides", val: "81+", sub: "English & Kannada" },
