@@ -52,7 +52,7 @@
   window.AGRI_CATEGORIES = [
     {
       id: "horticulture",
-      name: "Thotagarike Bele (Horticulture)",
+      name: "Horticulture Crops (ತೋಟಗಾರಿಕೆ ಬೆಳೆ)",
       localName: "ತೋಟಗಾರಿಕೆ ಬೆಳೆ • Pomology, Olericulture, Plantation, Flowers, Spices & Medicinal",
       desc: "Complete Karnataka & Indian horticulture: Fruit Crops, Vegetables, Plantation, Flowers, Spices & Medicinal Plants.",
       icon: "🥭",
