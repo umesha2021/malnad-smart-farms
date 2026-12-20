@@ -175,8 +175,8 @@
                   </span>
                   <span data-kn="ಮಲೆನಾಡು ಸ್ಮಾರ್ಟ್ ಫಾರ್ಮ್ಸ್">Malnad Smart Farms</span>
                 </a>
-                <p data-kn="ಕರ್ನಾಟಕದ ಮಲೆನಾಡು ರೈತರಿಗಾಗಿ ಸರಳ ಮತ್ತು ಉಪಯುಕ್ತ ಕೃಷಿ ತಂತ್ರಜ್ಞಾನ. ಸಂಸ್ಥಾಪಕರು: ಉಮೇಶ ಟಿ.">
-                  Simple, practical farming tools built in Malnad, Karnataka. Founded by Umesha T.
+                <p data-kn="ಕರ್ನಾಟಕದ ಮಲೆನಾಡಿನಲ್ಲಿ ಆರಂಭವಾಗಿ, ಎಲ್ಲೆಡೆಯ ರೈತರಿಗಾಗಿ ಸರಳ ಮತ್ತು ಉಪಯುಕ್ತ ಕೃಷಿ ತಂತ್ರಜ್ಞಾನ. ಸಂಸ್ಥಾಪಕರು: ಉಮೇಶ ಟಿ.">
+                  Started in Malnad, Karnataka — simple, practical farming tools built for farmers everywhere. Founded by Umesha T.
                 </p>
               </div>
 
@@ -207,7 +207,7 @@
             </div>
 
             <div class="footer-legal">
-              <span data-kn="ಮಲೆನಾಡು, ಕರ್ನಾಟಕದಲ್ಲಿ ತಯಾರಿಸಲಾಗಿದೆ">Made in Malnad, Karnataka</span>
+              <span data-kn="ಮಲೆನಾಡಿನಲ್ಲಿ ಆರಂಭ · ಎಲ್ಲೆಡೆಯ ರೈತರಿಗಾಗಿ">Started in Malnad, Karnataka &middot; For farmers everywhere</span>
               <span>&copy; 2026 Malnad Smart Farms</span>
               <span data-kn="ಪೋರ್ಟಲ್‌ಗಳು ಸದ್ಯಕ್ಕೆ ಡೆಮೋ ಮಾತ್ರ">Portals are demo only</span>
             </div>

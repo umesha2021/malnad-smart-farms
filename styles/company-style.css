@@ -958,6 +958,100 @@ main, section, article, .grid-2, .grid-3, .grid-4, .split-section, .hero-top, .h
   font-weight: 700;
 }
 
+.calendar-crop-picker {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  padding: 16px;
+  margin-bottom: 20px;
+  box-shadow: var(--shadow-sm);
+}
+
+.calendar-picker-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.calendar-picker-label {
+  font-size: 0.94rem;
+  font-weight: 700;
+  color: var(--forest);
+}
+
+.calendar-crop-count {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--ink-muted);
+}
+
+.calendar-crop-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.crop-chip {
+  min-height: var(--tap-min);
+  padding: 8px 14px;
+  border-radius: var(--radius-pill);
+  border: 1.5px solid var(--border);
+  background: var(--cream);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  max-width: 100%;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.crop-chip:hover {
+  border-color: var(--leaf);
+  background: var(--emerald-100);
+}
+
+.crop-chip.active {
+  background: var(--forest);
+  border-color: var(--forest);
+  color: #ffffff;
+}
+
+.crop-chip-action {
+  background: var(--areca-soft);
+  border-color: rgba(224, 165, 38, 0.55);
+  color: var(--forest-deep);
+  font-weight: 700;
+}
+
+.crop-chip-action:hover {
+  background: var(--areca);
+  border-color: var(--areca);
+  color: var(--forest-deep);
+}
+
+.crop-chip-icon {
+  font-size: 1.05rem;
+  line-height: 1;
+}
+
+.calendar-disclaimer {
+  margin-top: 18px;
+  padding: 12px 16px;
+  border-radius: 12px;
+  background: var(--soil-soft);
+  border: 1px solid rgba(122, 75, 42, 0.25);
+  color: var(--soil);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
 .calendar-grid {
   display: grid;
   grid-template-columns: 1fr;
@@ -988,8 +1082,14 @@ main, section, article, .grid-2, .grid-3, .grid-4, .split-section, .hero-top, .h
   gap: 10px;
 }
 
-.calendar-card[data-crop="areca"] { border-top-color: var(--areca); }
 .calendar-card[data-crop="paddy"] { border-top-color: var(--leaf); }
+.calendar-card[data-crop="wheat"] { border-top-color: var(--areca); }
+.calendar-card[data-crop="vegetables"] { border-top-color: var(--soil); }
+.calendar-card[data-crop="sugarcane"] { border-top-color: var(--forest); }
+.calendar-card[data-crop="maize"] { border-top-color: var(--areca); }
+.calendar-card[data-crop="cotton"] { border-top-color: var(--leaf-dark); }
+.calendar-card[data-crop="fruits"] { border-top-color: var(--soil); }
+.calendar-card[data-crop="areca"] { border-top-color: var(--areca); }
 .calendar-card[data-crop="coffee"] { border-top-color: var(--soil); }
 .calendar-card[data-crop="pepper"] { border-top-color: var(--forest); }
 
