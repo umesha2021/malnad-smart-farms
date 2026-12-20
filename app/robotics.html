@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Malnad Smart Farms App — Robotics in Agriculture</title>
-  <link rel="stylesheet" href="../styles/agri-style.css?v=8" />
+  <link rel="stylesheet" href="../styles/agri-style.css?v=10" />
   <style>
     .robo-banner {
       position: relative;
@@ -147,19 +147,19 @@
       </header>
 
       <section class="robo-banner">
-        <img src="../assets/agri-robotics.jpg" alt="Autonomous solar-assisted agricultural rover navigating crop rows" />
+        <img src="../assets/agri-robotics.jpg" alt="Agricultural rover concept for field row work" />
         <div class="robo-banner-content">
-          <span class="crop-stage-pill">STM32H7 &bull; RTK-GPS 2 cm &bull; LiDAR &amp; Vision AI</span>
-          <h2 style="font-family: Fraunces, Georgia, serif; font-size: clamp(1.6rem, 2.8vw, 2.3rem); margin-bottom: 6px;">Autonomous Field Rovers &amp; Precision Agri-Drones</h2>
-          <p style="font-size: 0.9rem; color: rgba(255,255,255,0.88);">Dispatch modular paddy weeders, spot-spray rovers, and NDVI survey drones engineered for Malnad terraces, orchards, and wetland paddy fields.</p>
+          <span class="crop-stage-pill">Prototypes &amp; Planned Units &bull; TVSD Coming 2 September 2027</span>
+          <h2 style="font-size: clamp(1.45rem, 2.8vw, 2.2rem); margin-bottom: 6px;">Field Rovers, Agri Drones &amp; LoRa Sensors</h2>
+          <p style="font-size: 0.92rem; color: rgba(255,255,255,0.9);">Explore planned farm automation tools — weeding rover, TVSD rice transplanter (simulation stage), LoRa paddy water sensor, spraying &amp; seed drones. No unverified field claims.</p>
         </div>
       </section>
 
       <div class="stats-grid">
-        <article class="stat-card"><div class="stat-head"><span>Active Fleet</span></div><div class="stat-value">4 Units</div><div class="stat-trend">2 Rovers &bull; 2 Drones</div></article>
-        <article class="stat-card"><div class="stat-head"><span>Avg Battery SoC</span></div><div class="stat-value">89%</div><div class="stat-trend">48V LiFePO₄ + Solar</div></article>
-        <article class="stat-card"><div class="stat-head"><span>Spray / Water Saved</span></div><div class="stat-value">72%</div><div class="stat-trend">Targeted AI nozzles</div></article>
-        <article class="stat-card"><div class="stat-head"><span>RTK Fix Accuracy</span></div><div class="stat-value">1.8 cm</div><div class="stat-trend">LoRa 868 MHz link</div></article>
+        <article class="stat-card"><div class="stat-head"><span>Catalog Units</span></div><div class="stat-value" id="robo-unit-count">0</div><div class="stat-trend">Rovers, drones &amp; sensors</div></article>
+        <article class="stat-card"><div class="stat-head"><span>TVSD Transplanter</span></div><div class="stat-value" style="font-size: 1.2rem;">2 Sep 2027</div><div class="stat-trend">Computer simulation stage</div></article>
+        <article class="stat-card"><div class="stat-head"><span>LoRa Water Sensor</span></div><div class="stat-value" style="font-size: 1.2rem;">Pilot Design</div><div class="stat-trend">Field trials planned</div></article>
+        <article class="stat-card"><div class="stat-head"><span>Performance Data</span></div><div class="stat-value" style="font-size: 1.2rem;">Pending</div><div class="stat-trend">Published after real trials</div></article>
       </div>
 
       <section class="robo-grid">
@@ -178,10 +178,13 @@
               <div class="form-field">
                 <label for="r-unit">Robot / Drone Unit</label>
                 <select id="r-unit">
-                  <option value="paddy">Modular Paddy Weeder Rover (STM32)</option>
-                  <option value="sprayer">AI Targeted Crop Sprayer Rover</option>
-                  <option value="ndvi">Multispectral NDVI Survey Drone</option>
-                  <option value="spraydrone">16L Autonomous Spray Drone</option>
+                  <option value="paddy">Weeding Rover (Prototype)</option>
+                  <option value="tvsd">TVSD Rice Transplanter (Coming 2 Sep 2027)</option>
+                  <option value="lora">LoRa Water Sensor (Pilot design)</option>
+                  <option value="sprayer">Field Sprayer Rover (Concept)</option>
+                  <option value="spraydrone">Spraying Drone (Pilot planning)</option>
+                  <option value="seeddrone">Seed Drone (Concept)</option>
+                  <option value="ndvi">Crop Survey Drone (Pilot planning)</option>
                 </select>
               </div>
               <div class="form-field">
@@ -217,18 +220,14 @@
           <div id="mission-list"></div>
 
           <div style="margin-top: 16px;">
-            <h3 style="font-size: 0.94rem; font-weight: 700; margin-bottom: 8px;">Hardware Architecture Specs</h3>
+            <h3 style="font-size: 0.94rem; font-weight: 700; margin-bottom: 6px;">All Robotics, Drone &amp; Sensor Units</h3>
+            <p style="font-size: 0.8rem; color: var(--text-muted); margin-bottom: 8px;">Click any unit to open its detail page. Savings and field speed will be published after real field trials.</p>
             <div class="table-wrap">
               <table>
                 <thead>
-                  <tr><th>Unit</th><th>Compute / Link</th><th>Coverage</th><th>Savings</th></tr>
+                  <tr><th>Unit</th><th>Category</th><th>Status</th><th>Guide</th></tr>
                 </thead>
-                <tbody>
-                  <tr><td><strong>Paddy Weeder Rover</strong></td><td>STM32H7 + RTK</td><td>2.5 ac/day</td><td>75% labour</td></tr>
-                  <tr><td><strong>AI Sprayer Rover</strong></td><td>ROS2 + LoRa</td><td>4.0 ac/day</td><td>60% chemical</td></tr>
-                  <tr><td><strong>NDVI Survey Drone</strong></td><td>5-Band NIR + RTK</td><td>40 ac/hr</td><td>Early stress</td></tr>
-                  <tr><td><strong>16L Spray Drone</strong></td><td>Radar + ULV</td><td>25 ac/day</td><td>90% water</td></tr>
-                </tbody>
+                <tbody id="robo-catalog-tbody"></tbody>
               </table>
             </div>
           </div>
@@ -241,7 +240,7 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="../scripts/agri-data.js?v=12"></script>
+  <script src="../scripts/agri-data.js?v=13"></script>
   <script>
     window.AgriHelpers.initShell("robotics");
 
@@ -253,11 +252,56 @@
     };
 
     const UNITS = {
-      paddy: { label: "Paddy Weeder Rover", rateAcHr: 0.45, batteryHrs: 6, note: "STM32H7 row-following rotary weeder" },
-      sprayer: { label: "AI Targeted Sprayer Rover", rateAcHr: 0.65, batteryHrs: 8, note: "60L smart solenoid spot-spray" },
-      ndvi: { label: "NDVI Survey Drone", rateAcHr: 25, batteryHrs: 0.63, note: "5-band RedEdge + NIR canopy map" },
-      spraydrone: { label: "16L Foliar Spray Drone", rateAcHr: 6, batteryHrs: 0.3, note: "8–10 L/acre ULV droplets" }
+      paddy: { label: "Weeding Rover", note: "Prototype stage — field testing pending" },
+      tvsd: { label: "TVSD Rice Transplanter", note: "Coming 2 September 2027 (computer simulation only)" },
+      lora: { label: "LoRa Water Sensor", note: "Pilot design for paddy water monitoring" },
+      sprayer: { label: "Field Sprayer Rover", note: "Concept stage — no verified savings numbers yet" },
+      spraydrone: { label: "Spraying Drone", note: "Follow DGCA rules & label dosage; trials pending" },
+      seeddrone: { label: "Seed Drone", note: "Concept stage for cover-crop & paddy broadcasting" },
+      ndvi: { label: "Crop Survey Drone", note: "Overhead scouting workflow — pilot planning" }
     };
+
+    // Populate robotics catalog count & table from scripts/agri-data.js
+    (() => {
+      const roboCat = window.AgriHelpers.getCategory("robotics_agri");
+      const tbody = document.getElementById("robo-catalog-tbody");
+      let total = 0;
+      tbody.replaceChildren();
+      if (roboCat) {
+        roboCat.subCategories.forEach((sc) => {
+          sc.crops.forEach((u) => {
+            total += 1;
+            const tr = document.createElement("tr");
+            const tdName = document.createElement("td");
+            const a = document.createElement("a");
+            a.className = "crumb-link";
+            a.href = window.AgriHelpers.getCropUrl(u.id);
+            a.textContent = `${u.icon} ${u.name}`;
+            tdName.appendChild(a);
+
+            const tdSub = document.createElement("td");
+            tdSub.textContent = sc.name;
+
+            const tdStatus = document.createElement("td");
+            tdStatus.textContent = u.statusLabel || u.season;
+
+            const tdOpen = document.createElement("td");
+            const open = document.createElement("a");
+            open.className = "crumb-link";
+            open.href = window.AgriHelpers.getCropUrl(u.id);
+            open.textContent = "Open →";
+            tdOpen.appendChild(open);
+
+            tr.appendChild(tdName);
+            tr.appendChild(tdSub);
+            tr.appendChild(tdStatus);
+            tr.appendChild(tdOpen);
+            tbody.appendChild(tr);
+          });
+        });
+      }
+      document.getElementById("robo-unit-count").textContent = `${total} Units`;
+    })();
 
     const KEY = "malnad_robotics_missions_v1";
     const defaults = [
@@ -283,11 +327,9 @@
     function updateEstimate() {
       const unitKey = document.getElementById("r-unit").value;
       const acres = Math.max(0.5, Number(document.getElementById("r-acres").value) || 1);
-      const u = UNITS[unitKey];
-      const hrs = (acres / u.rateAcHr).toFixed(1);
-      const packs = Math.max(1, Math.ceil(Number(hrs) / u.batteryHrs));
-      document.getElementById("mission-estimate").innerHTML =
-        `⚡ <strong>${u.label}:</strong> Estimated time <strong>${hrs} hrs</strong> (${packs} battery cycle${packs > 1 ? "s" : ""}) &bull; ${u.note}.`;
+      const u = UNITS[unitKey] || UNITS.paddy;
+      document.getElementById("mission-estimate").textContent =
+        `Demo planner note — ${u.label} for ${acres} ac: ${u.note}. Real runtime and field coverage depend on soil, crop rows, and weather.`;
     }
 
     function renderMissions() {

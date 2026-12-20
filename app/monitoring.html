@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Malnad Smart Farms App — Crop &amp; Sensor Monitoring Hub</title>
-  <link rel="stylesheet" href="../styles/agri-style.css?v=8" />
+  <link rel="stylesheet" href="../styles/agri-style.css?v=10" />
 </head>
 <body>
   <div class="layout">
@@ -79,7 +79,7 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="../scripts/agri-data.js?v=12"></script>
+  <script src="../scripts/agri-data.js?v=13"></script>
   <script>
     window.AgriHelpers.initShell("monitoring");
 
@@ -90,7 +90,7 @@
       setTimeout(() => t.classList.remove("show"), 2600);
     };
 
-    const watchEntries = window.AgriHelpers.getAllCropEntries().filter((e) => e.crop.status === "attention");
+    const watchEntries = window.AgriHelpers.getAllCropEntries().filter((e) => e.itemType === "crop" && e.crop.status === "attention");
     const watchGrid = document.getElementById("watch-grid");
     watchGrid.innerHTML = watchEntries.map(({ cat, subCat, crop }) => `
       <a class="subcrop-box" href="${window.AgriHelpers.getCropUrl(crop.id)}">

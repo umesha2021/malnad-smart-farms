@@ -1,26 +1,27 @@
-@import url("https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Noto+Sans+Kannada:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Noto+Sans+Kannada:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Poppins:wght@600;700;800&display=swap");
 
 :root {
-  --bg-page: #f2f6f3;
+  --bg-page: #f7f3e8;
   --bg-card: #ffffff;
-  --forest-950: #081c13;
-  --forest-900: #0f2f20;
-  --forest-800: #17432d;
-  --forest-700: #215b3e;
-  --emerald-500: #2e8b57;
-  --emerald-400: #46a870;
-  --emerald-100: #e6f4ec;
-  --harvest-400: #e0a43b;
-  --harvest-300: #f3c66b;
+  --forest-950: #09261c;
+  --forest-900: #0f3d2e;
+  --forest-800: #174f3b;
+  --forest-700: #216348;
+  --emerald-500: #3f8f4f;
+  --emerald-400: #55a864;
+  --emerald-100: #e7f3ea;
+  --harvest-400: #e0a526;
+  --harvest-300: #f0c259;
   --harvest-100: #fdf4e1;
-  --text-primary: #112218;
-  --text-secondary: #4a6053;
-  --text-muted: #6f8578;
-  --border: #dce6de;
-  --shadow-sm: 0 6px 20px -8px rgba(15, 47, 32, 0.09);
-  --shadow-md: 0 22px 48px -16px rgba(15, 47, 32, 0.18);
-  --shadow-glow: 0 12px 28px -10px rgba(46, 139, 87, 0.48);
-  --radius-lg: 22px;
+  --soil-600: #7a4b2a;
+  --text-primary: #1c2321;
+  --text-secondary: #43524d;
+  --text-muted: #5d6f68;
+  --border: #dfd9c8;
+  --shadow-sm: 0 6px 18px -8px rgba(15, 61, 46, 0.1);
+  --shadow-md: 0 18px 40px -16px rgba(15, 61, 46, 0.18);
+  --shadow-glow: 0 10px 24px -10px rgba(63, 143, 79, 0.45);
+  --radius-lg: 16px;
   --radius-md: 16px;
 }
 
@@ -30,41 +31,72 @@
   padding: 0;
 }
 
+html {
+  overflow-x: clip;
+  font-size: 16px;
+}
+
 body {
   min-height: 100vh;
+  overflow-x: clip;
   font-family: "Plus Jakarta Sans", "Noto Sans Kannada", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 16px;
   background:
-    radial-gradient(circle at 92% 4%, rgba(224, 164, 59, 0.14), transparent 32%),
-    radial-gradient(circle at 14% 92%, rgba(70, 168, 112, 0.13), transparent 36%),
+    radial-gradient(circle at 92% 4%, rgba(224, 165, 38, 0.12), transparent 34%),
+    radial-gradient(circle at 12% 92%, rgba(63, 143, 79, 0.1), transparent 38%),
     var(--bg-page);
   color: var(--text-primary);
-  line-height: 1.52;
+  line-height: 1.55;
   -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, .box-title, .panel-title, .brand {
+  font-family: "Poppins", "Noto Sans Kannada", "Plus Jakarta Sans", sans-serif;
 }
 
 .layout {
   min-height: 100vh;
   display: grid;
-  grid-template-columns: 286px 1fr;
+  grid-template-columns: 280px minmax(0, 1fr);
 }
 
-/* Sidebar */
+/* Sidebar (scrolls independently on desktop) */
 .sidebar {
   position: sticky;
   top: 0;
   height: 100vh;
+  height: 100dvh;
   overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior: contain;
   background:
-    radial-gradient(circle at 15% 6%, rgba(70, 168, 112, 0.18), transparent 38%),
+    radial-gradient(circle at 15% 6%, rgba(63, 143, 79, 0.22), transparent 38%),
     linear-gradient(178deg, var(--forest-950) 0%, var(--forest-900) 56%, var(--forest-800) 100%);
-  color: #eef7f1;
-  padding: 24px 16px;
+  color: #f3f7f1;
+  padding: 20px 14px 22px;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  border-right: 1px solid rgba(255, 255, 255, 0.08);
+  gap: 14px;
+  border-right: 1px solid rgba(255, 255, 255, 0.1);
   scrollbar-width: thin;
-  scrollbar-color: rgba(255, 255, 255, 0.18) transparent;
+  scrollbar-color: rgba(224, 165, 38, 0.5) rgba(255, 255, 255, 0.06);
+}
+
+.sidebar::-webkit-scrollbar {
+  width: 7px;
+}
+
+.sidebar::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.sidebar::-webkit-scrollbar-thumb {
+  background: rgba(224, 165, 38, 0.5);
+  border-radius: 999px;
+}
+
+.sidebar > div:first-of-type {
+  flex: 1 0 auto;
 }
 
 .brand {
@@ -109,32 +141,34 @@ body {
 
 .cat-nav-item {
   border: none;
+  border-left: 3px solid transparent;
   background: transparent;
-  color: rgba(238, 247, 241, 0.82);
-  font-size: 0.87rem;
+  color: rgba(243, 247, 241, 0.86);
+  font-size: 0.9rem;
   font-weight: 600;
-  padding: 9px 12px;
-  border-radius: 12px;
+  min-height: 44px;
+  padding: 8px 11px;
+  border-radius: 10px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
+  gap: 8px;
   cursor: pointer;
   text-decoration: none;
-  transition: background 0.18s ease, color 0.18s ease, transform 0.15s ease;
+  transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease;
 }
 
 .cat-nav-item:hover {
-  background: rgba(255, 255, 255, 0.09);
+  background: rgba(255, 255, 255, 0.1);
   color: #ffffff;
-  transform: translateX(2px);
 }
 
 .cat-nav-item.active {
-  background: linear-gradient(135deg, rgba(70, 168, 112, 0.34), rgba(224, 164, 59, 0.22));
+  background: rgba(224, 165, 38, 0.22);
+  border-left-color: #e0a526;
   color: #ffffff;
   font-weight: 700;
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.2), 0 6px 16px -8px rgba(0, 0, 0, 0.4);
+  box-shadow: inset 0 0 0 1px rgba(224, 165, 38, 0.38);
 }
 
 .cat-nav-left {
@@ -162,11 +196,12 @@ body {
 }
 
 .sidebar-card {
-  background: rgba(255, 255, 255, 0.07);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  border-radius: 16px;
-  padding: 15px;
-  margin-top: 20px;
+  flex-shrink: 0;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 14px;
+  padding: 14px;
+  margin-top: auto;
 }
 
 .sidebar-card-title {
@@ -301,21 +336,22 @@ body {
 }
 
 .secondary-action {
-  height: 40px;
-  padding: 0 15px;
+  min-height: 44px;
+  padding: 8px 15px;
   border: 1.5px solid var(--border);
-  border-radius: 11px;
+  border-radius: 12px;
   background: var(--bg-card);
   color: var(--text-primary);
   font-family: inherit;
-  font-size: 0.84rem;
+  font-size: 0.9rem;
   font-weight: 600;
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 7px;
   cursor: pointer;
   text-decoration: none;
-  box-shadow: 0 2px 6px rgba(17, 51, 34, 0.04);
+  box-shadow: 0 2px 6px rgba(15, 61, 46, 0.05);
   transition: border-color 0.16s ease, background 0.16s ease, transform 0.15s ease;
 }
 
@@ -326,17 +362,18 @@ body {
 }
 
 .primary-action {
-  height: 40px;
-  padding: 0 18px;
+  min-height: 44px;
+  padding: 8px 18px;
   border: none;
-  border-radius: 11px;
-  background: linear-gradient(135deg, var(--forest-800), var(--emerald-500));
+  border-radius: 12px;
+  background: linear-gradient(135deg, var(--forest-900), var(--emerald-500));
   color: #ffffff;
   font-family: inherit;
-  font-size: 0.85rem;
+  font-size: 0.9rem;
   font-weight: 700;
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 8px;
   cursor: pointer;
   text-decoration: none;
@@ -393,9 +430,9 @@ body {
 }
 
 .hero-command-banner h2 {
-  font-family: "Fraunces", "Plus Jakarta Sans", Georgia, serif;
+  font-family: "Poppins", "Noto Sans Kannada", "Plus Jakarta Sans", sans-serif;
   font-size: clamp(1.38rem, 2.3vw, 1.9rem);
-  line-height: 1.18;
+  line-height: 1.22;
   margin-bottom: 8px;
 }
 
@@ -610,11 +647,18 @@ body {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 10px;
   padding-top: 12px;
-  border-top: 1px solid #edf3ee;
-  font-size: 0.84rem;
+  border-top: 1px solid #ece7d8;
+  font-size: 0.88rem;
   font-weight: 700;
   color: var(--forest-700);
+}
+
+.box-footer span:last-child,
+.sub-open span:last-child {
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 /* Sub-Crop Boxes */
@@ -730,9 +774,18 @@ body {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  font-size: 0.8rem;
+  gap: 10px;
+  font-size: 0.85rem;
   font-weight: 700;
   color: var(--emerald-500);
+  padding-top: 6px;
+}
+
+.sub-open span:first-child {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 /* Crop Detail View */
@@ -779,7 +832,7 @@ body {
 }
 
 .crop-banner h2 {
-  font-family: "Fraunces", "Plus Jakarta Sans", Georgia, serif;
+  font-family: "Poppins", "Noto Sans Kannada", "Plus Jakarta Sans", sans-serif;
   font-size: clamp(1.3rem, 2.1vw, 1.7rem);
   font-weight: 700;
   margin-bottom: 5px;
@@ -1434,29 +1487,51 @@ tr:last-child td {
   }
 }
 
-@media (max-width: 820px) {
+@media (max-width: 900px) {
   .layout {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .sidebar {
-    position: static;
-    height: auto;
-    padding: 16px;
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    width: min(300px, 86vw);
+    height: 100dvh;
+    z-index: 1200;
+    transform: translateX(-105%);
+    transition: transform 0.24s ease;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+    padding-top: 18px;
   }
 
-  .nav-list {
-    flex-direction: row;
-    overflow-x: auto;
-    padding-bottom: 4px;
+  .sidebar.is-open {
+    transform: translateX(0);
   }
 
-  .cat-nav-item {
-    flex-shrink: 0;
+  .sidebar-close-btn {
+    display: inline-flex;
+  }
+
+  .mobile-app-bar {
+    display: flex;
   }
 
   .sidebar-card {
+    display: block;
+  }
+
+  body.drawer-open {
+    overflow: hidden;
+  }
+
+  .agrix-nav {
     display: none;
+  }
+
+  .agrix-mobile-menu-btn {
+    display: inline-flex;
   }
 }
 
@@ -1467,8 +1542,114 @@ tr:last-child td {
   .agronomy-grid,
   .monitor-form,
   .monitor-split,
-  .hero-command-metrics {
-    grid-template-columns: 1fr;
+  .hero-command-metrics,
+  .monthly-tasks-grid,
+  .pest-cards-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .main {
+    padding: 14px 12px 24px;
+    gap: 16px;
+  }
+
+  .topbar {
+    gap: 10px;
+  }
+
+  .breadcrumb {
+    display: none;
+  }
+
+  .topbar-actions {
+    width: 100%;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .topbar-actions > .secondary-action,
+  .topbar-actions > .primary-action {
+    flex: 1 1 auto;
+    min-height: 44px;
+    font-size: 0.88rem;
+  }
+
+  .user-pill {
+    display: none;
+  }
+
+  .back-mobile-short {
+    font-size: 0 !important;
+    padding: 0 14px !important;
+    min-width: 84px;
+    flex: 0 0 auto !important;
+  }
+
+  .back-mobile-short::after {
+    content: "← Back";
+    font-size: 0.9rem;
+    font-weight: 700;
+  }
+
+  body.lang-kn .back-mobile-short::after {
+    content: "← ಹಿಂದೆ";
+  }
+
+  .box-card,
+  .subcrop-box,
+  .panel,
+  .stat-card {
+    padding: 16px;
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .box-footer {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .box-footer span:last-child {
+    align-self: flex-end;
+  }
+
+  .sub-head {
+    flex-wrap: wrap;
+  }
+
+  .sub-metrics {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+    padding: 9px;
+  }
+
+  .search-box {
+    min-width: 0;
+    max-width: 100%;
+    width: 100%;
+  }
+
+  .app-footer {
+    flex-direction: column;
+    align-items: stretch;
+    text-align: center;
+  }
+
+  .app-footer-actions {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .app-footer-actions .secondary-action {
+    width: 100%;
+  }
+
+  .global-app-search {
+    order: -1;
+    flex: 1 1 100%;
+    max-width: 100%;
+    min-width: 0;
   }
 }
 
@@ -1879,6 +2060,472 @@ body.agrix-app {
 
 @media (max-width: 680px) {
   .agrix-mini-grid-4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  body.agrix-app {
+    padding: 10px;
+  }
+  .agrix-window {
+    border-radius: 18px;
+    padding: 14px;
+    gap: 16px;
+  }
+  .agrix-right-tools {
+    width: 100%;
+    flex-wrap: wrap;
+  }
+  .agrix-user-pill {
+    display: none;
+  }
+}
+
+/* ==========================================================================
+   Task 3 Shared Components: Mobile Bar, Drawer, Demo Bar, i18n, Global Search,
+   Monthly Tasks, Pest Icon Cards, Ask KVK Card, Empty State, App Footer
+   ========================================================================== */
+.box-card,
+.subcrop-box,
+.panel,
+.stat-card,
+.agro-item,
+.greeting,
+.cat-nav-left {
+  min-width: 0;
+}
+
+.mobile-app-bar {
+  display: none;
+  position: sticky;
+  top: 0;
+  z-index: 900;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px;
+  background: var(--forest-900);
+  color: #ffffff;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 6px 20px rgba(15, 61, 46, 0.18);
+}
+
+.mobile-menu-btn,
+.agrix-mobile-menu-btn {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  background: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.agrix-mobile-menu-btn {
+  display: none;
+}
+
+.mobile-app-brand {
+  color: #ffffff;
+  text-decoration: none;
+  font-family: "Poppins", "Noto Sans Kannada", sans-serif;
+  font-weight: 700;
+  font-size: clamp(0.92rem, 3.8vw, 1.05rem);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+  flex: 1;
+}
+
+.sidebar-close-btn {
+  display: none;
+  align-self: flex-end;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+  font-size: 1.6rem;
+  line-height: 1;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  margin-bottom: 4px;
+}
+
+.sidebar-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(9, 38, 28, 0.62);
+  z-index: 1150;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+}
+
+.sidebar-backdrop.is-open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.sidebar-lang-wrap {
+  padding: 0 4px 12px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  margin-bottom: 8px;
+}
+
+.app-lang-toggle {
+  display: inline-flex;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  border-radius: 999px;
+  padding: 3px;
+  gap: 2px;
+  flex-shrink: 0;
+}
+
+.app-lang-btn {
+  border: none;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.88);
+  font-family: "Plus Jakarta Sans", "Noto Sans Kannada", sans-serif;
+  font-size: 0.78rem;
+  font-weight: 700;
+  min-height: 36px;
+  padding: 0 11px;
+  border-radius: 999px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.app-lang-btn.kn {
+  font-family: "Noto Sans Kannada", "Plus Jakarta Sans", sans-serif;
+}
+
+.app-lang-btn.active {
+  background: var(--harvest-400);
+  color: var(--text-primary);
+}
+
+/* Static demo notice bar at top of content (never overlaps cards) */
+.demo-data-bar {
+  width: 100%;
+  background: #fdf4e1;
+  border: 1px solid rgba(224, 165, 38, 0.65);
+  border-left: 4px solid var(--harvest-400);
+  color: var(--text-primary);
+  border-radius: 12px;
+  padding: 9px 14px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.demo-data-bar.is-dark {
+  background: rgba(224, 165, 38, 0.2);
+  border-color: rgba(224, 165, 38, 0.58);
+  color: #fff3cf;
+}
+
+/* Global Search Across Crops, Animals & Machines */
+.global-app-search {
+  position: relative;
+  flex: 1 1 220px;
+  max-width: 300px;
+  min-width: 180px;
+}
+
+.global-app-search > svg {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-muted);
+  pointer-events: none;
+}
+
+.global-search-input {
+  width: 100%;
+  min-height: 44px;
+  padding: 0 12px 0 38px;
+  border-radius: 12px;
+  border: 1.5px solid var(--border);
+  background: var(--bg-card);
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: 0.9rem;
+  outline: none;
+  box-shadow: var(--shadow-sm);
+}
+
+.global-search-input:focus {
+  border-color: var(--emerald-500);
+  box-shadow: 0 0 0 3px rgba(63, 143, 79, 0.16);
+}
+
+body.agrix-app .global-app-search > svg {
+  color: rgba(243, 250, 245, 0.78);
+}
+
+body.agrix-app .global-search-input {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.26);
+  color: #ffffff;
+}
+
+body.agrix-app .global-search-input::placeholder {
+  color: rgba(243, 250, 245, 0.68);
+}
+
+.global-search-results {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  right: 0;
+  max-height: 360px;
+  overflow-y: auto;
+  background: #ffffff;
+  color: var(--text-primary);
+  border: 1.5px solid var(--border);
+  border-radius: 14px;
+  box-shadow: 0 18px 42px rgba(15, 61, 46, 0.24);
+  z-index: 1050;
+  padding: 6px;
+}
+
+.global-search-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 10px;
+  min-height: 44px;
+  border-radius: 10px;
+  text-decoration: none;
+  color: var(--text-primary);
+  transition: background 0.14s ease;
+}
+
+.global-search-item:hover,
+.global-search-item:focus {
+  background: var(--emerald-100);
+  outline: none;
+}
+
+.global-search-icon {
+  font-size: 1.3rem;
+  flex-shrink: 0;
+}
+
+.global-search-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  flex: 1;
+}
+
+.global-search-text strong {
+  font-size: 0.9rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.global-search-text span {
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+}
+
+.global-search-arrow {
+  color: var(--emerald-500);
+  font-weight: 800;
+  flex-shrink: 0;
+}
+
+.global-search-empty {
+  padding: 14px 12px;
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+  text-align: center;
+}
+
+/* Fix 3: Monthly tasks, Pest icon cards, Ask your KVK note */
+.monthly-tasks-grid,
+.pest-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.monthly-task-card,
+.pest-icon-card {
+  background: #fbfaf5;
+  border: 1.5px solid var(--border);
+  border-radius: 14px;
+  padding: 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.monthly-task-head,
+.pest-icon-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.feature-emoji-badge {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: var(--emerald-100);
+  display: grid;
+  place-items: center;
+  font-size: 1.3rem;
+  flex-shrink: 0;
+}
+
+.pest-icon-card .feature-emoji-badge {
+  background: var(--harvest-100);
+}
+
+.kvk-note-card {
+  background: linear-gradient(135deg, #fdf4e1 0%, #f5efe0 100%);
+  border: 1.5px solid rgba(224, 165, 38, 0.55);
+  border-left: 5px solid var(--soil-600);
+  border-radius: 16px;
+  padding: 18px 20px;
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.kvk-note-card strong {
+  display: block;
+  font-size: 1rem;
+  color: var(--forest-900);
+  margin-bottom: 4px;
+}
+
+.kvk-note-card p {
+  font-size: 0.92rem;
+  color: var(--text-primary);
+  line-height: 1.5;
+}
+
+/* Friendly Empty State Card (saved-land & missing items) */
+.empty-state-card {
+  background: var(--bg-card);
+  border: 1.5px solid var(--border);
+  border-radius: 16px;
+  padding: clamp(28px, 5vw, 48px) 22px;
+  text-align: center;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.empty-state-icon {
+  width: 68px;
+  height: 68px;
+  border-radius: 20px;
+  background: var(--harvest-100);
+  display: grid;
+  place-items: center;
+  font-size: 2rem;
+}
+
+.empty-state-card h2 {
+  font-size: clamp(1.25rem, 2.5vw, 1.6rem);
+  color: var(--forest-900);
+}
+
+.empty-state-card p {
+  max-width: 520px;
+  color: var(--text-secondary);
+  font-size: 0.96rem;
+}
+
+.empty-state-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-top: 6px;
+}
+
+/* App Footer */
+.app-footer {
+  margin-top: 8px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+}
+
+body.agrix-app .app-footer {
+  border-top-color: rgba(255, 255, 255, 0.16);
+  color: rgba(243, 250, 245, 0.78);
+}
+
+body.agrix-app .app-footer .secondary-action {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.24);
+  color: #ffffff;
+}
+
+.app-footer-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+/* Consistent phone wrapping for inner app cards */
+.registry-card,
+.herd-card,
+.mission-card,
+.water-row,
+.log-row {
+  flex-wrap: wrap;
+}
+
+.registry-card > div:first-child,
+.herd-card > div:first-child,
+.mission-card > div:first-child {
+  min-width: 0;
+  flex: 1 1 180px;
+}
+
+.reg-pill,
+.sub-status {
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+/* Keep form buttons & inputs touch friendly */
+.logout-btn,
+.mc-btn,
+.filter-btn,
+.option-tab {
+  min-height: 44px;
+}
+
+@media (max-width: 1040px) {
+  .monthly-tasks-grid,
+  .pest-cards-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }

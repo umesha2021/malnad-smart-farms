@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Malnad Smart Farms App — Polyhouse &amp; Protected Cultivation</title>
-  <link rel="stylesheet" href="../styles/agri-style.css?v=8" />
+  <link rel="stylesheet" href="../styles/agri-style.css?v=10" />
   <style>
     .poly-banner {
       position: relative;
@@ -136,7 +136,7 @@
         <img src="../assets/polyhouse-farm.jpg" alt="Inside commercial UV polyhouse with coloured bell peppers and English cucumbers" />
         <div class="poly-banner-content">
           <span class="crop-stage-pill">200-Micron UV Film &bull; Insect-Proof 40-Mesh Net</span>
-          <h2 style="font-family: Fraunces, Georgia, serif; font-size: clamp(1.6rem, 2.8vw, 2.3rem); margin-bottom: 6px;">Precision VPD, Fogger &amp; Fertigation Control</h2>
+          <h2 style="font-size: clamp(1.45rem, 2.8vw, 2.2rem); margin-bottom: 6px;">Precision VPD, Fogger &amp; Fertigation Control</h2>
           <p style="font-size: 0.9rem; color: rgba(255,255,255,0.86);">Calculate live Vapor Pressure Deficit (kPa), plant capacity per m², and target yields for Coloured Capsicum, English Cucumber, Cherry Tomato, and Gerbera.</p>
         </div>
       </section>
@@ -172,7 +172,7 @@
             </div>
           </div>
 
-          <div class="stats-grid" style="grid-template-columns: repeat(2, 1fr); margin-top: 16px;" id="poly-results"></div>
+          <div class="stats-grid" style="grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); margin-top: 16px;" id="poly-results"></div>
           <div id="poly-advice" class="monitor-advisory" style="margin-top: 14px;"></div>
         </div>
 
@@ -211,7 +211,7 @@
     </main>
   </div>
 
-  <script src="../scripts/agri-data.js?v=12"></script>
+  <script src="../scripts/agri-data.js?v=13"></script>
   <script>
     window.AgriHelpers.initShell("polyhouse");
 

@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Malnad Smart Farms App — Dairy Farm &amp; A2 Herd Management</title>
-  <link rel="stylesheet" href="../styles/agri-style.css?v=8" />
+  <link rel="stylesheet" href="../styles/agri-style.css?v=10" />
   <style>
     .dairy-hero {
       position: relative;
@@ -227,10 +227,13 @@
               <div class="form-field">
                 <label for="d-breed">Cattle / Buffalo Breed *</label>
                 <select id="d-breed">
-                  <option value="malnad_gidda">Malnad Gidda (Indigenous A2)</option>
-                  <option value="gir_cow">Gir Cow (Commercial A2)</option>
-                  <option value="hf_cross">HF Crossbred (High Volume)</option>
-                  <option value="murrah_buffalo">Murrah Buffalo (High Fat)</option>
+                  <option value="gir_cow">Gir Cow (6–10 L/day typical)</option>
+                  <option value="hallikar">Hallikar Cow (3–5 L/day typical)</option>
+                  <option value="amrit_mahal">Amrit Mahal Cow (2–4 L/day typical)</option>
+                  <option value="malnad_gidda">Malnad Gidda (2–3 L/day typical)</option>
+                  <option value="hf_cross">HF Crossbred (12–20 L/day typical)</option>
+                  <option value="jersey_cross">Jersey Crossbred (10–15 L/day typical)</option>
+                  <option value="murrah_buffalo">Murrah Buffalo (8–12 L/day typical)</option>
                 </select>
               </div>
               <div class="form-field">
@@ -262,24 +265,19 @@
           <div id="herd-list"></div>
 
           <div style="margin-top: 16px;">
-            <h3 style="font-size: 0.94rem; font-weight: 700; margin-bottom: 10px;">Breed Performance Reference (Karnataka)</h3>
+            <h3 style="font-size: 0.94rem; font-weight: 700; margin-bottom: 6px;">Dairy Breeds Reference (<span id="breed-ref-count">7</span> Breeds)</h3>
+            <p style="font-size: 0.8rem; color: var(--text-muted); margin-bottom: 10px;">Typical ranges only — actual milk yield varies by feed, age, season, and care. Click any breed to open its full care guide.</p>
             <div class="table-wrap">
               <table>
                 <thead>
                   <tr>
                     <th>Breed</th>
-                    <th>Milk / Day</th>
-                    <th>Fat %</th>
-                    <th>SNF %</th>
-                    <th>Type</th>
+                    <th>Typical Milk / Day</th>
+                    <th>Fat / SNF</th>
+                    <th>Guide</th>
                   </tr>
                 </thead>
-                <tbody>
-                  <tr><td><strong>Malnad Gidda</strong></td><td>1.5–3 L</td><td>4.0–4.5%</td><td>8.1–8.5%</td><td>Native A2</td></tr>
-                  <tr><td><strong>Gir Cow</strong></td><td>8–15 L</td><td>4.5–5.0%</td><td>8.5–9.0%</td><td>Commercial A2</td></tr>
-                  <tr><td><strong>HF Crossbred</strong></td><td>15–25+ L</td><td>3.5–4.0%</td><td>8.5–8.8%</td><td>Bulk Volume</td></tr>
-                  <tr><td><strong>Murrah Buffalo</strong></td><td>8–15 L</td><td>6.5–7.5%</td><td>9.0–9.5%</td><td>High Fat/SNF</td></tr>
-                </tbody>
+                <tbody id="breed-ref-tbody"></tbody>
               </table>
             </div>
           </div>
@@ -293,7 +291,7 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="../scripts/agri-data.js?v=12"></script>
+  <script src="../scripts/agri-data.js?v=13"></script>
   <script>
     window.AgriHelpers.initShell("dairy");
 
@@ -305,17 +303,56 @@
     };
 
     const BREED_INFO = {
-      malnad_gidda: { name: "Malnad Gidda (A2)", defaultL: 2.4, fat: "4.3%", snf: "8.3%", fodderKg: 15, defaultPrice: 95 },
-      gir_cow: { name: "Gir Cow (A2)", defaultL: 12.5, fat: "4.7%", snf: "8.8%", fodderKg: 25, defaultPrice: 75 },
-      hf_cross: { name: "HF Crossbred", defaultL: 21.0, fat: "3.8%", snf: "8.6%", fodderKg: 32, defaultPrice: 42 },
-      murrah_buffalo: { name: "Murrah Buffalo", defaultL: 11.8, fat: "7.0%", snf: "9.2%", fodderKg: 30, defaultPrice: 68 }
+      gir_cow: { name: "Gir Cow (A2)", defaultL: 8.0, fat: "4.5–5.0%", snf: "8.5–9.0%", fodderKg: 22, defaultPrice: 65 },
+      hallikar: { name: "Hallikar Cow", defaultL: 4.0, fat: "4.5–5.0%", snf: "8.4–8.8%", fodderKg: 15, defaultPrice: 60 },
+      amrit_mahal: { name: "Amrit Mahal Cow", defaultL: 3.0, fat: "4.4–4.9%", snf: "8.3–8.7%", fodderKg: 14, defaultPrice: 60 },
+      malnad_gidda: { name: "Malnad Gidda (A2)", defaultL: 2.5, fat: "4.0–4.6%", snf: "8.2–8.6%", fodderKg: 12, defaultPrice: 75 },
+      hf_cross: { name: "HF Crossbred", defaultL: 16.0, fat: "3.5–4.0%", snf: "8.4–8.7%", fodderKg: 30, defaultPrice: 40 },
+      jersey_cross: { name: "Jersey Crossbred", defaultL: 12.0, fat: "4.2–4.8%", snf: "8.6–9.0%", fodderKg: 25, defaultPrice: 48 },
+      murrah_buffalo: { name: "Murrah Buffalo", defaultL: 10.0, fat: "6.5–7.5%", snf: "9.0–9.5%", fodderKg: 28, defaultPrice: 65 }
     };
+
+    // Populate breed reference table directly from scripts/agri-data.js
+    (() => {
+      const dairyCat = window.AgriHelpers.getCategory("dairy_livestock");
+      const breedsSub = dairyCat ? window.AgriHelpers.getSubCategory(dairyCat, "dairy_breeds") : null;
+      const breeds = breedsSub ? breedsSub.crops : [];
+      document.getElementById("breed-ref-count").textContent = breeds.length;
+      const tbody = document.getElementById("breed-ref-tbody");
+      tbody.replaceChildren();
+      breeds.forEach((b) => {
+        const tr = document.createElement("tr");
+        const tdName = document.createElement("td");
+        const a = document.createElement("a");
+        a.className = "crumb-link";
+        a.href = window.AgriHelpers.getCropUrl(b.id);
+        a.textContent = `${b.icon} ${b.name} (${b.localName})`;
+        tdName.appendChild(a);
+
+        const tdMilk = document.createElement("td");
+        tdMilk.textContent = b.yield;
+        const tdFat = document.createElement("td");
+        tdFat.textContent = b.ph;
+        const tdLink = document.createElement("td");
+        const open = document.createElement("a");
+        open.className = "crumb-link";
+        open.href = window.AgriHelpers.getCropUrl(b.id);
+        open.textContent = "Open →";
+        tdLink.appendChild(open);
+
+        tr.appendChild(tdName);
+        tr.appendChild(tdMilk);
+        tr.appendChild(tdFat);
+        tr.appendChild(tdLink);
+        tbody.appendChild(tr);
+      });
+    })();
 
     const KEY = "malnad_dairy_herd_v1";
     const defaultHerd = [
-      { id: "h-1", shed: "Malnad Native A2 Unit", breed: "malnad_gidda", count: 16, litersPerHead: 2.4, price: 95 },
-      { id: "h-2", shed: "Gir & Murrah Milking Wing", breed: "gir_cow", count: 12, litersPerHead: 12.5, price: 75 },
-      { id: "h-3", shed: "HF Commercial Parlor", breed: "hf_cross", count: 14, litersPerHead: 20.5, price: 42 }
+      { id: "h-1", shed: "Sample Native A2 Unit", breed: "malnad_gidda", count: 8, litersPerHead: 2.5, price: 75 },
+      { id: "h-2", shed: "Sample Gir A2 Wing", breed: "gir_cow", count: 6, litersPerHead: 8.0, price: 65 },
+      { id: "h-3", shed: "Sample HF Cross Parlor", breed: "hf_cross", count: 6, litersPerHead: 16.0, price: 40 }
     ];
 
     function loadHerd() {

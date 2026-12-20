@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Malnad Smart Farms App — Crops</title>
-  <link rel="stylesheet" href="../styles/agri-style.css?v=8" />
+  <link rel="stylesheet" href="../styles/agri-style.css?v=10" />
 </head>
 <body>
   <div class="layout">
@@ -79,53 +79,66 @@
     </main>
   </div>
 
-  <script src="../scripts/agri-data.js?v=12"></script>
+  <script src="../scripts/agri-data.js?v=13"></script>
   <script>
     const catParam = window.AgriHelpers.getQueryParam("cat") || "all";
     const subParam = window.AgriHelpers.getQueryParam("sub") || "all";
 
     let items = [];
+    let currentListType = "mixed";
     if (catParam === "all") {
       window.AgriHelpers.initShell("all_crops");
       items = window.AgriHelpers.getAllCropEntries();
-      document.title = "Malnad Smart Farms App — All Crops";
-      document.getElementById("crops-heading").textContent = `🌍 All Crops (${items.length})`;
+      currentListType = "mixed";
+      document.title = "Malnad Smart Farms App — All Crops, Breeds & Machines";
+      document.getElementById("crops-heading").textContent = `🌍 All Items (${items.length})`;
       document.getElementById("breadcrumb").innerHTML = `
-        <a class="crumb-link" href="../dashboard.html">All Categories</a> &rsaquo; <span>All Crops</span>
+        <a class="crumb-link" href="../dashboard.html">All Categories</a> &rsaquo; <span>All Items</span>
       `;
       document.getElementById("back-link").href = "../dashboard.html";
-      document.getElementById("back-link").innerHTML = "&larr; All Categories";
-      document.getElementById("crops-subtitle").textContent = "All crops across every category and sub-category • Click any box to open its full dashboard";
+      document.getElementById("back-link").textContent = "← All Categories";
+      document.getElementById("crops-subtitle").textContent = `${items.length} guides across crops, dairy breeds & farm machines • Click any box to open details`;
     } else {
       const cat = window.AgriHelpers.getCategory(catParam) || window.AGRI_CATEGORIES[0];
       window.AgriHelpers.initShell(cat.id);
       const subCat = subParam !== "all" ? window.AgriHelpers.getSubCategory(cat, subParam) : null;
 
       if (subCat) {
-        items = subCat.crops.map((crop) => ({ cat, subCat, crop }));
+        currentListType = subCat.itemType || (cat.itemType === "machine" ? "machine" : "crop");
+        const noun = window.AgriHelpers.getItemNoun(currentListType, subCat.crops.length);
+        items = subCat.crops.map((crop) => ({ cat, subCat, crop, itemType: window.AgriHelpers.getItemType(crop, subCat, cat) }));
         document.title = `Malnad Smart Farms App — ${subCat.name}`;
         document.getElementById("crops-heading").textContent = `${subCat.icon} ${subCat.name}`;
         document.getElementById("breadcrumb").innerHTML = `
           <a class="crumb-link" href="../dashboard.html">All Categories</a> &rsaquo;
-          <a class="crumb-link" href="category.html?cat=${cat.id}">${cat.name}</a> &rsaquo;
+          <a class="crumb-link" href="category.html?cat=${cat.id}">${cat.name.split(" (")[0]}</a> &rsaquo;
           <span>${subCat.name}</span>
         `;
-        document.getElementById("crops-subtitle").textContent = `${subCat.localName} • ${items.length} crops • Click any box to open its dashboard`;
+        document.getElementById("crops-subtitle").textContent = `${subCat.localName} • ${items.length} ${noun} • Click any box to open details`;
       } else {
+        currentListType = cat.itemType || "crop";
         cat.subCategories.forEach((sc) => {
-          sc.crops.forEach((crop) => items.push({ cat, subCat: sc, crop }));
+          sc.crops.forEach((crop) => items.push({ cat, subCat: sc, crop, itemType: window.AgriHelpers.getItemType(crop, sc, cat) }));
         });
-        document.title = `Malnad Smart Farms App — ${cat.name} Crops`;
-        document.getElementById("crops-heading").textContent = `${cat.icon} All ${cat.name}`;
+        const noun = window.AgriHelpers.getItemNoun(currentListType, items.length);
+        document.title = `Malnad Smart Farms App — ${cat.name}`;
+        document.getElementById("crops-heading").textContent = `${cat.icon} ${cat.name.split(" (")[0]}`;
         document.getElementById("breadcrumb").innerHTML = `
           <a class="crumb-link" href="../dashboard.html">All Categories</a> &rsaquo;
-          <a class="crumb-link" href="category.html?cat=${cat.id}">${cat.name}</a> &rsaquo;
-          <span>All Crops</span>
+          <a class="crumb-link" href="category.html?cat=${cat.id}">${cat.name.split(" (")[0]}</a> &rsaquo;
+          <span>All</span>
         `;
-        document.getElementById("crops-subtitle").textContent = `All ${items.length} crops in ${cat.name} • Click any box to open its dashboard`;
+        document.getElementById("crops-subtitle").textContent = `${items.length} ${noun} in ${cat.name.split(" (")[0]} • Click any box to open details`;
       }
       document.getElementById("back-link").href = `category.html?cat=${cat.id}`;
-      document.getElementById("back-link").innerHTML = `&larr; ${cat.name}`;
+      document.getElementById("back-link").textContent = `← ${cat.name.split(" (")[0]}`;
+      window.AgriHelpers.setupBackLabel();
+    }
+
+    // Hide crop-only season filter pills for pure dairy breed / machine lists
+    if (currentListType === "animal" || currentListType === "machine") {
+      const sp = document.getElementById("season-pills");
+      if (sp) sp.style.display = "none";
     }
 
     let activeSeason = "all";
@@ -139,23 +152,74 @@
         const matchSeason = activeSeason === "all" || crop.season.toLowerCase().includes(activeSeason);
         const matchQuery = !q ||
           crop.name.toLowerCase().includes(q) ||
-          crop.localName.toLowerCase().includes(q) ||
-          crop.varieties.toLowerCase().includes(q) ||
+          (crop.localName || "").toLowerCase().includes(q) ||
+          (crop.varieties || "").toLowerCase().includes(q) ||
           subCat.name.toLowerCase().includes(q) ||
           cat.name.toLowerCase().includes(q);
         return matchSeason && matchQuery;
       });
 
-      titleEl.textContent = `Select a Crop Box (${filtered.length})`;
+      const noun = window.AgriHelpers.getItemNoun(currentListType, filtered.length);
+      titleEl.textContent = `${filtered.length} ${noun} shown`;
       grid.innerHTML = "";
 
       if (filtered.length === 0) {
-        grid.innerHTML = `<div class="panel" style="grid-column: 1 / -1; color: var(--text-muted);">No crops match this search or season filter.</div>`;
+        grid.innerHTML = `<div class="panel" style="grid-column: 1 / -1; color: var(--text-muted);">No items match this search or season filter.</div>`;
         return;
       }
 
-      filtered.forEach(({ cat, subCat, crop }) => {
-        const statusLabel = crop.status === "attention" ? "Needs Water" : "Optimal";
+      filtered.forEach(({ cat, subCat, crop, itemType }) => {
+        const statusLabel = itemType === "animal"
+          ? "Breed"
+          : itemType === "machine"
+            ? (crop.statusLabel || "Unit")
+            : (crop.status === "attention" ? "Needs Water" : "Optimal");
+
+        const metricsHtml = itemType === "animal"
+          ? `
+            <div>
+              <div class="sub-metric-label">Milk / Day</div>
+              <div class="sub-metric-val">${crop.yield}</div>
+            </div>
+            <div>
+              <div class="sub-metric-label">Type</div>
+              <div class="sub-metric-val">${crop.area}</div>
+            </div>
+            <div>
+              <div class="sub-metric-label">Cycle</div>
+              <div class="sub-metric-val">${crop.duration.split(" ")[0]}</div>
+            </div>
+          `
+          : itemType === "machine"
+            ? `
+              <div>
+                <div class="sub-metric-label">Status</div>
+                <div class="sub-metric-val">${crop.season}</div>
+              </div>
+              <div>
+                <div class="sub-metric-label">Type</div>
+                <div class="sub-metric-val">${crop.area}</div>
+              </div>
+              <div>
+                <div class="sub-metric-label">Details</div>
+                <div class="sub-metric-val">Guide</div>
+              </div>
+            `
+            : `
+              <div>
+                <div class="sub-metric-label">Area</div>
+                <div class="sub-metric-val">${crop.area}</div>
+              </div>
+              <div>
+                <div class="sub-metric-label">Moisture</div>
+                <div class="sub-metric-val">${crop.moisture}%</div>
+              </div>
+              <div>
+                <div class="sub-metric-label">Yield</div>
+                <div class="sub-metric-val">${crop.yield}</div>
+              </div>
+            `;
+
         const box = document.createElement("a");
         box.className = "subcrop-box";
         box.href = window.AgriHelpers.getCropUrl(crop.id);
@@ -171,23 +235,10 @@
             <span class="sub-status ${crop.status}">${statusLabel}</span>
           </div>
 
-          <div class="sub-metrics">
-            <div>
-              <div class="sub-metric-label">Area</div>
-              <div class="sub-metric-val">${crop.area}</div>
-            </div>
-            <div>
-              <div class="sub-metric-label">Moisture</div>
-              <div class="sub-metric-val">${crop.moisture}%</div>
-            </div>
-            <div>
-              <div class="sub-metric-label">Yield</div>
-              <div class="sub-metric-val">${crop.yield}</div>
-            </div>
-          </div>
+          <div class="sub-metrics">${metricsHtml}</div>
 
           <div class="sub-open">
-            <span>${subCat.name} &bull; ${crop.duration}</span>
+            <span>${subCat.name}</span>
             <span>Open &rarr;</span>
           </div>
         `;

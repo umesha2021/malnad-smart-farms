@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Malnad Smart Farms App — Areca Land Management</title>
-  <link rel="stylesheet" href="../styles/agri-style.css?v=8" />
+  <link rel="stylesheet" href="../styles/agri-style.css?v=10" />
   <style>
     .land-hero {
       background: linear-gradient(135deg, var(--forest-950) 0%, var(--forest-800) 65%, var(--forest-700) 100%);
@@ -282,6 +282,17 @@
         </div>
       </header>
 
+      <!-- Empty state when no land is saved yet -->
+      <section class="empty-state-card" id="no-land-state" style="display: none;">
+        <div class="empty-state-icon" aria-hidden="true">🌴</div>
+        <h2 data-kn="ಇನ್ನೂ ಯಾವುದೇ ಅಡಿಕೆ ಜಮೀನು ಉಳಿಸಲಾಗಿಲ್ಲ">No land saved yet</h2>
+        <p data-kn="ನೀರು, ಅಂತರಬೆಳೆ ಮತ್ತು ದೈನಂದಿನ ಮೇಲ್ವಿಚಾರಣೆ ನೋಡಲು ಮೊದಲು ನಿಮ್ಮ ಅಡಿಕೆ ಜಮೀನನ್ನು ನೋಂದಾಯಿಸಿ.">Save your first areca plot to unlock spacing plans, intercrop suggestions, water logs, and monitoring.</p>
+        <div class="empty-state-actions">
+          <a class="primary-action" href="areca.html" data-kn="ಜಮೀನು ನೋಂದಾಯಿಸಿ →">Register land &rarr;</a>
+          <a class="secondary-action" href="../dashboard.html" data-kn="ಸ್ಮಾರ್ಟ್ ಆ್ಯಪ್ ಮುಖಪುಟ">Smart App Home</a>
+        </div>
+      </section>
+
       <!-- Registered Farmer & Land Header -->
       <section class="land-hero" aria-label="Registered land summary">
         <div>
@@ -416,8 +427,9 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="../scripts/agri-data.js?v=12"></script>
+  <script src="../scripts/agri-data.js?v=13"></script>
   <script>
+    (function () {
     window.AgriHelpers.initShell("areca");
 
     const STORAGE_KEY = "verdant_areca_lands_v2";
@@ -512,7 +524,13 @@
     let land = records.find((r) => r.id === landId) || records[0];
 
     if (!land) {
-      window.location.href = "areca.html";
+      document.querySelectorAll(".land-hero, .option-tabs, .tab-panel").forEach((el) => {
+        el.style.display = "none";
+      });
+      const emptyCard = document.getElementById("no-land-state");
+      if (emptyCard) emptyCard.style.display = "flex";
+      window.AgriI18n.applyDOM();
+      return;
     }
 
     // Ensure per-land multicrops & water logs exist with realistic defaults
@@ -739,6 +757,7 @@
     });
 
     window.AgriHelpers.initLandTabs("details");
+    })();
   </script>
 </body>
 </html>

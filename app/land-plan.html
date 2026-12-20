@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Malnad Smart Farms App — Land Plan, Intercrops &amp; Water Management</title>
-  <link rel="stylesheet" href="../styles/agri-style.css?v=8" />
+  <link rel="stylesheet" href="../styles/agri-style.css?v=10" />
   <style>
     .land-hero {
       background: linear-gradient(135deg, var(--forest-950) 0%, var(--forest-800) 65%, var(--forest-700) 100%);
@@ -277,6 +277,17 @@
         </div>
       </header>
 
+      <!-- Empty state when no land is saved yet -->
+      <section class="empty-state-card" id="no-land-state" style="display: none;">
+        <div class="empty-state-icon" aria-hidden="true">📋</div>
+        <h2 data-kn="ಇನ್ನೂ ಯಾವುದೇ ಜಮೀನು ಉಳಿಸಲಾಗಿಲ್ಲ">No land saved yet</h2>
+        <p data-kn="ಅಂತರಬೆಳೆ, ನೀರು ಮತ್ತು ದೈನಂದಿನ ಮೇಲ್ವಿಚಾರಣೆ ಯೋಜನೆ ನೋಡಲು ಮೊದಲು ನಿಮ್ಮ ಜಮೀನನ್ನು ನೋಂದಾಯಿಸಿ.">Register your first farm plot to see water schedules, compatible intercrops, bee plans, and monitoring.</p>
+        <div class="empty-state-actions">
+          <a class="primary-action" href="land-registry.html?crop=all" data-kn="ಜಮೀನು ನೋಂದಾಯಿಸಿ →">Register land &rarr;</a>
+          <a class="secondary-action" href="../dashboard.html" data-kn="ಸ್ಮಾರ್ಟ್ ಆ್ಯಪ್ ಮುಖಪುಟ">Smart App Home</a>
+        </div>
+      </section>
+
       <section class="land-hero" aria-label="Registered land summary">
         <div>
           <div class="crop-stage-pill" id="hero-survey">Survey No.</div>
@@ -424,14 +435,23 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="../scripts/agri-data.js?v=12"></script>
+  <script src="../scripts/agri-data.js?v=13"></script>
   <script>
+    (function () {
     window.AgriHelpers.initShell("land_registry");
 
     const landId = window.AgriHelpers.getQueryParam("id");
     let lands = window.AgriLandEngine.loadLands();
     let land = lands.find((l) => l.id === landId) || lands[0];
-    if (!land) window.location.href = "land-registry.html?crop=all";
+    if (!land) {
+      document.querySelectorAll(".land-hero, .option-tabs, .tab-panel").forEach((el) => {
+        el.style.display = "none";
+      });
+      const emptyCard = document.getElementById("no-land-state");
+      if (emptyCard) emptyCard.style.display = "flex";
+      window.AgriI18n.applyDOM();
+      return;
+    }
 
     const ctx = window.AgriHelpers.findCropContext(land.cropId) || {
       cat: window.AGRI_CATEGORIES[0],
@@ -643,6 +663,7 @@
     });
 
     window.AgriHelpers.initLandTabs("details");
+    })();
   </script>
 </body>
 </html>

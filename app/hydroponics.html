@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Malnad Smart Farms App — Vertical Farming &amp; Hydroponics</title>
-  <link rel="stylesheet" href="../styles/agri-style.css?v=8" />
+  <link rel="stylesheet" href="../styles/agri-style.css?v=10" />
   <style>
     .hydro-banner {
       position: relative;
@@ -136,7 +136,7 @@
         <img src="../assets/vertical-hydroponics.jpg" alt="Multi-tier indoor vertical hydroponic NFT facility with lettuce and sweet basil" />
         <div class="hydro-banner-content">
           <span class="crop-stage-pill">Soil-Less NFT &amp; Aeroponic Towers &bull; 95% Less Water</span>
-          <h2 style="font-family: Fraunces, Georgia, serif; font-size: clamp(1.6rem, 2.8vw, 2.3rem); margin-bottom: 6px;">Multi-Tier Nutrient Film &amp; EC/pH Precision</h2>
+          <h2 style="font-size: clamp(1.45rem, 2.8vw, 2.2rem); margin-bottom: 6px;">Multi-Tier Nutrient Film &amp; EC/pH Precision</h2>
           <p style="font-size: 0.9rem; color: rgba(255,255,255,0.86);">Size vertical rack capacity, compute live PPM (500 &amp; 700 scale) from EC, and avoid Pythium root-rot &amp; tip-burn across Lettuce, Basil, Microgreens, and Strawberries.</p>
         </div>
       </section>
@@ -180,7 +180,7 @@
             </div>
           </div>
 
-          <div class="stats-grid" style="grid-template-columns: repeat(2, 1fr); margin-top: 16px;" id="hydro-results"></div>
+          <div class="stats-grid" style="grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); margin-top: 16px;" id="hydro-results"></div>
           <div id="hydro-advice" class="monitor-advisory" style="margin-top: 14px;"></div>
         </div>
 
@@ -221,7 +221,7 @@
     </main>
   </div>
 
-  <script src="../scripts/agri-data.js?v=12"></script>
+  <script src="../scripts/agri-data.js?v=13"></script>
   <script>
     window.AgriHelpers.initShell("hydroponics");
 

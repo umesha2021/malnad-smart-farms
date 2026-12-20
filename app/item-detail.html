@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Malnad Smart Farms App — Item Details</title>
+  <meta name="description" content="Practical guide for dairy breeds, farm robotics, drones, and field sensors on Malnad Smart Farms App." />
+  <link rel="stylesheet" href="../styles/agri-style.css?v=10" />
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <div>
+        <a class="brand" href="../dashboard.html">
+          <div class="brand-logo" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0b2217" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z" />
+              <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12" />
+            </svg>
+          </div>
+          <span>Malnad Smart Farms App</span>
+        </a>
+        <div class="sidebar-label" data-kn="ಕೃಷಿ ವಿಭಾಗ">Farm Workspace</div>
+        <nav class="nav-list" id="sidebar-categories" aria-label="Main categories"></nav>
+      </div>
+
+      <div class="sidebar-card">
+        <div class="sidebar-card-title" data-kn="ವಿವರ ಪುಟ">Item Guide</div>
+        <p data-kn="ಹಸು/ಎಮ್ಮೆ ತಳಿಗಳು, ಕೃಷಿ ಯಂತ್ರಗಳು ಮತ್ತು ಸೆನ್ಸರ್‌ಗಳ ಸರಳ ಮಾಹಿತಿ.">Practical details for dairy breeds, field rovers, drones, and sensors.</p>
+        <button type="button" class="logout-btn" id="logout-btn" data-kn="ಸೈನ್ ಔಟ್">Sign Out</button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div class="greeting">
+          <h1 id="item-heading">Item Guide</h1>
+          <div class="breadcrumb" id="breadcrumb"></div>
+        </div>
+
+        <div class="topbar-actions">
+          <a class="secondary-action" id="back-link" href="../dashboard.html">&larr; Back</a>
+          <div class="user-pill">
+            <div class="avatar" id="user-avatar">DG</div>
+            <div>
+              <div class="user-name" id="user-name">Demo Grower</div>
+              <div class="user-role" id="user-email">you@example.com</div>
+            </div>
+          </div>
+          <a class="primary-action" id="console-link" href="../dashboard.html">Open Console &rarr;</a>
+        </div>
+      </header>
+
+      <!-- Empty / not found state -->
+      <section class="empty-state-card" id="not-found-card" style="display: none;">
+        <div class="empty-state-icon" aria-hidden="true">🔎</div>
+        <h2 data-kn="ಈ ಮಾಹಿತಿ ಲಭ್ಯವಿಲ್ಲ">Item not found</h2>
+        <p data-kn="ದಯವಿಟ್ಟು ಕೆಳಗಿನ ಬಟನ್ ಒತ್ತಿ ವಿಭಾಗಗಳಿಗೆ ಹಿಂತಿರುಗಿ ಅಥವಾ ಮೇಲಿನ ಹುಡುಕಾಟ ಬಳಸಿ.">We could not find details for that link. Go back to browse all categories, breeds, and machines.</p>
+        <div class="empty-state-actions">
+          <a class="primary-action" href="category.html?cat=all" data-kn="ಎಲ್ಲಾ ವಿಭಾಗಗಳು">Browse All Categories &rarr;</a>
+          <a class="secondary-action" href="../dashboard.html" data-kn="ಸ್ಮಾರ್ಟ್ ಆ್ಯಪ್ ಮುಖಪುಟ">Smart App Home</a>
+        </div>
+      </section>
+
+      <div id="item-content">
+        <section class="crop-banner" aria-label="Item overview">
+          <div>
+            <div class="crop-stage-pill" id="banner-pill">Category</div>
+            <h2 id="banner-title">Item Title</h2>
+            <p id="banner-desc"></p>
+          </div>
+          <div class="stage-progress-box">
+            <div class="stage-row">
+              <span id="stage-label">Status</span>
+              <span id="stage-badge">-</span>
+            </div>
+            <div class="stage-meta" id="stage-meta" style="margin-top: 8px;"></div>
+          </div>
+        </section>
+
+        <section class="stats-grid" id="item-kpis" style="margin-top: 20px;" aria-label="Key facts"></section>
+
+        <section class="panel" style="margin-top: 20px;" aria-label="Practical specifications">
+          <div class="panel-header">
+            <h2 class="panel-title" id="specs-title">Practical Guide &amp; Details</h2>
+          </div>
+          <div class="agronomy-grid" id="specs-grid"></div>
+        </section>
+
+        <section class="panel" style="margin-top: 20px;" aria-label="This month tasks">
+          <div class="panel-header">
+            <div>
+              <h2 class="panel-title" id="monthly-title">This Month</h2>
+              <p class="section-sub" id="monthly-sub"></p>
+            </div>
+          </div>
+          <div class="monthly-tasks-grid" id="monthly-tasks-grid"></div>
+        </section>
+
+        <section class="panel" style="margin-top: 20px;" aria-label="Common health or safety checks">
+          <div class="panel-header">
+            <h2 class="panel-title" id="watch-title">Watch &amp; Care Checklist</h2>
+          </div>
+          <div class="pest-cards-grid" id="watch-grid"></div>
+        </section>
+
+        <section class="kvk-note-card" style="margin-top: 20px;" id="kvk-note-card" role="note">
+          <div class="feature-emoji-badge" aria-hidden="true">🏛️</div>
+          <div>
+            <strong id="kvk-title">Ask your KVK or local officer</strong>
+            <p id="kvk-body"></p>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <script src="../scripts/agri-data.js?v=13"></script>
+  <script>
+    const itemId = window.AgriHelpers.getQueryParam("id");
+    const ctx = itemId ? window.AgriHelpers.findCropContext(itemId) : null;
+
+    if (!ctx) {
+      window.AgriHelpers.initShell("all_subcategories");
+      document.getElementById("item-content").style.display = "none";
+      document.getElementById("not-found-card").style.display = "flex";
+    } else {
+      const { cat, subCat, crop: item } = ctx;
+      const itemType = window.AgriHelpers.getItemType(item, subCat, cat);
+
+      // If someone opened a crop with item-detail.html, redirect to crop-detail.html
+      if (itemType === "crop") {
+        window.location.replace(`crop-detail.html?id=${encodeURIComponent(item.id)}`);
+      } else {
+        window.AgriHelpers.initShell(cat.id);
+
+        function renderPage() {
+          const isKn = window.AgriI18n.getLang() === "kn";
+          const t = (en, kn) => (isKn ? kn : en);
+          const monthIdx = new Date().getMonth();
+          const monthName = isKn ? window.AgriI18n.MONTHS_KN[monthIdx] : window.AgriI18n.MONTHS_EN[monthIdx];
+
+          document.title = `Malnad Smart Farms App — ${item.name}`;
+          document.getElementById("item-heading").textContent = isKn && item.localName
+            ? `${item.icon} ${item.localName}`
+            : `${item.icon} ${item.name}`;
+
+          const crumbEl = document.getElementById("breadcrumb");
+          crumbEl.replaceChildren();
+          const addLink = (href, label) => {
+            const a = document.createElement("a");
+            a.className = "crumb-link";
+            a.href = href;
+            a.textContent = label;
+            crumbEl.appendChild(a);
+            crumbEl.appendChild(document.createTextNode(" › "));
+          };
+          addLink("../dashboard.html", t("Home", "ಮುಖಪುಟ"));
+          addLink(`category.html?cat=${cat.id}`, cat.name.split(" (")[0]);
+          addLink(`crops.html?cat=${cat.id}&sub=${subCat.id}`, subCat.name);
+          const curr = document.createElement("span");
+          curr.textContent = isKn && item.localName ? item.localName : item.name;
+          crumbEl.appendChild(curr);
+
+          const backLink = document.getElementById("back-link");
+          backLink.href = `crops.html?cat=${cat.id}&sub=${subCat.id}`;
+          backLink.textContent = `← ${subCat.name}`;
+          window.AgriHelpers.setupBackLabel();
+
+          const consoleLink = document.getElementById("console-link");
+          if (itemType === "animal") {
+            consoleLink.href = "dairy.html";
+            consoleLink.textContent = t("Open Dairy Console →", "ಡೈರಿ ಕನ್ಸೋಲ್ ತೆರೆಯಿರಿ →");
+          } else if (item.id === "lora_water_sensor") {
+            consoleLink.href = "smart-meter.html";
+            consoleLink.textContent = t("Open Smart Meter & Sensor →", "ಸ್ಮಾರ್ಟ್ ಮೀಟರ್ ತೆರೆಯಿರಿ →");
+          } else {
+            consoleLink.href = "robotics.html";
+            consoleLink.textContent = t("Open Robotics Console →", "ರೋಬೋಟಿಕ್ಸ್ ಕನ್ಸೋಲ್ ತೆರೆಯಿರಿ →");
+          }
+
+          document.getElementById("banner-pill").textContent = itemType === "animal"
+            ? t("Dairy Breed · Typical values vary by care", "ಹಸು/ಎಮ್ಮೆ ತಳಿ · ಮಾದರಿ ಪ್ರಮಾಣ ಆರೈಕೆಗೆ ತಕ್ಕಂತೆ ಬದಲಾಗುತ್ತದೆ")
+            : t(`Farm Machine / Sensor · ${item.statusLabel || item.stage}`, `ಕೃಷಿ ಯಂತ್ರ / ಸೆನ್ಸರ್ · ${item.statusLabel || item.stage}`);
+
+          document.getElementById("banner-title").textContent = `${item.icon} ${item.name} (${item.localName || ""})`;
+          document.getElementById("banner-desc").textContent = item.desc || "";
+
+          document.getElementById("stage-label").textContent = itemType === "animal"
+            ? t("Typical Milk / Day", "ಸಾಮಾನ್ಯ ಹಾಲು / ದಿನ")
+            : t("Project Status", "ಯೋಜನಾ ಸ್ಥಿತಿ");
+          document.getElementById("stage-badge").textContent = itemType === "animal"
+            ? item.yield
+            : (item.statusLabel || item.stage);
+          document.getElementById("stage-meta").textContent = itemType === "animal"
+            ? t("Typical range only — actual yield varies by feed, age, season, and care.", "ಸಾಮಾನ್ಯ ವ್ಯಾಪ್ತಿ ಮಾತ್ರ — ಮೇವು, ವಯಸ್ಸು ಮತ್ತು ಆರೈಕೆಯ ಮೇಲೆ ಬದಲಾಗುತ್ತದೆ.")
+            : item.id === "tvsd_transplanter"
+              ? t("Coming 2 September 2027. Any speed/spacing figures are computer simulation only.", "2 ಸೆಪ್ಟೆಂಬರ್ 2027 ರಂದು ಬರುತ್ತಿದೆ. ವೇಗದ ಅಂಕಿಗಳು ಕಂಪ್ಯೂಟರ್ ಸಿಮ್ಯುಲೇಶನ್ ಮಾತ್ರ.")
+              : t("Pilot / concept stage. Verified field numbers will be added after real trials.", "ಪೈಲಟ್ / ವಿನ್ಯಾಸ ಹಂತ. ನಿಜವಾದ ಪರೀಕ್ಷೆಗಳ ನಂತರ ಮಾಹಿತಿ ಸೇರಿಸಲಾಗುತ್ತದೆ.");
+
+          const kpis = itemType === "animal"
+            ? [
+                { label: t("Milk / Day (Typical)", "ಹಾಲು / ದಿನ (ಸಾಮಾನ್ಯ)"), val: item.yield, sub: t("Varies by care & feed", "ಆರೈಕೆಗೆ ತಕ್ಕಂತೆ ಬದಲಾಗುತ್ತದೆ") },
+                { label: t("Fat & SNF", "ಕೊಬ್ಬು ಮತ್ತು SNF"), val: item.ph || "—", sub: item.useType || t("Dairy", "ಹೈನುಗಾರಿಕೆ") },
+                { label: t("Lactation Cycle", "ಹಾಲಿನ ಅವಧಿ"), val: item.duration || "—", sub: t("Typical cycle", "ಸಾಮಾನ್ಯ ಅವಧಿ") },
+                { label: t("Origin / Type", "ಮೂಲ / ತಳಿ"), val: item.breedOrigin || item.area, sub: item.localName || "" }
+              ]
+            : [
+                { label: t("Status", "ಸ್ಥಿತಿ"), val: item.statusLabel || item.stage, sub: item.timeline || t("In development", "ಅಭಿವೃದ್ಧಿಯಲ್ಲಿ") },
+                { label: t("Category", "ವಿಭಾಗ"), val: subCat.name, sub: cat.name.split(" (")[0] },
+                { label: t("Power / Build", "ಶಕ್ತಿ / ವಿನ್ಯಾಸ"), val: item.powerSpec || item.npk, sub: t("Design goal", "ವಿನ್ಯಾಸದ ಗುರಿ") },
+                { label: t("Main Use", "ಮುಖ್ಯ ಬಳಕೆ"), val: item.useCase || item.soil, sub: t("Results after field trials", "ಊಹೆಯ ಅಂಕಿಗಳಿಲ್ಲ") }
+              ];
+
+          const kpiEl = document.getElementById("item-kpis");
+          kpiEl.replaceChildren();
+          kpis.forEach((k) => {
+            const card = document.createElement("article");
+            card.className = "stat-card";
+            card.innerHTML = `<div class="stat-head"><span></span></div><div class="stat-value" style="font-size: clamp(1.05rem, 1.8vw, 1.35rem);"></div><div class="stat-trend"></div>`;
+            card.querySelector(".stat-head span").textContent = k.label;
+            card.querySelector(".stat-value").textContent = k.val;
+            card.querySelector(".stat-trend").textContent = k.sub;
+            kpiEl.appendChild(card);
+          });
+
+          const specs = itemType === "animal"
+            ? [
+                { label: t("Breed Overview", "ತಳಿ ವಿವರ"), val: item.varieties },
+                { label: t("Shelter & Floor", "ಕೊಟ್ಟಿಗೆ ಮತ್ತು ನೆಲ"), val: item.soil },
+                { label: t("Space Needed", "ಅಗತ್ಯವಿರುವ ಜಾಗ"), val: item.spacing },
+                { label: t("Daily Feed", "ದೈನಂದಿನ ಮೇವು"), val: item.npk },
+                { label: t("Water & Care", "ನೀರು ಮತ್ತು ಆರೈಕೆ"), val: item.irrigation },
+                { label: t("Climate Suitability", "ಹವಾಮಾನ ಹೊಂದಾಣಿಕೆ"), val: item.tempRain },
+                { label: t("Milk Quality", "ಹಾಲಿನ ಗುಣಮಟ್ಟ"), val: item.fatSnf || item.ph },
+                { label: t("Health & Vaccines", "ಆರೋಗ್ಯ ಮತ್ತು ಲಸಿಕೆ"), val: item.pests }
+              ]
+            : [
+                { label: t("Overview", "ಸಾರಾಂಶ"), val: item.varieties },
+                { label: t("Field Conditions", "ಜಮೀನಿನ ಪರಿಸ್ಥಿತಿ"), val: item.soil },
+                { label: t("Row / Fit", "ಸಾಲು / ಅಳತೆ"), val: item.spacing },
+                { label: t("Power / Concept", "ಶಕ್ತಿ / ವಿನ್ಯಾಸ"), val: item.npk },
+                { label: t("Goal for Farmers", "ರೈತರಿಗೆ ಉದ್ದೇಶ"), val: item.irrigation },
+                { label: t("Performance Note", "ಕಾರ್ಯಕ್ಷಮತೆ ಟಿಪ್ಪಣಿ"), val: item.tempRain },
+                { label: t("Safety & Rules", "ಸುರಕ್ಷತೆ ಮತ್ತು ನಿಯಮ"), val: item.pests },
+                { label: t("Timeline", "ಸಮಯ"), val: item.timeline || item.season }
+              ];
+
+          document.getElementById("specs-title").textContent = itemType === "animal"
+            ? t(`${item.name} — Feed, Milk & Care Guide`, `${item.localName} — ಮೇವು, ಹಾಲು ಮತ್ತು ಆರೈಕೆ ಮಾರ್ಗದರ್ಶಿ`)
+            : t(`${item.name} — Engineering Summary`, `${item.localName} — ಪ್ರಾಮಾಣಿಕ ತಾಂತ್ರಿಕ ಮಾಹಿತಿ`);
+
+          const specsEl = document.getElementById("specs-grid");
+          specsEl.replaceChildren();
+          specs.forEach((s) => {
+            const box = document.createElement("div");
+            box.className = "agro-item";
+            const lbl = document.createElement("div");
+            lbl.className = "agro-label";
+            lbl.textContent = s.label;
+            const val = document.createElement("div");
+            val.className = "agro-val";
+            val.textContent = s.val || "—";
+            box.appendChild(lbl);
+            box.appendChild(val);
+            specsEl.appendChild(box);
+          });
+
+          // This Month Tasks
+          document.getElementById("monthly-title").textContent = t(`This Month (${monthName})`, `ಈ ತಿಂಗಳು (${monthName})`);
+          document.getElementById("monthly-sub").textContent = itemType === "animal"
+            ? t("Simple seasonal checks for healthy animals.", "ಆರೋಗ್ಯಕರ ಹಸು/ಎಮ್ಮೆಗಳಿಗೆ ಸರಳ ಹಂಗಾಮಿ ಆರೈಕೆ.")
+            : t("Simple readiness and safety checks.", "ಸರಳ ಸಿದ್ಧತೆ ಮತ್ತು ಸುರಕ್ಷತಾ ಪರಿಶೀಲನೆಗಳು.");
+
+          const monthlyEl = document.getElementById("monthly-tasks-grid");
+          monthlyEl.replaceChildren();
+          window.AgriHelpers.getMonthlyTasks(item, subCat, cat, monthIdx).forEach((task) => {
+            const card = document.createElement("div");
+            card.className = "monthly-task-card";
+            const head = document.createElement("div");
+            head.className = "monthly-task-head";
+            const badge = document.createElement("div");
+            badge.className = "feature-emoji-badge";
+            badge.setAttribute("aria-hidden", "true");
+            badge.textContent = task.icon;
+            const p = document.createElement("p");
+            p.style.fontSize = "0.92rem";
+            p.textContent = isKn ? task.kn : task.en;
+            head.appendChild(badge);
+            card.appendChild(head);
+            card.appendChild(p);
+            monthlyEl.appendChild(card);
+          });
+
+          // Watch & Care Checklist (icon cards, photo-free)
+          document.getElementById("watch-title").textContent = itemType === "animal"
+            ? t("Common Health Watch (No photos needed)", "ಸಾಮಾನ್ಯ ಆರೋಗ್ಯ ನಿಗಾ")
+            : t("Safety & Maintenance Checks", "ಸುರಕ್ಷತೆ ಮತ್ತು ನಿರ್ವಹಣೆ ಪರಿಶೀಲನೆ");
+
+          const watchEl = document.getElementById("watch-grid");
+          watchEl.replaceChildren();
+          window.AgriHelpers.getPestCards(item, itemType).forEach((wc) => {
+            const card = document.createElement("div");
+            card.className = "pest-icon-card";
+            const head = document.createElement("div");
+            head.className = "pest-icon-head";
+            const badge = document.createElement("div");
+            badge.className = "feature-emoji-badge";
+            badge.setAttribute("aria-hidden", "true");
+            badge.textContent = wc.icon;
+            const title = document.createElement("strong");
+            title.textContent = isKn ? `${wc.title}` : wc.title;
+            head.appendChild(badge);
+            head.appendChild(title);
+            const note = document.createElement("p");
+            note.style.fontSize = "0.88rem";
+            note.style.color = "var(--text-secondary)";
+            note.textContent = wc.note;
+            card.appendChild(head);
+            card.appendChild(note);
+            watchEl.appendChild(card);
+          });
+
+          // Ask your KVK / Vet note
+          document.getElementById("kvk-title").textContent = itemType === "animal"
+            ? t("Ask your KVK or local Veterinary Officer", "ನಿಮ್ಮ ಕೆವಿಕೆ (KVK) ಅಥವಾ ಪಶುವೈದ್ಯರನ್ನು ಕೇಳಿ")
+            : t("Ask your KVK before adopting new field inputs or machines", "ಹೊಸ ಯಂತ್ರ ಅಥವಾ ಸಿಂಪಡಣೆ ಬಳಸುವ ಮೊದಲು ಕೆವಿಕೆ (KVK) ಸಲಹೆ ಪಡೆಯಿರಿ");
+          document.getElementById("kvk-body").textContent = itemType === "animal"
+            ? t(
+                "Feed needs, milk yields, and vaccine timing vary by district, weather, and animal age. Always confirm rations and medicines with your local Krishi Vigyan Kendra (KVK) or government veterinary hospital.",
+                "ಮೇವಿನ ಅಗತ್ಯ, ಹಾಲಿನ ಪ್ರಮಾಣ ಮತ್ತು ಲಸಿಕೆ ಸಮಯವು ಜಿಲ್ಲೆ, ಹವಾಮಾನ ಮತ್ತು ಪ್ರಾಣಿಯ ವಯಸ್ಸಿನಂತೆ ಬದಲಾಗುತ್ತದೆ. ಆಹಾರ ಮತ್ತು ಔಷಧಿಗಾಗಿ ನಿಮ್ಮ ಸ್ಥಳೀಯ ಕೃಷಿ ವಿಜ್ಞಾನ ಕೇಂದ್ರ (KVK) ಅಥವಾ ಪಶು ಆಸ್ಪತ್ರೆಯನ್ನು ಸಂಪರ್ಕಿಸಿ."
+              )
+            : t(
+                "Drone and spraying rules vary by state and crop. Check DGCA rules, product labels, and consult your local Krishi Vigyan Kendra (KVK) for district-specific guidance.",
+                "ಡ್ರೋನ್ ಮತ್ತು ಸಿಂಪಡಣೆ ನಿಯಮಗಳು ರಾಜ್ಯ ಮತ್ತು ಬೆಳೆಗೆ ತಕ್ಕಂತೆ ಬದಲಾಗುತ್ತವೆ. ಡಿಜಿಸಿಎ ನಿಯಮಗಳು ಮತ್ತು ಲೇಬಲ್ ಸೂಚನೆಗಳನ್ನು ಪಾಲಿಸಿ; ಸ್ಥಳೀಯ ಕೃಷಿ ವಿಜ್ಞಾನ ಕೇಂದ್ರ (KVK) ಸಲಹೆ ಪಡೆಯಿರಿ."
+              );
+        }
+
+        renderPage();
+        window.addEventListener("msf:langchange", renderPage);
+      }
+    }
+  </script>
+</body>
+</html>

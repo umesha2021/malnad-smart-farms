@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Malnad Smart Farms App — Crop Dashboard</title>
-  <link rel="stylesheet" href="../styles/agri-style.css?v=8" />
+  <link rel="stylesheet" href="../styles/agri-style.css?v=10" />
 </head>
 <body>
   <div class="layout">
@@ -133,6 +133,37 @@
         <div class="agronomy-grid" id="agronomy-grid"></div>
       </section>
 
+      <!-- This Month Tasks -->
+      <section class="panel" aria-label="This month tasks">
+        <div class="panel-header">
+          <div>
+            <h3 class="panel-title" id="monthly-title">This Month Tasks</h3>
+            <p class="section-sub" id="monthly-sub"></p>
+          </div>
+        </div>
+        <div class="monthly-tasks-grid" id="monthly-tasks-grid"></div>
+      </section>
+
+      <!-- Common Pests & Diseases (Photo-free icon cards) -->
+      <section class="panel" aria-label="Common pests and diseases">
+        <div class="panel-header">
+          <div>
+            <h3 class="panel-title" id="pests-title">Common Pests &amp; Diseases (Quick Watch)</h3>
+            <p class="section-sub" id="pests-sub">Simple photo-free checks to spot problems early</p>
+          </div>
+        </div>
+        <div class="pest-cards-grid" id="pests-grid"></div>
+      </section>
+
+      <!-- Ask your KVK note -->
+      <section class="kvk-note-card" role="note" aria-label="Local KVK guidance">
+        <div class="feature-emoji-badge" aria-hidden="true">🏛️</div>
+        <div>
+          <strong id="kvk-title">Ask your KVK (Krishi Vigyan Kendra)</strong>
+          <p id="kvk-body">Crop advice, fertilizer dose, and pest treatment vary by soil, rainfall, and district. Check with your nearest Krishi Vigyan Kendra (KVK) or horticulture officer before applying sprays or buying inputs.</p>
+        </div>
+      </section>
+
       <!-- Compatible Intercrops / Multicrops for This Main Crop -->
       <section class="panel" aria-label="Compatible intercrops">
         <div class="panel-header">
@@ -188,12 +219,9 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="../scripts/agri-data.js?v=12"></script>
+  <script src="../scripts/agri-data.js?v=13"></script>
   <script>
     const cropId = window.AgriHelpers.getQueryParam("id") || "mango";
-    if (cropId === "arecanut") {
-      window.location.replace("areca.html");
-    }
     const ctx = window.AgriHelpers.findCropContext(cropId) || {
       cat: window.AGRI_CATEGORIES[0],
       subCat: window.AGRI_CATEGORIES[0].subCategories[0],
@@ -201,6 +229,10 @@
     };
 
     const { cat, subCat, crop } = ctx;
+    const itemType = window.AgriHelpers.getItemType(crop, subCat, cat);
+    if (itemType === "animal" || itemType === "machine") {
+      window.location.replace(`item-detail.html?id=${encodeURIComponent(crop.id)}`);
+    }
     window.AgriHelpers.initShell(cat.id);
 
     document.title = `Malnad Smart Farms App — ${crop.name}`;
@@ -248,9 +280,86 @@
       .map((s) => `<div class="agro-item"><div class="agro-label">${s.label}</div><div class="agro-val">${s.val}</div></div>`)
       .join("");
 
-    const regHref = `land-registry.html?crop=${crop.id}`;
+    const regHref = crop.id === "arecanut" ? "areca.html" : `land-registry.html?crop=${crop.id}`;
     document.getElementById("register-land-link").href = regHref;
     document.getElementById("intercrop-register-btn").href = regHref;
+    if (crop.id === "arecanut") {
+      document.getElementById("register-land-link").textContent = "🌴 Areca Land Registry";
+      document.getElementById("intercrop-register-btn").textContent = "Open Areca Land Registry →";
+    }
+
+    function renderFarmerSections() {
+      const isKn = window.AgriI18n.getLang() === "kn";
+      const monthIdx = new Date().getMonth();
+      const monthName = isKn ? window.AgriI18n.MONTHS_KN[monthIdx] : window.AgriI18n.MONTHS_EN[monthIdx];
+
+      document.getElementById("monthly-title").textContent = isKn
+        ? `ಈ ತಿಂಗಳ ಕೆಲಸಗಳು (${monthName})`
+        : `This Month Tasks (${monthName})`;
+      document.getElementById("monthly-sub").textContent = isKn
+        ? `${crop.localName || crop.name} ಬೆಳೆಗೆ ಸರಳ ಮಾಸಿಕ ಆರೈಕೆ`
+        : `Simple monthly checklist for ${crop.name}`;
+
+      const monthlyGrid = document.getElementById("monthly-tasks-grid");
+      monthlyGrid.replaceChildren();
+      window.AgriHelpers.getMonthlyTasks(crop, subCat, cat, monthIdx).forEach((task) => {
+        const card = document.createElement("div");
+        card.className = "monthly-task-card";
+        const head = document.createElement("div");
+        head.className = "monthly-task-head";
+        const badge = document.createElement("div");
+        badge.className = "feature-emoji-badge";
+        badge.setAttribute("aria-hidden", "true");
+        badge.textContent = task.icon;
+        const p = document.createElement("p");
+        p.style.fontSize = "0.92rem";
+        p.textContent = isKn ? task.kn : task.en;
+        head.appendChild(badge);
+        card.appendChild(head);
+        card.appendChild(p);
+        monthlyGrid.appendChild(card);
+      });
+
+      document.getElementById("pests-title").textContent = isKn
+        ? "ಸಾಮಾನ್ಯ ಕೀಟಗಳು ಮತ್ತು ರೋಗಗಳು"
+        : "Common Pests & Diseases (Quick Watch)";
+      document.getElementById("pests-sub").textContent = isKn
+        ? "ಚಿತ್ರಗಳಿಲ್ಲದ ಸರಳ ಗುರುತಿಸುವಿಕೆ ಮತ್ತು ಮುನ್ನೆಚ್ಚರಿಕೆ"
+        : "Simple photo-free checks to spot problems early";
+
+      const pestsGrid = document.getElementById("pests-grid");
+      pestsGrid.replaceChildren();
+      window.AgriHelpers.getPestCards(crop, "crop").forEach((pc) => {
+        const card = document.createElement("div");
+        card.className = "pest-icon-card";
+        const head = document.createElement("div");
+        head.className = "pest-icon-head";
+        const badge = document.createElement("div");
+        badge.className = "feature-emoji-badge";
+        badge.setAttribute("aria-hidden", "true");
+        badge.textContent = pc.icon;
+        const title = document.createElement("strong");
+        title.textContent = pc.title;
+        head.appendChild(badge);
+        head.appendChild(title);
+        const note = document.createElement("p");
+        note.style.fontSize = "0.88rem";
+        note.style.color = "var(--text-secondary)";
+        note.textContent = pc.note;
+        card.appendChild(head);
+        card.appendChild(note);
+        pestsGrid.appendChild(card);
+      });
+
+      document.getElementById("kvk-title").textContent = isKn
+        ? "ನಿಮ್ಮ ಕೆವಿಕೆ (KVK) ಯನ್ನು ಕೇಳಿ"
+        : "Ask your KVK (Krishi Vigyan Kendra)";
+      document.getElementById("kvk-body").textContent = isKn
+        ? "ಬೆಳೆ ಸಲಹೆ, ಗೊಬ್ಬರ ಪ್ರಮಾಣ ಮತ್ತು ಕೀಟ ನಿಯಂತ್ರಣವು ಮಣ್ಣು, ಮಳೆ ಮತ್ತು ಜಿಲ್ಲೆಗೆ ತಕ್ಕಂತೆ ಬದಲಾಗುತ್ತದೆ. ಸಿಂಪಡಣೆ ಅಥವಾ ಔಷಧಿ ಬಳಸುವ ಮೊದಲು ನಿಮ್ಮ ಹತ್ತಿರದ ಕೃಷಿ ವಿಜ್ಞಾನ ಕೇಂದ್ರ (KVK) ಅಥವಾ ಕೃಷಿ ಅಧಿಕಾರಿಯನ್ನು ಸಂಪರ್ಕಿಸಿ."
+        : "Crop advice, fertilizer dose, and pest treatment vary by soil, rainfall, and district. Check with your nearest Krishi Vigyan Kendra (KVK) or horticulture officer before applying sprays or buying inputs.";
+    }
+    renderFarmerSections();
+    window.addEventListener("msf:langchange", renderFarmerSections);
     document.getElementById("intercrops-title").textContent = `Main Crop (${crop.name}) — Compatible Intercrops`;
     const intercrops = window.AgriLandEngine.getIntercropsForCrop(cat.id, subCat.id, crop.id);
     document.getElementById("intercrops-grid").innerHTML = intercrops

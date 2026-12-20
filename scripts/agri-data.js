@@ -676,106 +676,235 @@
       id: "dairy_livestock",
       name: "Dairy Farm & Silage",
       localName: "ಹೈನುಗಾರಿಕೆ, ದೇಸಿ ಹಸುಗಳು ಮತ್ತು ಸೈಲೇಜ್ ಮೇವು",
-      desc: "Malnad Gidda A2, Gir, HF Cross & Murrah Buffalo herd management paired with CO-4 Napier fodder",
+      itemType: "mixed",
+      desc: "Indigenous & crossbred dairy breeds (typical milk ranges, feed & care) paired with green fodder crops.",
       icon: "🐄",
       iconBg: "#fdf6df",
       accent: "#b77b16",
-      totalAcres: "48 Herd + 4.5 Acres Fodder",
+      totalAcres: "7 Dairy Breeds + 2 Fodder Crops",
       subCategories: [
         {
           id: "dairy_breeds",
-          name: "Dairy Cattle & Buffalo Breeds",
+          name: "Dairy Breeds",
           localName: "ಹಾಲಿನ ಹಸು ಮತ್ತು ಎಮ್ಮೆ ತಳಿಗಳು",
-          desc: "A2 Indigenous (Malnad Gidda, Gir) & High-Yield Commercial (HF Cross, Murrah)",
+          itemType: "animal",
+          desc: "Gir, Hallikar, Amrit Mahal, Malnad Gidda, HF Cross, Jersey Cross & Murrah Buffalo (typical ranges, vary by care).",
           icon: "🐄",
           iconBg: "#fdf6df",
           accent: "#b77b16",
           crops: [
-            c("malnad_gidda", "Malnad Gidda (Indigenous A2)", "ಮಲೆನಾಡು ಗಿಡ್ಡ (ಎ2 ಹಾಲು)", "🐄", "#fdf4e1", "Year-Round Lactation", "16 Cows", 78, "99.0%", "2.4 L/cow/day", "healthy",
-              "Peak A2 Lactation (6–9 mo)", 84, "6–9 mo cycle", "Free-range Western Ghats pasture + dry shed", "Fat 4.2% • SNF 8.3%", "18–32°C • High monsoon resilience",
-              "Pure Malnad Gidda (Western Ghats Native)", "Low-space hardy shelter + forest grazing", "Green fodder 15 kg + mineral mixture + Azolla",
-              "Clean drinking water 35 L/day; high lactoferrin A2 milk", "Naturally tick & disease resistant; annual FMD/HS vaccine"),
-            c("gir_cow", "Gir Cow (Commercial A2)", "ಗಿರ್ ಹಸು (ಎ2 ತುಪ್ಪ ಮತ್ತು ಹಾಲು)", "🐂", "#fdf0de", "Year-Round Lactation", "12 Cows", 76, "98.2%", "12.5 L/cow/day", "healthy",
-              "A2 Milking Cycle (8–10 mo)", 78, "8–10 mo cycle", "Loose housing sandy floor + shaded yard", "Fat 4.7% • SNF 8.8%", "20–36°C • Heat tolerant",
-              "Bhavnagar / Saurashtra Pure Gir", "60 sq.ft covered + 100 sq.ft open paddock/cow", "25 kg CO-4 Napier + 5 kg silage + 4 kg concentrate",
-              "60–80 L clean water/day; mineral block access", "Deworming every 90 days; clean teat dip post-milking"),
-            c("hf_cross", "HF Crossbred (High Volume)", "ಎಚ್‌ಎಫ್ ಕ್ರಾಸ್ ಹಸು", "🥛", "#eef5ff", "Year-Round Lactation", "14 Cows", 74, "96.9%", "21.0 L/cow/day", "attention",
-              "Summer Cooling Watch", 75, "10 mo cycle", "Ventilated shed with rubber mats & foggers", "Fat 3.8% • SNF 8.6%", "16–28°C • Needs fans/misters >30°C",
-              "Holstein-Friesian × Deoni / Red Dane", "70 sq.ft/cow with automated mist cooling", "30 kg chopped CO-4 + 8 kg maize silage + bypass fat",
-              "90–110 L water/day; turn on foggers when THI > 72", "Mastitis prevention — Clean milking parlor & CMT test"),
-            c("murrah_buffalo", "Murrah Buffalo (High Fat)", "ಮುರ್ರಾ ಎಮ್ಮೆ", "🐃", "#eceff3", "Year-Round Lactation", "6 Buffaloes", 75, "97.8%", "11.8 L/day", "healthy",
-              "High Fat & SNF Cycle", 77, "9–10 mo cycle", "Shaded shed + cooling wallow / sprinklers", "Fat 7.0% • SNF 9.2%", "18–34°C • Needs cooling showers",
-              "Purebred Murrah (Haryana line)", "75 sq.ft/animal + wallowing sprinkler", "30 kg green fodder + 6 kg dry straw + cottonseed cake",
-              "85–100 L water/day + 2× daily cooling wash", "Hemorrhagic Septicemia (HS) & FMD schedule")
+            Object.assign(
+              c("gir_cow", "Gir Cow", "ಗಿರ್ ಹಸು", "🐄", "#fdf0de", "Year-Round", "Native A2", 0, "—", "6–10 L/day", "healthy",
+                "Lactation guide (typical)", 70, "8–10 months lactation",
+                "Loose housing with dry floor & shaded yard", "Fat 4.5–5.0% • SNF 8.5–9.0%", "20–36°C • Heat tolerant breed",
+                "Pure Gir (Gujarat heritage zebu; well-suited across India)",
+                "50–60 sq.ft covered shed + open paddock per cow",
+                "20–25 kg green fodder + 4–5 kg dry straw + 2–4 kg concentrate (varies by yield)",
+                "50–70 L clean drinking water/day + mineral mixture",
+                "Deworming as advised by vet; annual FMD/HS/BQ vaccination & clean udder wash",
+                "Calm, heat-tolerant indigenous dairy breed producing A2 milk. Typical yield is 6–10 L/day (varies by care, feed, and lactation stage)."),
+              { itemType: "animal", milkRange: "6–10 L/day (typical, varies by care)", fatSnf: "Fat 4.5–5.0% • SNF 8.5–9.0%", breedOrigin: "Gujarat (Indigenous Zebu)", useType: "Dairy (A2 Milk)" }
+            ),
+            Object.assign(
+              c("hallikar", "Hallikar Cow", "ಹಳ್ಳಿಕಾರ್ ಹಸು", "🐂", "#f7f1e3", "Year-Round", "Karnataka Native", 0, "—", "3–5 L/day", "healthy",
+                "Dual-purpose guide (typical)", 65, "7–9 months lactation",
+                "Simple ventilated dry shed with grazing yard", "Fat 4.5–5.0% • SNF 8.4–8.8%", "20–38°C • Very hardy & drought-tolerant",
+                "Hallikar (Old Mysore / Southern Karnataka native)",
+                "45–55 sq.ft covered shelter + daily exercise / grazing",
+                "12–18 kg green fodder + dry ragi/paddy straw + 1–2 kg concentrate & mineral mix",
+                "35–50 L clean drinking water/day",
+                "Low maintenance; regular tick check, deworming & FMD/HS/BQ vaccines per vet",
+                "Famous native Karnataka draught breed known for endurance and hardy health. Typical milk yield is 3–5 L/day (varies by care and feed)."),
+              { itemType: "animal", milkRange: "3–5 L/day (typical, varies by care)", fatSnf: "Fat 4.5–5.0% • SNF 8.4–8.8%", breedOrigin: "Karnataka (Old Mysore)", useType: "Dual-purpose / Draught" }
+            ),
+            Object.assign(
+              c("amrit_mahal", "Amrit Mahal Cow", "ಅಮೃತ್ ಮಹಲ್ ಹಸು", "🐃", "#f1f0ec", "Year-Round", "Karnataka Native", 0, "—", "2–4 L/day", "healthy",
+                "Hardy native guide (typical)", 62, "6–8 months lactation",
+                "Dry airy shed + open dryland grazing", "Fat 4.4–4.9% • SNF 8.3–8.7%", "20–38°C • Thrives in semi-arid climates",
+                "Amrit Mahal (Chikkamagaluru, Hassan & Chitradurga heritage)",
+                "45–55 sq.ft shelter + secure open paddock",
+                "12–16 kg green grass/fodder + dry straw + 1–1.5 kg concentrate & mineral mixture",
+                "35–45 L clean drinking water/day",
+                "Naturally hardy; follow local vet vaccination schedule (FMD, HS, BQ) & hoof care",
+                "Historic Karnataka native cattle prized for strength and disease resilience. Typical milk yield is 2–4 L/day (varies by care and grazing)."),
+              { itemType: "animal", milkRange: "2–4 L/day (typical, varies by care)", fatSnf: "Fat 4.4–4.9% • SNF 8.3–8.7%", breedOrigin: "Karnataka (Chikkamagaluru / Hassan)", useType: "Draught / Native Dairy" }
+            ),
+            Object.assign(
+              c("malnad_gidda", "Malnad Gidda", "ಮಲೆನಾಡು ಗಿಡ್ಡ", "🐄", "#fdf4e1", "Year-Round", "Western Ghats", 0, "—", "2–3 L/day", "healthy",
+                "Hill-adapted A2 guide (typical)", 68, "6–9 months lactation",
+                "Dry raised-floor shed with good monsoon drainage", "Fat 4.0–4.6% • SNF 8.2–8.6%", "16–32°C • High monsoon resilience",
+                "Pure Malnad Gidda (Shivamogga, Chikkamagaluru, Uttara Kannada)",
+                "Compact 35–40 sq.ft shed + open hill grazing",
+                "10–14 kg local green grass/fodder + dry straw + small grain/mineral supplement",
+                "25–35 L clean drinking water/day",
+                "Strong resistance to local pests & rain; keep bedding dry & follow vet vaccines",
+                "Compact, hardy Western Ghats native cow adapted to heavy rainfall and hilly grazing. Typical milk yield is 2–3 L/day (varies by care and feed)."),
+              { itemType: "animal", milkRange: "2–3 L/day (typical, varies by care)", fatSnf: "Fat 4.0–4.6% • SNF 8.2–8.6%", breedOrigin: "Western Ghats, Karnataka", useType: "Indigenous A2 Dairy" }
+            ),
+            Object.assign(
+              c("hf_cross", "HF Crossbred Cow", "ಎಚ್‌ಎಫ್ ಕ್ರಾಸ್ ಹಸು", "🥛", "#eef5ff", "Year-Round", "High Yield", 0, "—", "12–20 L/day", "attention",
+                "High-yield care (typical)", 76, "9–10 months lactation",
+                "Well-ventilated shed with rubber mats, fans & shade", "Fat 3.5–4.0% • SNF 8.4–8.7%", "16–28°C • Needs cooling above 30°C",
+                "Holstein-Friesian crossbred with hardy Indian breeds",
+                "65–75 sq.ft covered area + cool airflow & clean milking bay",
+                "25–35 kg green fodder + 5–6 kg dry fodder + balanced concentrate (per milk yield)",
+                "75–100 L cool clean drinking water/day",
+                "Watch for heat stress & mastitis — clean udder before/after milking, CMT checks & vet vaccines",
+                "High-volume dairy crossbred suited for farms with reliable green fodder and cooling. Typical milk yield is 12–20 L/day (varies by care and nutrition)."),
+              { itemType: "animal", milkRange: "12–20 L/day (typical, varies by care)", fatSnf: "Fat 3.5–4.0% • SNF 8.4–8.7%", breedOrigin: "Crossbred (Holstein-Friesian × Indian)", useType: "Commercial High-Volume Dairy" }
+            ),
+            Object.assign(
+              c("jersey_cross", "Jersey Crossbred Cow", "ಜರ್ಸಿ ಕ್ರಾಸ್ ಹಸು", "🐄", "#fdf6e8", "Year-Round", "Balanced Dairy", 0, "—", "10–15 L/day", "healthy",
+                "Balanced fat & yield (typical)", 74, "9–10 months lactation",
+                "Shaded airy shed with non-slip flooring", "Fat 4.2–4.8% • SNF 8.6–9.0%", "18–30°C • Better heat tolerance than pure HF",
+                "Jersey crossbred with indigenous Indian cattle",
+                "55–65 sq.ft covered shed + dry resting space",
+                "22–28 kg green fodder + 4–5 kg dry straw + balanced concentrate & minerals",
+                "60–80 L clean drinking water/day",
+                "Good udder hygiene, deworming, tick control & annual FMD/HS/BQ vaccines",
+                "Popular medium-sized crossbred producing rich milk with lower feed needs than HF cross. Typical milk yield is 10–15 L/day (varies by care and feed)."),
+              { itemType: "animal", milkRange: "10–15 L/day (typical, varies by care)", fatSnf: "Fat 4.2–4.8% • SNF 8.6–9.0%", breedOrigin: "Crossbred (Jersey × Indian)", useType: "High-Fat Crossbred Dairy" }
+            ),
+            Object.assign(
+              c("murrah_buffalo", "Murrah Buffalo", "ಮುರ್ರಾ ಎಮ್ಮೆ", "🐃", "#eceff3", "Year-Round", "High-Fat Buffalo", 0, "—", "8–12 L/day", "healthy",
+                "High-fat lactation (typical)", 75, "9–10 months lactation",
+                "Shaded shed with cooling sprinkler or clean wallow", "Fat 6.5–7.5% • SNF 9.0–9.5%", "18–34°C • Needs cooling water in summer",
+                "Murrah (Haryana/Punjab line; raised across India)",
+                "70–80 sq.ft shed + access to clean bathing/sprinkler area",
+                "25–30 kg green fodder + 5–6 kg dry straw + oilseed cake & mineral mix",
+                "80–100 L drinking water/day + daily cooling wash",
+                "Priority HS & FMD vaccines, deworming & mastitis hygiene",
+                "Widely reared dairy buffalo valued for thick, high-fat milk. Typical milk yield is 8–12 L/day (varies by care, cooling, and nutrition)."),
+              { itemType: "animal", milkRange: "8–12 L/day (typical, varies by care)", fatSnf: "Fat 6.5–7.5% • SNF 9.0–9.5%", breedOrigin: "Haryana / North India", useType: "High-Fat Buffalo Dairy" }
+            )
           ]
         },
         {
           id: "green_fodder",
           name: "Dairy Silage & Hydroponic Fodder",
           localName: "ಡೈರಿ ಮೇವು ಮತ್ತು ಹೈಡ್ರೋಪೋನಿಕ್ ಮೇವಿನ ಹುಲ್ಲು",
-          desc: "Super Napier CO-4 & 7-Day Hydroponic Maize Fodder",
+          desc: "CO-4 Super Napier & 7-Day Hydroponic Maize Fodder crops for steady dairy nutrition.",
           icon: "🌾",
           iconBg: "#e6f5eb",
           accent: "#2e8b57",
           crops: [
-            c("co4_super_napier", "CO-4 & Super Napier Silage", "ಸೂಪರ್ ನೇಪಿಯರ್ ಮೇವು", "🌾", "#e6f5eb", "Perennial (6–8 cuts)", "3.5 ac", 70, "98.5%", "250 t/ac/yr", "healthy",
-              "45-Day Chaff Cut (10% CP)", 80, "Perennial", "Fertile irrigated loamy paddock", "6.0–7.5", "22–36°C • Irrigated every 10–15d",
-              "CO-4, Super Napier Pakchong-1", "90 cm × 60 cm stem cuttings", "25 t/ha dairy compost + 50 kg N/cut",
-              "Drip/sprinkler every 10 days; chaff before feeding", "Stem borer free; cut at 3–4 ft height for peak protein"),
-            c("hydro_fodder", "7-Day Hydroponic Maize Fodder", "7-ದಿನದ ಹೈಡ್ರೋಪೋನಿಕ್ ಜೋಳದ ಮೇವು", "🌱", "#e3f7ef", "Year-Round (7d)", "600 sq.ft", 91, "99.2%", "1,000 kg/wk", "healthy",
-              "Day 6 Root Mat Ready", 86, "7-day indoor cycle", "Food-grade 3×2 ft trays on 6-tier rack", "6.0–6.5", "22–26°C • RH 70–80% • Automated mist",
-              "Yellow Maize / Sweet Corn seed (1 kg → 6–7 kg fodder)", "1.2 kg soaked seed per tray", "Clean water misting (no synthetic NPK needed)",
-              "Auto micro-fogger 2 min every 2 hours", "Zero mold — 1% food-grade H₂O₂ seed soak")
+            c("co4_super_napier", "CO-4 & Super Napier Silage", "ಸೂಪರ್ ನೇಪಿಯರ್ ಮೇವು", "🌾", "#e6f5eb", "Perennial (6–8 cuts)", "Fodder", 70, "—", "Varies by soil", "healthy",
+              "45–60 Day Cut Cycle", 75, "Perennial", "Fertile irrigated loamy paddock", "6.0–7.5", "22–36°C • Irrigated every 10–15d",
+              "CO-4, Super Napier Pakchong-1", "90 cm × 60 cm stem cuttings", "Farmyard compost + balanced N after each cut",
+              "Irrigate every 10–12 days in dry weather; chaff before feeding", "Generally hardy; cut at right height for tender protein-rich stalks",
+              "High-biomass perennial green fodder grass suited for dairy farms. Actual tonnage varies by irrigation, soil fertility, and harvest timing."),
+            c("hydro_fodder", "7-Day Hydroponic Maize Fodder", "7-ದಿನದ ಹೈಡ್ರೋಪೋನಿಕ್ ಜೋಳದ ಮೇವು", "🌱", "#e3f7ef", "Year-Round (7d)", "Indoor", 88, "—", "Varies by trays", "healthy",
+              "7-Day Sprout Cycle", 80, "7-day indoor cycle", "Food-grade shallow trays on ventilated rack", "6.0–6.5", "22–26°C • Good airflow to avoid mold",
+              "Clean yellow maize / sweet corn seed", "Even single-layer soaked seed per tray", "Clean water misting (no synthetic NPK needed)",
+              "Light timed misting; ensure excess water drains cleanly", "Watch for mold — sanitize trays between cycles & keep air moving",
+              "Fast indoor green-fodder supplement when outdoor pasture is scarce. Good hygiene and drainage are key to prevent fungal growth.")
           ]
         }
       ]
     },
     {
       id: "robotics_agri",
-      name: "Robotics in Agriculture",
-      localName: "ಕೃಷಿ ರೋಬೋಟಿಕ್ಸ್ ಮತ್ತು ಸ್ವಯಂಚಾಲಿತ ಯಂತ್ರಗಳು",
-      desc: "Autonomous paddy weeders, STM32/ROS2 orchard sprayers, LiDAR rovers & multispectral NDVI drones",
+      name: "Robotics & Farm Sensors",
+      localName: "ಕೃಷಿ ರೋಬೋಟಿಕ್ಸ್ ಮತ್ತು ಸೆನ್ಸರ್‌ಗಳು",
+      itemType: "machine",
+      desc: "Planned and prototype farm automation: weeding rover, TVSD rice transplanter (coming 2 Sep 2027), LoRa water sensor, spraying & seed drones.",
       icon: "🤖",
       iconBg: "#e9effb",
       accent: "#2563eb",
-      totalAcres: "4 Autonomous Units",
+      totalAcres: "Prototypes & Planned Units",
       subCategories: [
         {
           id: "field_rovers",
-          name: "Autonomous Field & Paddy Rovers",
-          localName: "ಸ್ವಯಂಚಾಲಿತ ಭತ್ತ ಮತ್ತು ತೋಟದ ರೋಬೋಟ್‌ಗಳು",
-          desc: "STM32 + LiDAR + Vision weeders & targeted sprayers",
+          name: "Field Rovers",
+          localName: "ಕ್ಷೇತ್ರ ರೋವರ್ ಮತ್ತು ಯಂತ್ರಗಳು",
+          itemType: "machine",
+          desc: "Weeding rover, TVSD rice transplanter (coming 2 September 2027), LoRa water sensor & field sprayer rover.",
           icon: "🤖",
           iconBg: "#e9effb",
           accent: "#2563eb",
           crops: [
-            c("paddy_robot", "Modular Paddy Weeder Rover", "ಭತ್ತದ ಕಳೆ ತೆಗೆಯುವ ರೋಬೋಟ್", "🤖", "#e9effb", "Kharif / Rabi", "2.5 ac/day", 86, "98.8%", "75% less labour", "healthy",
-              "Autonomous Row Navigation", 88, "6 hr / LiFePO₄ pack", "Flooded paddy / 25–30 cm row spacing", "IP67 Sealed", "STM32H7 + RTK-GPS + IMU + 4WD",
-              "Modular Rotary Cono-Weeder + Seeder", "25 cm × 25 cm SRI paddy rows", "48V 60Ah Solar-assisted LiFePO₄ battery",
-              "Zero-soil-compaction paddle wheels; 1.2 m/s cruise", "Optical row-following camera avoids crop damage"),
-            c("sprayer_rover", "Targeted AI Crop Sprayer Rover", "ನಿಖರ ಸಿಂಪಡಣೆ ರೋಬೋಟ್", "🦾", "#eef3ff", "Year-Round", "4.0 ac/day", 84, "97.9%", "60% less spray", "healthy",
-              "Spot-Spray Vision Active", 81, "8 hr cycle", "Orchard & vegetable raised beds", "IP65 Frame", "ROS2 + Edge AI Weed/Pest Detection",
-              "60L Tank + 6 Independent Solenoid Nozzles", "75–120 cm bed/row width", "LoRa 868MHz telemetry + 48V BLDC hub motors",
-              "Sprays only detected foliage/weeds; zero drift", "Obstacle LiDAR safety stop within 1.5 m")
+            Object.assign(
+              c("paddy_robot", "Weeding Rover", "ಕಳೆ ತೆಗೆಯುವ ರೋವರ್", "🤖", "#e9effb", "Prototype", "Concept", 0, "—", "Field testing pending", "healthy",
+                "In development (prototype)", 35, "Seasonal weeding",
+                "Designed for row-planted paddy and vegetable beds", "Design goal: sealed body", "Field speed & runtime depend on soil/mud conditions",
+                "Modular inter-row mechanical weeder concept", "Fits standard row spacing (adjustable frame goal)", "Rechargeable battery electric drive concept",
+                "Reduces manual bending during peak weeding; real savings to be measured in trials",
+                "Keep blades guarded; stop immediately if row obstacle is detected",
+                "Compact battery-powered rover designed to loosen soil and remove weeds between crop rows. Currently in development — no field performance claims published yet."),
+              { itemType: "machine", statusLabel: "Prototype / In development", powerSpec: "Electric battery concept", useCase: "Inter-row weeding (paddy & vegetables)", timeline: "Pilot trials planned" }
+            ),
+            Object.assign(
+              c("tvsd_transplanter", "TVSD Rice Transplanter", "ಟಿವಿಎಸ್‌ಡಿ ಭತ್ತ ನಾಟಿ ಯಂತ್ರ", "🌾", "#e6f4ec", "Coming Sep 2027", "Planned", 0, "—", "Coming 2 Sep 2027", "healthy",
+                "Coming 2 September 2027", 45, "Kharif / Rabi transplanting",
+                "Flooded puddled paddy fields (variable depth)", "Design stage", "Any speed/coverage figures are computer simulation only",
+                "TVSD automated paddy transplanter architecture", "Uniform row & hill spacing goal", "Under active engineering & simulation testing",
+                "Built to help farmers cope with planting-season labour shortages",
+                "Safety shutoff and mud-traction checks planned before field demos",
+                "Upcoming automated rice transplanter targeting uniform seedling placement during busy planting windows. Target date: 2 September 2027. Any speed or spacing numbers are from computer simulation only."),
+              { itemType: "machine", statusLabel: "Coming 2 September 2027", powerSpec: "Engineering & simulation stage", useCase: "Uniform paddy seedling transplanting", timeline: "Coming 2 September 2027 (simulation data only)" }
+            ),
+            Object.assign(
+              c("lora_water_sensor", "LoRa Water Sensor", "ಲೋರಾ ನೀರಿನ ಮಟ್ಟದ ಸೆನ್ಸರ್", "📡", "#e8f6fb", "Pilot Design", "Sensor Node", 0, "—", "Pilot stage", "healthy",
+                "Pilot hardware design", 55, "Continuous monitoring",
+                "Paddy bunds, irrigation channels & root-zone soil", "Outdoor enclosure goal", "Long-range low-power radio (LoRa) link to gateway",
+                "Solar-assisted water-level & soil moisture sensor node", "Single node per plot or water gate", "Low-power battery + small solar panel goal",
+                "Helps farmers check paddy standing water remotely before switching pumps",
+                "Check sensor probe for mud buildup & clean solar top periodically",
+                "Low-power field sensor node designed to monitor paddy water depth and soil moisture over LoRa radio. Currently a pilot design — actual range and battery life depend on terrain and canopy."),
+              { itemType: "machine", statusLabel: "Pilot design", powerSpec: "Low-power battery / solar goal", useCase: "Paddy water depth & soil moisture alerts", timeline: "Field pilot preparation" }
+            ),
+            Object.assign(
+              c("sprayer_rover", "Field Sprayer Rover", "ಕ್ಷೇತ್ರ ಸಿಂಪಡಣೆ ರೋವರ್", "🦾", "#eef3ff", "Concept", "Concept", 0, "—", "Testing pending", "healthy",
+                "Design concept", 25, "Year-round crops",
+                "Orchards, plantations & wide vegetable beds", "Weather-resistant frame goal", "Coverage depends on nozzle size, terrain & wind",
+                "Ground-based targeted nozzle sprayer rover", "Designed to travel between standard farm rows", "Electric drive with detachable spray tank concept",
+                "Aims to reduce operator exposure during crop spraying",
+                "Always wear protective gear when mixing inputs and follow label dosage",
+                "Ground rover concept for directed spraying between crop rows. Actual input savings and runtime will only be published after verified field trials."),
+              { itemType: "machine", statusLabel: "Concept stage", powerSpec: "Electric drive + detachable tank", useCase: "Directed row-crop / orchard spraying", timeline: "R&D concept" }
+            )
           ]
         },
         {
           id: "agri_drones",
-          name: "Agri-Drones & NDVI Mapping",
-          localName: "ಕೃಷಿ ಡ್ರೋನ್ ಮತ್ತು ಎನ್‌ಡಿವಿಐ ನಕ್ಷೆ",
-          desc: "Multispectral canopy health & high-speed foliar spraying",
+          name: "Agri Drones",
+          localName: "ಕೃಷಿ ಡ್ರೋನ್‌ಗಳು",
+          itemType: "machine",
+          desc: "Spraying drone, seed broadcasting drone & crop survey drone (subject to DGCA rules and field conditions).",
           icon: "🛸",
           iconBg: "#edf4ff",
           accent: "#0284c7",
           crops: [
-            c("ndvi_drone", "Multispectral NDVI Survey Drone", "ಎನ್‌ಡಿವಿಐ ಸರ್ವೆ ಡ್ರೋನ್", "🛸", "#edf4ff", "Weekly Flights", "40 ac/hr", 92, "99.3%", "Early Stress Alert", "healthy",
-              "Flight Mission Complete", 90, "38 min / battery", "Aerial canopy mapping (5 bands: RGB + RedEdge + NIR)", "RTK 2 cm", "Wind < 25 km/h • 45 m AGL altitude",
-              "MicaSense / 5-Band Multispectral Payload", "80% front / 75% side image overlap", "Generates prescription moisture & N-deficiency maps",
-              "Zero water usage; flags pest hotspots 7 days early", "DGCA Green-Zone compliant flight logs"),
-            c("spray_drone", "16L Autonomous Foliar Spray Drone", "16 ಲೀಟರ್ ಕೃಷಿ ಸಿಂಪಡಣೆ ಡ್ರೋನ್", "🚁", "#e6f6ff", "Seasonal", "25 ac/day", 88, "98.1%", "90% water saved", "healthy",
-              "Terrain Radar Following", 85, "18 min / sortie", "Areca canopy, paddy & sugarcane foliar feed", "Centrifugal", "50–150 micron ULV droplet nozzles",
-              "16L Quick-Swap Tank + Dual Flow Pumps", "4–5 m effective swath width", "6S/12S Smart LiPo + Radar obstacle avoidance",
-              "Uses only 8–10 L water/acre vs 200 L manual spray", "Night-safe LED beacons + auto return-to-home")
+            Object.assign(
+              c("spray_drone", "Spraying Drone", "ಸಿಂಪಡಣೆ ಡ್ರೋನ್", "🚁", "#e6f6ff", "Seasonal", "Service Plan", 0, "—", "Trial pending", "healthy",
+                "Service & pilot planning", 40, "Per-season foliar spray",
+                "Paddy, sugarcane, tall trees & difficult terrain", "DGCA rules apply", "Depends on wind speed, battery & tank load",
+                "Multi-rotor foliar spraying drone platform", "Follow certified operator flight plan", "Battery-powered; swap packs between sorties",
+                "Can help reduce manual exposure in tall or muddy fields",
+                "Follow local DGCA rules, safe wind limits, and pesticide label instructions",
+                "Agricultural spraying drone concept for fields where tractor or manual spraying is difficult. Exact water/time figures vary by crop, weather, and operator setup."),
+              { itemType: "machine", statusLabel: "Pilot / Service planning", powerSpec: "Rechargeable flight batteries", useCase: "Foliar spraying on tall or muddy crops", timeline: "Pending certified pilot trials" }
+            ),
+            Object.assign(
+              c("seed_drone", "Seed Drone", "ಬೀಜ ಬಿತ್ತನೆ ಡ್ರೋನ್", "🌱", "#e9f7ee", "Seasonal", "Concept", 0, "—", "Trial pending", "healthy",
+                "Early planning", 25, "Sowing / cover crops",
+                "Slopes, wet paddy fields & cover-crop broadcasting", "DGCA rules apply", "Seed spread depends on seed weight, height & wind",
+                "Aerial granular/seed spreader payload concept", "Adjustable swath depending on terrain & flight height", "Battery-powered carrier with hopper",
+                "Useful for hard-to-reach slopes or broadcasting cover crops on wet soil",
+                "Test seed calibration on a small patch before covering the full field",
+                "Drone broadcasting concept for light seeds, green-manure cover crops, and sloped or waterlogged fields. Real emergence rates depend on soil prep and rainfall."),
+              { itemType: "machine", statusLabel: "Concept / Planning", powerSpec: "Battery + hopper spreader", useCase: "Cover-crop & paddy broadcasting", timeline: "R&D stage" }
+            ),
+            Object.assign(
+              c("ndvi_drone", "Crop Survey Drone", "ಬೆಳೆ ಸರ್ವೆ ಡ್ರೋನ್", "🛸", "#edf4ff", "Seasonal", "Mapping", 0, "—", "Pilot stage", "healthy",
+                "Mapping workflow planning", 35, "Periodic scouting",
+                "All open fields, orchards & plantations", "DGCA rules apply", "Clear daylight & low-wind weather recommended",
+                "Camera / multispectral scouting drone concept", "Captures overhead photos to spot uneven patches", "Battery-powered mapping flights",
+                "Helps walk fields faster by flagging dry or weak areas for ground check",
+                "Always verify aerial photos in the field before changing fertilizer or sprays",
+                "Scouting drone designed to take overhead crop photos so farmers can inspect patchy growth faster. Final accuracy depends on camera quality and ground verification."),
+              { itemType: "machine", statusLabel: "Pilot planning", powerSpec: "Battery + imaging camera", useCase: "Overhead scouting & uneven patch checks", timeline: "Pilot workflow stage" }
+            )
           ]
         }
       ]
@@ -785,6 +914,199 @@
   const IN_APP = window.location.pathname.includes("/app/");
   const ROOT_PREFIX = IN_APP ? "../" : "";
   const APP_PREFIX = IN_APP ? "" : "app/";
+  const LANG_KEY = "msf_lang";
+
+  const MONTHS_EN = [
+    "January", "February", "March", "April", "May", "June",
+    "July", "August", "September", "October", "November", "December"
+  ];
+  const MONTHS_KN = [
+    "ಜನವರಿ", "ಫೆಬ್ರವರಿ", "ಮಾರ್ಚ್", "ಏಪ್ರಿಲ್", "ಮೇ", "ಜೂನ್",
+    "ಜುಲೈ", "ಆಗಸ್ಟ್", "ಸೆಪ್ಟೆಂಬರ್", "ಅಕ್ಟೋಬರ್", "ನವೆಂಬರ್", "ಡಿಸೆಂಬರ್"
+  ];
+
+  const AgriI18n = {
+    LANG_KEY,
+    MONTHS_EN,
+    MONTHS_KN,
+    getLang() {
+      try {
+        return localStorage.getItem(LANG_KEY) === "kn" ? "kn" : "en";
+      } catch {
+        return "en";
+      }
+    },
+    t(en, kn) {
+      return this.getLang() === "kn" ? (kn || en) : en;
+    },
+    applyDOM() {
+      const lang = this.getLang();
+      document.documentElement.lang = lang;
+      document.body.classList.toggle("lang-kn", lang === "kn");
+
+      document.querySelectorAll("[data-kn]").forEach((el) => {
+        if (!el.dataset.enOriginal) {
+          el.dataset.enOriginal = el.textContent;
+        }
+        el.textContent = lang === "kn" ? el.dataset.kn : el.dataset.enOriginal;
+      });
+
+      document.querySelectorAll("[data-kn-placeholder]").forEach((el) => {
+        if (!el.dataset.enPlaceholder) {
+          el.dataset.enPlaceholder = el.getAttribute("placeholder") || "";
+        }
+        el.setAttribute("placeholder", lang === "kn" ? el.dataset.knPlaceholder : el.dataset.enPlaceholder);
+      });
+
+      document.querySelectorAll("[data-app-lang-btn]").forEach((btn) => {
+        const active = btn.dataset.appLangBtn === lang;
+        btn.classList.toggle("active", active);
+        btn.setAttribute("aria-pressed", String(active));
+      });
+    },
+    setLang(lang) {
+      const safe = lang === "kn" ? "kn" : "en";
+      try {
+        localStorage.setItem(LANG_KEY, safe);
+      } catch {
+        // ignore storage restrictions
+      }
+      this.applyDOM();
+      window.dispatchEvent(new CustomEvent("msf:langchange", { detail: { lang: safe } }));
+    },
+    createToggleHtml() {
+      const lang = this.getLang();
+      return `
+        <div class="app-lang-toggle" role="group" aria-label="Language switch">
+          <button type="button" class="app-lang-btn kn ${lang === "kn" ? "active" : ""}" data-app-lang-btn="kn" aria-pressed="${lang === "kn"}">ಕನ್ನಡ</button>
+          <button type="button" class="app-lang-btn ${lang === "en" ? "active" : ""}" data-app-lang-btn="en" aria-pressed="${lang === "en"}">EN</button>
+        </div>
+      `;
+    },
+    bindToggles() {
+      document.querySelectorAll("[data-app-lang-btn]").forEach((btn) => {
+        if (btn.dataset.langBound === "1") return;
+        btn.dataset.langBound = "1";
+        btn.addEventListener("click", () => this.setLang(btn.dataset.appLangBtn));
+      });
+    }
+  };
+  window.AgriI18n = AgriI18n;
+
+  function buildMonthlyTasks(item, subCat, cat, monthIdx) {
+    const m = typeof monthIdx === "number" ? monthIdx : new Date().getMonth();
+    const type = window.AgriHelpers.getItemType(item, subCat, cat);
+    const isDryHot = m >= 2 && m <= 4;       // Mar-May
+    const isMonsoon = m >= 5 && m <= 8;      // Jun-Sep
+    const isPostMonsoon = m >= 9 && m <= 10; // Oct-Nov
+    const isWinter = m === 11 || m <= 1;     // Dec-Feb
+
+    if (type === "animal") {
+      if (isDryHot) {
+        return [
+          { icon: "💧", en: "Keep cool, clean drinking water available all day (refill shaded troughs twice).", kn: "ದಿನವಿಡೀ ತಂಪಾದ ಶುದ್ಧ ಕುಡಿಯುವ ನೀರು ಒದಗಿಸಿ (ನೆರಳಿನ ತೊಟ್ಟಿಗಳನ್ನು ದಿನಕ್ಕೆ 2 ಬಾರಿ ತುಂಬಿಸಿ)." },
+          { icon: "🌬️", en: "Improve shed airflow and provide shade or gentle sprinkler cooling during midday heat.", kn: "ಕೊಟ್ಟಿಗೆಯಲ್ಲಿ ಗಾಳಿಯಾಡಲು ವ್ಯವಸ್ಥೆ ಮಾಡಿ; ಮಧ್ಯಾಹ್ನದ ಬಿಸಿಲಿನಲ್ಲಿ ನೆರಳು ಅಥವಾ ನೀರು ಸಿಂಪಡಣೆ ನೀಡಿ." },
+          { icon: "🌾", en: "Add extra green fodder or silage plus mineral mixture to keep milk steady.", kn: "ಹಾಲಿನ ಇಳುವರಿ ಸ್ಥಿರವಾಗಿರಿಸಲು ಹಸಿರು ಮೇವು, ಸೈಲೇಜ್ ಮತ್ತು ಖನಿಜ ಮಿಶ್ರಣ ನೀಡಿ." }
+        ];
+      }
+      if (isMonsoon) {
+        return [
+          { icon: "🧹", en: "Keep shed floors dry and clean to prevent hoof issues and udder infection.", kn: "ಗೊರಸು ಮತ್ತು ಕೆಚ್ಚಲು ಸೋಂಕು ತಡೆಯಲು ಕೊಟ್ಟಿಗೆ ನೆಲವನ್ನು ಒಣ ಮತ್ತು ಸ್ವಚ್ಛವಾಗಿಡಿ." },
+          { icon: "💉", en: "Confirm monsoon vaccination (FMD / HS / BQ) and deworming schedule with your vet.", kn: "ಪಶುವೈದ್ಯರ ಸಲಹೆಯಂತೆ ಮಳೆಗಾಲದ ಲಸಿಕೆ ಮತ್ತು ಜಂತುನಾಶಕ ನೀಡಿ." },
+          { icon: "🦟", en: "Check ears, neck, and udder regularly for ticks and biting flies.", kn: "ಉಣ್ಣೆ ಮತ್ತು ಕಚ್ಚುವ ನೊಣಗಳಿಗಾಗಿ ಕಿವಿ, ಕುತ್ತಿಗೆ ಮತ್ತು ಕೆಚ್ಚಲನ್ನು ನಿಯಮಿತವಾಗಿ ಪರೀಕ್ಷಿಸಿ." }
+        ];
+      }
+      return [
+        { icon: "🧼", en: "Wash teats cleanly before milking and check udder health for early mastitis signs.", kn: "ಹಾಲು ಕರೆಯುವ ಮೊದಲು ಕೆಚ್ಚಲು ಸ್ವಚ್ಛಗೊಳಿಸಿ ಮತ್ತು ಬಾವು/ಸೋಂಕಿನ ಚಿಹ್ನೆಗಳನ್ನು ಗಮನಿಸಿ." },
+        { icon: "🌿", en: "Balance green fodder, dry straw, and concentrate based on daily milk output.", kn: "ದೈನಂದಿನ ಹಾಲಿನ ಇಳುವರಿಗೆ ತಕ್ಕಂತೆ ಹಸಿರು ಮೇವು, ಒಣ ಹುಲ್ಲು ಮತ್ತು ಪಶು ಆಹಾರ ನೀಡಿ." },
+        { icon: "📋", en: "Note daily milk yield, feed intake, and breeding heat dates in your herd log.", kn: "ದೈನಂದಿನ ಹಾಲಿನ ಪ್ರಮಾಣ, ಮೇವು ಮತ್ತು ಗರ್ಭಧಾರಣಾ ದಿನಾಂಕಗಳನ್ನು ದಾಖಲಿಸಿ." }
+      ];
+    }
+
+    if (type === "machine") {
+      return [
+        { icon: "🔋", en: "Check battery charge health, cables, and weather seals before field season.", kn: "ಕ್ಷೇತ್ರ ಕಾರ್ಯದ ಮೊದಲು ಬ್ಯಾಟರಿ ಚಾರ್ಜ್, ಕೇಬಲ್ ಮತ್ತು ವಾಟರ್ ಸೀಲ್‌ಗಳನ್ನು ಪರಿಶೀಲಿಸಿ." },
+        { icon: "🛠️", en: "Clean mud, dust, and crop residue off moving joints, sensors, and nozzles.", kn: "ಚಲಿಸುವ ಭಾಗಗಳು, ಸೆನ್ಸರ್ ಮತ್ತು ನಾಜಲ್‌ಗಳಿಂದ ಮಣ್ಣು ಮತ್ತು ಧೂಳನ್ನು ಸ್ವಚ್ಛಗೊಳಿಸಿ." },
+        { icon: "🧪", en: "Run a safe dry-area check first; for TVSD/pilots remember current numbers are simulation/design goals.", kn: "ಮೊದಲು ಸುರಕ್ಷಿತ ಜಾಗದಲ್ಲಿ ಪರೀಕ್ಷಿಸಿ; ಟಿವಿಎಸ್‌ಡಿ/ಪೈಲಟ್ ಮಾಹಿತಿಗಳು ಸಿಮ್ಯುಲೇಶನ್ ಮತ್ತು ವಿನ್ಯಾಸದ ಗುರಿಗಳು ಮಾತ್ರ." }
+      ];
+    }
+
+    // Crops (by category / season)
+    const subId = subCat?.id || "";
+    const catId = cat?.id || "";
+
+    if (subId === "poly_vegetables" || subId === "poly_floriculture" || catId === "vertical_hydroponics") {
+      return [
+        { icon: "🌡️", en: isDryHot ? "Watch midday heat and humidity; run shade net or airflow fans as needed." : "Monitor inside air temperature, humidity, and airflow to avoid leaf dampness.", kn: isDryHot ? "ಮಧ್ಯಾಹ್ನದ ಬಿಸಿಲು ಮತ್ತು ಆರ್ದ್ರತೆಯನ್ನು ಗಮನಿಸಿ; ಅಗತ್ಯವಿದ್ದರೆ ಶೇಡ್ ನೆಟ್/ಫ್ಯಾನ್ ಬಳಸಿ." : "ಎಲೆಗಳ ತೇವಾಂಶ ತಪ್ಪಿಸಲು ಒಳಗಿನ ಉಷ್ಣಾಂಶ, ಆರ್ದ್ರತೆ ಮತ್ತು ಗಾಳಿಯ ಸಂಚಾರ ಗಮನಿಸಿ." },
+        { icon: "💧", en: "Check drip emitters / water channels daily for smooth flow and clean pH/EC.", kn: "ಹನಿ ನೀರಾವರಿ ಅಥವಾ ನೀರಿನ ನಾಲೆಗಳ ಹರಿವು, pH ಮತ್ತು EC ಅನ್ನು ಪ್ರತಿದಿನ ಪರಿಶೀಲಿಸಿ." },
+        { icon: "🟡", en: "Inspect sticky traps and lower leaves early for thrips, mites, or whitefly.", kn: "ನುಸಿ, ಥ್ರಿಪ್ಸ್ ಮತ್ತು ಬಿಳಿನೊಣಕ್ಕಾಗಿ ಸ್ಟಿಕಿ ಟ್ರ್ಯಾಪ್ ಹಾಗೂ ಕೆಳ ಎಲೆಗಳನ್ನು ಗಮನಿಸಿ." }
+      ];
+    }
+
+    if (isDryHot) {
+      return [
+        { icon: "💧", en: `Water ${item.name} in cool morning or evening hours and keep soil mulched to hold moisture.`, kn: `${item.localName || item.name} ಬೆಳೆಗೆ ಬೆಳಿಗ್ಗೆ ಅಥವಾ ಸಂಜೆ ನೀರು ನೀಡಿ; ತೇವಾಂಶ ಉಳಿಸಲು ಮಲ್ಚಿಂಗ್ ಮಾಡಿ.` },
+        { icon: "👀", en: "Check leaves for heat stress, curling, mites, or early sucking pests once a week.", kn: "ವಾರಕ್ಕೊಮ್ಮೆ ಎಲೆಗಳು ಬಾಡುವುದು, ಮುದುಡುವುದು ಅಥವಾ ಕೀಟದ ಚಿಹ್ನೆಗಳನ್ನು ಪರಿಶೀಲಿಸಿ." },
+        { icon: "🧰", en: "Plan next-season land prep, organic compost, and clean seeds before the rains arrive.", kn: "ಮಳೆಗಾಲಕ್ಕೂ ಮುನ್ನ ಭೂಮಿ ಸಿದ್ಧತೆ, ಸಾವಯವ ಗೊಬ್ಬರ ಮತ್ತು ಶುದ್ಧ ಬೀಜಗಳನ್ನು ಯೋಜಿಸಿ." }
+      ];
+    }
+    if (isMonsoon) {
+      return [
+        { icon: "🌧️", en: `Keep drainage channels open around ${item.name} so excess rain does not stagnate at roots.`, kn: `ಬೇರುಗಳಲ್ಲಿ ನೀರು ನಿಲ್ಲದಂತೆ ${item.localName || item.name} ಸುತ್ತಲಿನ ಬಸಿಗಾಲುವೆಗಳನ್ನು ಸ್ವಚ್ಛವಾಗಿಡಿ.` },
+        { icon: "🍄", en: "Watch closely for fungal spots, rot, and wilting during cloudy humid weeks.", kn: "ಮೋಡ ಮತ್ತು ತೇವ ವಾತಾವರಣದಲ್ಲಿ ಶಿಲೀಂಧ್ರ ರೋಗ, ಕೊಳೆ ಮತ್ತು ಬಾಡುವುದನ್ನು ಗಮನಿಸಿ." },
+        { icon: "🌿", en: "Remove weeds early around the base so crops get sunlight, air, and nutrients.", kn: "ಬೆಳೆಗೆ ಗಾಳಿ, ಬೆಳಕು ಮತ್ತು ಪೋಷಕಾಂಶ ಸಿಗುವಂತೆ ಕಳೆಗಳನ್ನು ಬೇಗನೆ ತೆಗೆಯಿರಿ." }
+      ];
+    }
+    if (isPostMonsoon) {
+      return [
+        { icon: "🧺", en: `Check crop maturity and prepare clean dry storage for ${item.name} if nearing harvest.`, kn: `${item.localName || item.name} ಕಟಾವಿಗೆ ಬಂದಿದ್ದರೆ ಪಕ್ವತೆ ಪರಿಶೀಲಿಸಿ ಮತ್ತು ಒಣ ಸಂಗ್ರಹಣೆ ಸಿದ್ಧಗೊಳಿಸಿ.` },
+        { icon: "🌱", en: subId === "plantation" || subId === "fruits" || subId === "spices" ? "Replenish compost/mulch around basins while soil still holds moisture." : "Clear harvested crop residue and plan Rabi sowing with soil testing if due.", kn: subId === "plantation" || subId === "fruits" || subId === "spices" ? "ಮಣ್ಣಿನಲ್ಲಿ ತೇವಾಂಶ ಇರುವಾಗಲೇ ಬುಡದ ಸುತ್ತ ಕಾಂಪೋಸ್ಟ್ ಮತ್ತು ಮಲ್ಚಿಂಗ್ ಹಾಕಿ." : "ಕಟಾವಾದ ತ್ಯಾಜ್ಯ ತೆಗೆದು, ಅಗತ್ಯವಿದ್ದರೆ ಮಣ್ಣು ಪರೀಕ್ಷಿಸಿ ಹಿಂಗಾರು ಬಿತ್ತನೆ ಯೋಜಿಸಿ." },
+        { icon: "🐛", en: "Scout regularly for post-monsoon borers, hoppers, and aphids before numbers build up.", kn: "ಮಳೆಗಾಲದ ನಂತರದ ಕೊರಕ, ಜಿಗಿಹುಳು ಮತ್ತು ಹೇನು ಕೀಟಗಳಿಗಾಗಿ ನಿಯಮಿತವಾಗಿ ಪರಿಶೀಲಿಸಿ." }
+      ];
+    }
+    return [
+      { icon: "💧", en: `Check root-zone moisture weekly and adjust irrigation intervals for ${item.name}.`, kn: `ವಾರಕ್ಕೊಮ್ಮೆ ಬೇರಿನ ಭಾಗದ ತೇವಾಂಶ ನೋಡಿ ${item.localName || item.name} ನೀರಾವರಿ ಹೊಂದಿಸಿ.` },
+      { icon: "🧺", en: catId === "cereals" || catId === "pulses" || catId === "oilseeds" ? "Dry harvested grain thoroughly in sun before storing in airtight sacks." : "Pick mature produce in cool morning hours to keep freshness longer.", kn: catId === "cereals" || catId === "pulses" || catId === "oilseeds" ? "ಸಂಗ್ರಹಿಸುವ ಮೊದಲು ಧಾನ್ಯವನ್ನು ಬಿಸಿಲಿನಲ್ಲಿ ಚೆನ್ನಾಗಿ ಒಣಗಿಸಿ." : "ತಾಜಾತನ ಉಳಿಯಲು ಬೆಳಗಿನ ತಂಪಾದ ಸಮಯದಲ್ಲಿ ಕಟಾವು ಮಾಡಿ." },
+      { icon: "📋", en: "Record what worked this season and check local KVK advice for upcoming crops.", kn: "ಈ ಹಂಗಾಮಿನ ಅನುಭವವನ್ನು ಬರೆದಿಟ್ಟುಕೊಳ್ಳಿ ಮತ್ತು ಮುಂದಿನ ಬೆಳೆಗೆ ಕೆವಿಕೆ (KVK) ಸಲಹೆ ಪಡೆಯಿರಿ." }
+    ];
+  }
+
+  function buildPestCards(item, type) {
+    const raw = String(item.pests || "").trim();
+    if (type === "animal") {
+      return [
+        { icon: "🦠", title: "Udder & Mastitis Hygiene", kn: "ಕೆಚ್ಚಲು ಸ್ವಚ್ಛತೆ", note: "Wash udder before milking, dry gently, and check for swelling or flakes." },
+        { icon: "🦟", title: "Ticks & Parasites", kn: "ಉಣ್ಣೆ ಮತ್ತು ಪರಾವಲಂಬಿಗಳು", note: "Inspect skin folds weekly; follow vet-advised deworming and tick control." },
+        { icon: "💉", title: "Seasonal Vaccines", kn: "ಹಂಗಾಮಿ ಲಸಿಕೆಗಳು", note: raw || "Check FMD, HS & BQ schedule with your local veterinary officer." }
+      ];
+    }
+    if (type === "machine") {
+      return [
+        { icon: "🛡️", title: "Operator Safety", kn: "ಬಳಕೆದಾರರ ಸುರಕ್ಷತೆ", note: "Keep hands clear of moving parts; follow label & safety rules before use." },
+        { icon: "🔋", title: "Battery & Wiring", kn: "ಬ್ಯಾಟರಿ ಮತ್ತು ವೈರಿಂಗ್", note: "Inspect connectors for moisture/rust before charging or field work." },
+        { icon: "📜", title: "Rules & Calibration", kn: "ನಿಯಮಗಳು ಮತ್ತು ಮಾಪನಾಂಕನ", note: raw || "Test in a small safe patch first; follow local DGCA rules for drones." }
+      ];
+    }
+    const parts = raw.split(/—|-/).map((s) => s.trim()).filter(Boolean);
+    const pestNames = (parts[0] || "Leaf pests & fungal spots").split(/,|&|\band\b/i).map((s) => s.trim()).filter(Boolean);
+    const prevention = parts[1] || "Use clean seeds, good spacing, and ask your local KVK before spraying.";
+    const icons = ["🐛", "🍄", "🪰", "🦠"];
+    const cards = pestNames.slice(0, 3).map((name, idx) => ({
+      icon: icons[idx % icons.length],
+      title: name,
+      kn: "ಸಾಮಾನ್ಯ ಕೀಟ/ರೋಗ",
+      note: idx === 0 ? prevention : `Scout undersides of leaves & stems weekly. ${prevention}`
+    }));
+    if (cards.length < 2) {
+      cards.push({
+        icon: "🛡️",
+        title: "Preventive Care",
+        kn: "ಮುನ್ನೆಚ್ಚರಿಕೆ ಕ್ರಮ",
+        note: "Maintain field airflow, remove sick leaves early, and avoid over-watering."
+      });
+    }
+    return cards;
+  }
 
   window.AgriHelpers = {
     getQueryParam(key) {
@@ -795,6 +1117,28 @@
     },
     getSubCategory(cat, subId) {
       return cat ? cat.subCategories.find((s) => s.id === subId) || null : null;
+    },
+    getItemType(item, subCat, cat) {
+      if (item && item.itemType) return item.itemType;
+      if (subCat && subCat.itemType) return subCat.itemType;
+      if (cat && (cat.itemType === "machine" || cat.itemType === "animal")) return cat.itemType;
+      return "crop";
+    },
+    getItemNoun(type, count) {
+      const n = Number(count) || 0;
+      if (type === "animal") return n === 1 ? "breed" : "breeds";
+      if (type === "machine") return n === 1 ? "unit" : "units";
+      if (type === "mixed") return n === 1 ? "item" : "items";
+      return n === 1 ? "crop" : "crops";
+    },
+    getItemNounKn(type) {
+      if (type === "animal") return "ತಳಿಗಳು";
+      if (type === "machine") return "ಯಂತ್ರಗಳು";
+      if (type === "mixed") return "ಅಂಶಗಳು";
+      return "ಬೆಳೆಗಳು";
+    },
+    getCategoryItemCount(cat) {
+      return cat ? cat.subCategories.reduce((sum, sc) => sum + sc.crops.length, 0) : 0;
     },
     findCropContext(cropId) {
       for (const cat of window.AGRI_CATEGORIES) {
@@ -809,34 +1153,39 @@
       const entries = [];
       window.AGRI_CATEGORIES.forEach((cat) => {
         cat.subCategories.forEach((subCat) => {
-          subCat.crops.forEach((crop) => entries.push({ cat, subCat, crop }));
+          subCat.crops.forEach((crop) => {
+            entries.push({ cat, subCat, crop, itemType: this.getItemType(crop, subCat, cat) });
+          });
         });
       });
       return entries;
     },
     getCropUrl(cropId) {
-      if (cropId === "arecanut") return `${APP_PREFIX}areca.html`;
-      if (["malnad_gidda", "gir_cow", "hf_cross", "murrah_buffalo"].includes(cropId)) {
-        return `${APP_PREFIX}dairy.html`;
+      const ctx = this.findCropContext(cropId);
+      const type = ctx ? this.getItemType(ctx.crop, ctx.subCat, ctx.cat) : "crop";
+      if (type === "animal" || type === "machine") {
+        return `${APP_PREFIX}item-detail.html?id=${encodeURIComponent(cropId)}`;
       }
-      if (["paddy_robot", "sprayer_rover", "ndvi_drone", "spray_drone"].includes(cropId)) {
-        return `${APP_PREFIX}robotics.html`;
-      }
-      return `${APP_PREFIX}crop-detail.html?id=${cropId}`;
+      return `${APP_PREFIX}crop-detail.html?id=${encodeURIComponent(cropId)}`;
     },
+    getMonthlyTasks: buildMonthlyTasks,
+    getPestCards: buildPestCards,
     getSummaryStats() {
       const entries = this.getAllCropEntries();
       const totalSubCategories = window.AGRI_CATEGORIES.reduce((sum, c) => sum + c.subCategories.length, 0);
       const totalCrops = entries.length;
-      const attentionCount = entries.filter((e) => e.crop.status === "attention").length;
-      const optimalCount = totalCrops - attentionCount;
+      const cropOnlyEntries = entries.filter((e) => e.itemType === "crop");
+      const animalCount = entries.filter((e) => e.itemType === "animal").length;
+      const machineCount = entries.filter((e) => e.itemType === "machine").length;
+      const attentionCount = cropOnlyEntries.filter((e) => e.crop.status === "attention").length;
+      const optimalCount = cropOnlyEntries.length - attentionCount;
       const avgMoisture = Math.round(
-        entries.reduce((sum, e) => sum + Number(e.crop.moisture || 0), 0) / Math.max(1, totalCrops)
+        cropOnlyEntries.reduce((sum, e) => sum + Number(e.crop.moisture || 0), 0) / Math.max(1, cropOnlyEntries.length)
       );
       let registeredLandsCount = 0;
       try {
-        const generic = JSON.parse(localStorage.getItem("verdant_crop_lands_v1") || "[]");
-        const areca = JSON.parse(localStorage.getItem("verdant_areca_lands_v1") || "[]");
+        const generic = JSON.parse(localStorage.getItem("verdant_all_crop_lands_v2") || "[]");
+        const areca = JSON.parse(localStorage.getItem("verdant_areca_lands_v2") || "[]");
         const honey = JSON.parse(localStorage.getItem("verdant_honey_lands_v2") || "[]");
         const dairy = JSON.parse(localStorage.getItem("malnad_dairy_herd_v1") || "[]");
         registeredLandsCount =
@@ -851,11 +1200,262 @@
         totalCategories: window.AGRI_CATEGORIES.length,
         totalSubCategories,
         totalCrops,
+        cropOnlyCount: cropOnlyEntries.length,
+        animalCount,
+        machineCount,
         attentionCount,
         optimalCount,
         avgMoisture,
         registeredLandsCount
       };
+    },
+    mountGlobalSearch(hostEl) {
+      if (!hostEl || hostEl.querySelector(".global-app-search")) return;
+      const entries = this.getAllCropEntries();
+
+      const wrap = document.createElement("div");
+      wrap.className = "global-app-search";
+      wrap.setAttribute("role", "search");
+
+      const icon = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+      icon.setAttribute("width", "16");
+      icon.setAttribute("height", "16");
+      icon.setAttribute("viewBox", "0 0 24 24");
+      icon.setAttribute("fill", "none");
+      icon.setAttribute("stroke", "currentColor");
+      icon.setAttribute("stroke-width", "2.2");
+      icon.setAttribute("aria-hidden", "true");
+      icon.innerHTML = '<circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path>';
+
+      const input = document.createElement("input");
+      input.type = "search";
+      input.className = "global-search-input";
+      input.setAttribute("aria-label", "Search crops, dairy breeds, and farm machines");
+      input.setAttribute("placeholder", "Search crops, animals, machines...");
+      input.dataset.knPlaceholder = "ಬೆಳೆಗಳು, ತಳಿಗಳು, ಯಂತ್ರಗಳನ್ನು ಹುಡುಕಿ...";
+      input.autocomplete = "off";
+
+      const dropdown = document.createElement("div");
+      dropdown.className = "global-search-results";
+      dropdown.hidden = true;
+      dropdown.setAttribute("role", "listbox");
+
+      wrap.appendChild(icon);
+      wrap.appendChild(input);
+      wrap.appendChild(dropdown);
+      hostEl.prepend(wrap);
+
+      const typeLabel = (t) => {
+        if (t === "animal") return AgriI18n.t("Dairy breed", "ಹಸು/ಎಮ್ಮೆ ತಳಿ");
+        if (t === "machine") return AgriI18n.t("Machine / sensor", "ಯಂತ್ರ / ಸೆನ್ಸರ್");
+        return AgriI18n.t("Crop", "ಬೆಳೆ");
+      };
+
+      const renderResults = () => {
+        const q = input.value.trim().toLowerCase();
+        if (!q) {
+          dropdown.hidden = true;
+          dropdown.replaceChildren();
+          return;
+        }
+        const matches = entries.filter(({ cat, subCat, crop }) => {
+          return (
+            crop.name.toLowerCase().includes(q) ||
+            (crop.localName || "").toLowerCase().includes(q) ||
+            (crop.desc || "").toLowerCase().includes(q) ||
+            (crop.varieties || "").toLowerCase().includes(q) ||
+            subCat.name.toLowerCase().includes(q) ||
+            cat.name.toLowerCase().includes(q)
+          );
+        }).slice(0, 10);
+
+        dropdown.replaceChildren();
+        if (matches.length === 0) {
+          const empty = document.createElement("div");
+          empty.className = "global-search-empty";
+          empty.textContent = AgriI18n.t(
+            `No match for "${input.value.trim()}"`,
+            `"${input.value.trim()}" ಗೆ ಯಾವುದೇ ಫಲಿತಾಂಶವಿಲ್ಲ`
+          );
+          dropdown.appendChild(empty);
+        } else {
+          matches.forEach(({ subCat, crop, itemType }) => {
+            const link = document.createElement("a");
+            link.className = "global-search-item";
+            link.href = this.getCropUrl(crop.id);
+            link.setAttribute("role", "option");
+
+            const ic = document.createElement("span");
+            ic.className = "global-search-icon";
+            ic.textContent = crop.icon;
+
+            const textWrap = document.createElement("span");
+            textWrap.className = "global-search-text";
+
+            const title = document.createElement("strong");
+            title.textContent = AgriI18n.getLang() === "kn" && crop.localName
+              ? `${crop.localName} (${crop.name})`
+              : crop.name;
+
+            const meta = document.createElement("span");
+            meta.textContent = `${typeLabel(itemType)} · ${subCat.name}`;
+
+            textWrap.appendChild(title);
+            textWrap.appendChild(meta);
+
+            const arrow = document.createElement("span");
+            arrow.className = "global-search-arrow";
+            arrow.textContent = "→";
+
+            link.appendChild(ic);
+            link.appendChild(textWrap);
+            link.appendChild(arrow);
+            dropdown.appendChild(link);
+          });
+        }
+        dropdown.hidden = false;
+      };
+
+      input.addEventListener("input", renderResults);
+      input.addEventListener("focus", () => { if (input.value.trim()) renderResults(); });
+      input.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") {
+          dropdown.hidden = true;
+          input.blur();
+        } else if (e.key === "Enter") {
+          const first = dropdown.querySelector(".global-search-item");
+          if (first) {
+            e.preventDefault();
+            window.location.href = first.href;
+          }
+        }
+      });
+
+      document.addEventListener("click", (e) => {
+        if (!wrap.contains(e.target)) dropdown.hidden = true;
+      });
+      window.addEventListener("msf:langchange", () => {
+        if (!dropdown.hidden) renderResults();
+      });
+
+      if (!window.__verdantGlobalSearchShortcut) {
+        window.__verdantGlobalSearchShortcut = true;
+        document.addEventListener("keydown", (e) => {
+          if (e.key === "/" && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName || "")) {
+            e.preventDefault();
+            input.focus();
+          }
+        });
+      }
+    },
+    ensureDemoBar(container) {
+      if (!container || container.querySelector(".demo-data-bar")) return;
+      const bar = document.createElement("div");
+      bar.className = "demo-data-bar";
+      bar.id = "demo-data-notice";
+      bar.setAttribute("role", "note");
+      bar.dataset.kn = "ಡೆಮೋ ಆ್ಯಪ್ · ಇಲ್ಲಿನ ಸಂಖ್ಯೆಗಳು ಮಾದರಿ ಮಾತ್ರ, ನಿಜವಾದ ಜಮೀನಿನ ಮಾಹಿತಿ ಅಲ್ಲ";
+      bar.textContent = "Demo app · numbers shown here are sample data, not real farm readings";
+      container.prepend(bar);
+    },
+    ensureAppFooter(mainEl) {
+      if (!mainEl || mainEl.querySelector(".app-footer")) return;
+      const footer = document.createElement("footer");
+      footer.className = "app-footer";
+
+      const note = document.createElement("span");
+      note.dataset.kn = "ಮಲೆನಾಡು ಸ್ಮಾರ್ಟ್ ಫಾರ್ಮ್ಸ್ ಆ್ಯಪ್ · ಎಲ್ಲಾ ರೈತರಿಗೂ";
+      note.textContent = "Malnad Smart Farms App · For farmers everywhere";
+
+      const actions = document.createElement("div");
+      actions.className = "app-footer-actions";
+
+      const homeLink = document.createElement("a");
+      homeLink.className = "secondary-action";
+      homeLink.href = `${ROOT_PREFIX}index.html`;
+      homeLink.dataset.kn = "ಕಂಪನಿ ಮುಖಪುಟ";
+      homeLink.textContent = "Company Home";
+
+      const signOutBtn = document.createElement("button");
+      signOutBtn.type = "button";
+      signOutBtn.className = "secondary-action app-footer-signout";
+      signOutBtn.dataset.kn = "ಸೈನ್ ಔಟ್";
+      signOutBtn.textContent = "Sign Out";
+      signOutBtn.addEventListener("click", () => {
+        sessionStorage.removeItem("verdant_logged_in");
+        sessionStorage.removeItem("verdant_user_name");
+        sessionStorage.removeItem("verdant_user_email");
+        window.location.href = `${ROOT_PREFIX}login.html`;
+      });
+
+      actions.appendChild(homeLink);
+      actions.appendChild(signOutBtn);
+      footer.appendChild(note);
+      footer.appendChild(actions);
+      mainEl.appendChild(footer);
+    },
+    setupMobileDrawer(sidebar) {
+      if (!sidebar || document.getElementById("mobile-app-bar")) return;
+      const layout = sidebar.closest(".layout");
+      if (!layout) return;
+
+      const bar = document.createElement("div");
+      bar.className = "mobile-app-bar";
+      bar.id = "mobile-app-bar";
+      bar.innerHTML = `
+        <button type="button" class="mobile-menu-btn" id="app-menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="app-sidebar">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true">
+            <line x1="4" y1="7" x2="20" y2="7"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="17" x2="20" y2="17"></line>
+          </svg>
+        </button>
+        <a class="mobile-app-brand" href="${ROOT_PREFIX}dashboard.html" data-kn="ಮಲೆನಾಡು ಸ್ಮಾರ್ಟ್ ಫಾರ್ಮ್ಸ್">Malnad Smart Farms</a>
+        ${AgriI18n.createToggleHtml()}
+      `;
+
+      sidebar.id = "app-sidebar";
+      sidebar.setAttribute("aria-label", "App navigation menu");
+
+      const closeBtn = document.createElement("button");
+      closeBtn.type = "button";
+      closeBtn.className = "sidebar-close-btn";
+      closeBtn.id = "app-sidebar-close";
+      closeBtn.setAttribute("aria-label", "Close menu");
+      closeBtn.textContent = "×";
+      sidebar.prepend(closeBtn);
+
+      const backdrop = document.createElement("div");
+      backdrop.className = "sidebar-backdrop";
+      backdrop.id = "sidebar-backdrop";
+
+      layout.parentNode.insertBefore(bar, layout);
+      document.body.appendChild(backdrop);
+
+      const menuBtn = bar.querySelector("#app-menu-btn");
+      const setOpen = (open) => {
+        sidebar.classList.toggle("is-open", open);
+        backdrop.classList.toggle("is-open", open);
+        document.body.classList.toggle("drawer-open", open);
+        menuBtn.setAttribute("aria-expanded", String(open));
+      };
+
+      menuBtn.addEventListener("click", () => setOpen(!sidebar.classList.contains("is-open")));
+      closeBtn.addEventListener("click", () => setOpen(false));
+      backdrop.addEventListener("click", () => setOpen(false));
+      sidebar.addEventListener("click", (e) => {
+        if (e.target.closest("a.cat-nav-item")) setOpen(false);
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && sidebar.classList.contains("is-open")) setOpen(false);
+      });
+    },
+    setupBackLabel() {
+      const backLink = document.getElementById("back-link");
+      if (!backLink) return;
+      backLink.classList.add("back-mobile-short");
+      backLink.dataset.fullText = backLink.textContent.trim();
+      backLink.setAttribute("aria-label", backLink.dataset.fullText);
     },
     initShell(activeKey) {
       const currentPage = window.location.pathname.split("/").pop() || "dashboard.html";
@@ -896,100 +1496,108 @@
         }
       });
 
+      const sidebar = document.querySelector(".sidebar");
+      const mainEl = document.querySelector(".main") || document.querySelector(".agrix-window");
+
       const nav = document.getElementById("sidebar-categories");
       if (nav) {
         const prevLabel = nav.previousElementSibling;
         if (prevLabel && prevLabel.classList.contains("sidebar-label")) {
           prevLabel.textContent = "Farm Workspace";
+          prevLabel.dataset.kn = "ಕೃಷಿ ವಿಭಾಗ";
         }
         const totalSubCats = window.AGRI_CATEGORIES.reduce((sum, c) => sum + c.subCategories.length, 0);
-        const totalCrops = this.getAllCropEntries().length;
+        const totalItems = this.getAllCropEntries().length;
+        const isActive = (k) => activeKey === k;
+        const navItem = (href, icon, label, knLabel, badge, active) => `
+          <a class="cat-nav-item ${active ? "active" : ""}" href="${href}"${active ? ' aria-current="page"' : ""}>
+            <span class="cat-nav-left"><span aria-hidden="true">${icon}</span><span data-kn="${knLabel}">${label}</span></span>
+            <span class="cat-count">${badge}</span>
+          </a>`;
+
         let html = `
-          <a class="cat-nav-item" href="${ROOT_PREFIX}index.html">
-            <span class="cat-nav-left"><span>🏡</span><span>Company Home</span></span>
-            <span class="cat-count">Web</span>
-          </a>
-          <a class="cat-nav-item" href="${ROOT_PREFIX}services.html">
-            <span class="cat-nav-left"><span>🛰️</span><span>Services &amp; Plans</span></span>
-            <span class="cat-count">Info</span>
-          </a>
-          <a class="cat-nav-item ${activeKey === "home" ? "active" : ""}" href="${ROOT_PREFIX}dashboard.html">
-            <span class="cat-nav-left"><span>📦</span><span>Smart App Home</span></span>
-            <span class="cat-count">${window.AGRI_CATEGORIES.length}</span>
-          </a>
-          <a class="cat-nav-item ${activeKey === "all_subcategories" ? "active" : ""}" href="${APP_PREFIX}category.html?cat=all">
-            <span class="cat-nav-left"><span>🗂️</span><span>All Sub-Categories</span></span>
-            <span class="cat-count">${totalSubCats}</span>
-          </a>
-          <a class="cat-nav-item ${activeKey === "all_crops" ? "active" : ""}" href="${APP_PREFIX}crops.html?cat=all">
-            <span class="cat-nav-left"><span>🌍</span><span>All Crops</span></span>
-            <span class="cat-count">${totalCrops}</span>
-          </a>
-          <div class="sidebar-label" style="margin-top: 6px;">Advanced Systems</div>
-          <a class="cat-nav-item ${activeKey === "dairy" ? "active" : ""}" href="${APP_PREFIX}dairy.html">
-            <span class="cat-nav-left"><span>🐄</span><span>Dairy Farm &amp; A2</span></span>
-            <span class="cat-count">Herd</span>
-          </a>
-          <a class="cat-nav-item ${activeKey === "polyhouse" ? "active" : ""}" href="${APP_PREFIX}polyhouse.html">
-            <span class="cat-nav-left"><span>🏡</span><span>Polyhouse &amp; VPD</span></span>
-            <span class="cat-count">Climate</span>
-          </a>
-          <a class="cat-nav-item ${activeKey === "hydroponics" ? "active" : ""}" href="${APP_PREFIX}hydroponics.html">
-            <span class="cat-nav-left"><span>🥬</span><span>Vertical &amp; Hydro</span></span>
-            <span class="cat-count">NFT</span>
-          </a>
-          <a class="cat-nav-item ${activeKey === "robotics" ? "active" : ""}" href="${APP_PREFIX}robotics.html">
-            <span class="cat-nav-left"><span>🤖</span><span>Robotics in Agri</span></span>
-            <span class="cat-count">Fleet</span>
-          </a>
-          <a class="cat-nav-item ${activeKey === "smart_meter" ? "active" : ""}" href="${APP_PREFIX}smart-meter.html">
-            <span class="cat-nav-left"><span>⚡</span><span>Smart Meter AMI</span></span>
-            <span class="cat-count">UHES</span>
-          </a>
-          <a class="cat-nav-item ${activeKey === "monitoring" ? "active" : ""}" href="${APP_PREFIX}monitoring.html">
-            <span class="cat-nav-left"><span>📡</span><span>Crop Monitoring</span></span>
-            <span class="cat-count">IoT</span>
-          </a>
-          <div class="sidebar-label" style="margin-top: 6px;">Land &amp; Planners</div>
-          <a class="cat-nav-item ${activeKey === "land_registry" ? "active" : ""}" href="${APP_PREFIX}land-registry.html?crop=all">
-            <span class="cat-nav-left"><span>📋</span><span>All Crops Land Registry</span></span>
-            <span class="cat-count">Reg</span>
-          </a>
-          <a class="cat-nav-item ${activeKey === "areca" ? "active" : ""}" href="${APP_PREFIX}areca.html">
-            <span class="cat-nav-left"><span>🌴</span><span>Areca Land Registry</span></span>
-            <span class="cat-count">Areca</span>
-          </a>
-          <a class="cat-nav-item ${activeKey === "honey" ? "active" : ""}" href="${APP_PREFIX}honey.html">
-            <span class="cat-nav-left"><span>🍯</span><span>Honey / Apiculture</span></span>
-            <span class="cat-count">Bees</span>
-          </a>
-          <div class="sidebar-label" style="margin-top: 6px;">Crop Categories</div>
+          ${navItem(`${ROOT_PREFIX}index.html`, "🏡", "Company Home", "ಕಂಪನಿ ಮುಖಪುಟ", "Web", false)}
+          ${navItem(`${ROOT_PREFIX}services.html`, "🛰️", "Services & Plans", "ಸೇವೆಗಳು ಮತ್ತು ಯೋಜನೆಗಳು", "Info", false)}
+          ${navItem(`${ROOT_PREFIX}dashboard.html`, "📦", "Smart App Home", "ಸ್ಮಾರ್ಟ್ ಆ್ಯಪ್ ಮುಖಪುಟ", window.AGRI_CATEGORIES.length, isActive("home"))}
+          ${navItem(`${APP_PREFIX}category.html?cat=all`, "🗂️", "All Sub-Categories", "ಎಲ್ಲಾ ಉಪ-ವಿಭಾಗಗಳು", totalSubCats, isActive("all_subcategories"))}
+          ${navItem(`${APP_PREFIX}crops.html?cat=all`, "🌍", "All Crops & Items", "ಎಲ್ಲಾ ಬೆಳೆಗಳು ಮತ್ತು ಅಂಶಗಳು", totalItems, isActive("all_crops"))}
+          <div class="sidebar-label" style="margin-top: 8px;" data-kn="ಮುಂದುವರಿದ ವ್ಯವಸ್ಥೆಗಳು">Advanced Systems</div>
+          ${navItem(`${APP_PREFIX}dairy.html`, "🐄", "Dairy Farm & Breeds", "ಡೈರಿ ಫಾರ್ಮ್ ಮತ್ತು ತಳಿಗಳು", "Herd", isActive("dairy"))}
+          ${navItem(`${APP_PREFIX}polyhouse.html`, "🏡", "Polyhouse & VPD", "ಪಾಲಿಹೌಸ್ ಮತ್ತು ವಿಪಿಡಿ", "Climate", isActive("polyhouse"))}
+          ${navItem(`${APP_PREFIX}hydroponics.html`, "🥬", "Vertical & Hydro", "ಲಂಬ ಕೃಷಿ ಮತ್ತು ಹೈಡ್ರೋ", "NFT", isActive("hydroponics"))}
+          ${navItem(`${APP_PREFIX}robotics.html`, "🤖", "Robotics & Sensors", "ರೋಬೋಟಿಕ್ಸ್ ಮತ್ತು ಸೆನ್ಸರ್", "Fleet", isActive("robotics"))}
+          ${navItem(`${APP_PREFIX}smart-meter.html`, "⚡", "Smart Meter AMI", "ಸ್ಮಾರ್ಟ್ ಮೀಟರ್", "AMI", isActive("smart_meter"))}
+          ${navItem(`${APP_PREFIX}monitoring.html`, "📡", "Crop Monitoring", "ಬೆಳೆ ಮೇಲ್ವಿಚಾರಣೆ", "IoT", isActive("monitoring"))}
+          <div class="sidebar-label" style="margin-top: 8px;" data-kn="ಜಮೀನು ಮತ್ತು ಯೋಜನೆ">Land &amp; Planners</div>
+          ${navItem(`${APP_PREFIX}land-registry.html?crop=all`, "📋", "Land Registry", "ಜಮೀನು ನೋಂದಣಿ", "Reg", isActive("land_registry"))}
+          ${navItem(`${APP_PREFIX}areca.html`, "🌴", "Areca Registry", "ಅಡಿಕೆ ಜಮೀನು", "Areca", isActive("areca"))}
+          ${navItem(`${APP_PREFIX}honey.html`, "🍯", "Honey / Apiculture", "ಜೇನು ಕೃಷಿ", "Bees", isActive("honey"))}
+          <div class="sidebar-label" style="margin-top: 8px;" data-kn="ವಿಭಾಗಗಳು">Categories</div>
         `;
 
         window.AGRI_CATEGORIES.forEach((cat) => {
-          html += `
-            <a class="cat-nav-item ${activeKey === cat.id ? "active" : ""}" href="${APP_PREFIX}category.html?cat=${cat.id}">
-              <span class="cat-nav-left"><span>${cat.icon}</span><span>${cat.name}</span></span>
-              <span class="cat-count">${cat.subCategories.length}</span>
-            </a>
-          `;
+          const shortEn = cat.name.split(" (")[0];
+          const count = this.getCategoryItemCount(cat);
+          html += navItem(
+            `${APP_PREFIX}category.html?cat=${cat.id}`,
+            cat.icon,
+            shortEn,
+            cat.localName.split(" •")[0],
+            count,
+            isActive(cat.id)
+          );
         });
         nav.innerHTML = html;
       }
 
-      const searchInput = document.querySelector(".search-input");
-      if (searchInput && !window.__verdantSearchShortcutBound) {
-        window.__verdantSearchShortcutBound = true;
-        document.addEventListener("keydown", (e) => {
-          if (e.key === "/" && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName || "")) {
-            e.preventDefault();
-            searchInput.focus();
-          }
-        });
+      if (sidebar) {
+        const brandEl = sidebar.querySelector(".brand");
+        if (brandEl && !sidebar.querySelector(".sidebar-lang-wrap")) {
+          const langWrap = document.createElement("div");
+          langWrap.className = "sidebar-lang-wrap";
+          langWrap.innerHTML = AgriI18n.createToggleHtml();
+          brandEl.after(langWrap);
+        }
+        this.setupMobileDrawer(sidebar);
       }
 
+      // Mount static demo notice bar at top of content (never covers cards)
+      if (mainEl) {
+        const subhead = mainEl.querySelector(".agrix-subhead");
+        if (subhead) {
+          if (!mainEl.querySelector(".demo-data-bar")) {
+            const bar = document.createElement("div");
+            bar.className = "demo-data-bar is-dark";
+            bar.id = "demo-data-notice";
+            bar.setAttribute("role", "note");
+            bar.dataset.kn = "ಡೆಮೋ ಆ್ಯಪ್ · ಇಲ್ಲಿನ ಸಂಖ್ಯೆಗಳು ಮಾದರಿ ಮಾತ್ರ, ನಿಜವಾದ ಜಮೀನಿನ ಮಾಹಿತಿ ಅಲ್ಲ";
+            bar.textContent = "Demo app · numbers shown here are sample data, not real farm readings";
+            subhead.before(bar);
+          }
+        } else {
+          this.ensureDemoBar(mainEl);
+        }
+        this.ensureAppFooter(mainEl);
+      }
+
+      // Mount global top-bar search across crops, animals, machines
+      const topbarActions = document.querySelector(".topbar-actions") || document.querySelector(".agrix-right-tools");
+      if (topbarActions) {
+        this.mountGlobalSearch(topbarActions);
+        if (!sidebar && !topbarActions.querySelector(".app-lang-toggle")) {
+          const holder = document.createElement("div");
+          holder.innerHTML = AgriI18n.createToggleHtml();
+          topbarActions.prepend(holder.firstElementChild);
+        }
+      }
+
+      this.setupBackLabel();
+      AgriI18n.bindToggles();
+      AgriI18n.applyDOM();
+
       const logoutBtn = document.getElementById("logout-btn");
-      if (logoutBtn) {
+      if (logoutBtn && !logoutBtn.dataset.logoutBound) {
+        logoutBtn.dataset.logoutBound = "1";
         logoutBtn.addEventListener("click", () => {
           sessionStorage.removeItem("verdant_logged_in");
           sessionStorage.removeItem("verdant_user_name");
@@ -1761,20 +2369,4 @@
   };
 })();
 
-/* Demo notice (added 2026-12-20): every app page shows that its numbers are sample data, not real farm readings. */
-(function () {
-  function addNotice() {
-    if (document.getElementById("demo-data-notice")) return;
-    var kn = (localStorage.getItem("msf_lang") || localStorage.getItem("lang") || "") === "kn";
-    var n = document.createElement("div");
-    n.id = "demo-data-notice";
-    n.setAttribute("role", "note");
-    n.textContent = kn ? "ಡೆಮೋ ಆ್ಯಪ್ · ಇಲ್ಲಿನ ಸಂಖ್ಯೆಗಳು ಮಾದರಿ ಮಾತ್ರ, ನಿಜವಾದ ಜಮೀನಿನ ಮಾಹಿತಿ ಅಲ್ಲ"
-                     : "Demo app · numbers shown here are sample data, not real farm readings";
-    n.style.cssText = "position:fixed;left:50%;bottom:12px;transform:translateX(-50%);z-index:9999;" +
-      "background:#e0a526;color:#1c2321;font:600 13px/1.3 system-ui,sans-serif;padding:7px 14px;" +
-      "border-radius:999px;box-shadow:0 4px 14px rgba(0,0,0,.25);max-width:calc(100% - 24px);text-align:center;pointer-events:none;";
-    document.body.appendChild(n);
-  }
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", addNotice); else addNotice();
-})();
+/* Demo notice bar is now injected as a static bar inside the content area by AgriHelpers.initShell() so it never covers cards. */

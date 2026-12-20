@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Malnad Smart Farms App — Registered Honey Land Plan</title>
-  <link rel="stylesheet" href="../styles/agri-style.css?v=8" />
+  <link rel="stylesheet" href="../styles/agri-style.css?v=10" />
   <style>
     .honey-hero {
       background: linear-gradient(135deg, #2d2007 0%, #5c3d0c 55%, #194730 100%);
@@ -151,6 +151,17 @@
         </div>
       </header>
 
+      <!-- Empty state when no land is saved yet -->
+      <section class="empty-state-card" id="no-land-state" style="display: none;">
+        <div class="empty-state-icon" aria-hidden="true">🍯</div>
+        <h2 data-kn="ಇನ್ನೂ ಯಾವುದೇ ಜೇನು ಜಮೀನು ಉಳಿಸಲಾಗಿಲ್ಲ">No land saved yet</h2>
+        <p data-kn="ಜೇನು ಪೆಟ್ಟಿಗೆ, ಹೂವು ಮತ್ತು ಕೊಯ್ಲು ದಾಖಲೆಗಳನ್ನು ನೋಡಲು ಮೊದಲು ನಿಮ್ಮ ಜಮೀನನ್ನು ನೋಂದಾಯಿಸಿ.">Save your first beekeeping plot to view hive plans, nectar flora, water setup, and harvest logs.</p>
+        <div class="empty-state-actions">
+          <a class="primary-action" href="honey.html" data-kn="ಜಮೀನು ನೋಂದಾಯಿಸಿ →">Register land &rarr;</a>
+          <a class="secondary-action" href="../dashboard.html" data-kn="ಸ್ಮಾರ್ಟ್ ಆ್ಯಪ್ ಮುಖಪುಟ">Smart App Home</a>
+        </div>
+      </section>
+
       <section class="honey-hero">
         <div>
           <div class="crop-stage-pill" style="background: rgba(255,255,255,0.14); color: #fde6b8;" id="hero-type">Land Type</div>
@@ -201,7 +212,7 @@
             <h3 class="panel-title">What Bees Need on This Land Type</h3>
             <button type="button" class="primary-action" data-open-tab="monitoring">📡 Open Land Data Monitoring (+ Add) &rarr;</button>
           </div>
-          <div class="agronomy-grid" style="grid-template-columns: 1fr 1fr;" id="needs-grid"></div>
+          <div class="agronomy-grid" style="grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));" id="needs-grid"></div>
         </section>
       </div>
 
@@ -233,14 +244,23 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="../scripts/agri-data.js?v=12"></script>
+  <script src="../scripts/agri-data.js?v=13"></script>
   <script>
+    (function () {
     window.AgriHelpers.initShell("honey");
 
     const id = window.AgriHelpers.getQueryParam("id");
     let honeyLands = window.AgriHoneyEngine.loadHoneyLands();
     let land = honeyLands.find((l) => l.id === id) || honeyLands[0];
-    if (!land) window.location.href = "honey.html";
+    if (!land) {
+      document.querySelectorAll(".honey-hero, .option-tabs, .tab-panel").forEach((el) => {
+        el.style.display = "none";
+      });
+      const emptyCard = document.getElementById("no-land-state");
+      if (emptyCard) emptyCard.style.display = "flex";
+      window.AgriI18n.applyDOM();
+      return;
+    }
 
     if (!Array.isArray(land.harvestLogs)) {
       land.harvestLogs = [];
@@ -349,6 +369,7 @@
     });
 
     window.AgriHelpers.initLandTabs("details");
+    })();
   </script>
 </body>
 </html>

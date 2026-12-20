@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Malnad Smart Farms App — Sub-Categories</title>
-  <link rel="stylesheet" href="../styles/agri-style.css?v=8" />
+  <link rel="stylesheet" href="../styles/agri-style.css?v=10" />
 </head>
 <body>
   <div class="layout">
@@ -74,7 +74,7 @@
     </main>
   </div>
 
-  <script src="../scripts/agri-data.js?v=12"></script>
+  <script src="../scripts/agri-data.js?v=13"></script>
   <script>
     const catParam = window.AgriHelpers.getQueryParam("cat") || "all";
     let activeFilterCat = catParam === "all" ? "all" : (window.AgriHelpers.getCategory(catParam)?.id || "horticulture");
@@ -148,6 +148,9 @@
       }
 
       entries.forEach(({ cat, subCat }) => {
+        const subType = subCat.itemType || (cat.itemType === "machine" ? "machine" : "crop");
+        const countNoun = window.AgriHelpers.getItemNoun(subType, subCat.crops.length);
+        const openLabel = subType === "animal" ? "Open Breeds →" : subType === "machine" ? "Open Units →" : "Open Crops →";
         const cropTags = subCat.crops.map((cr) => `<span class="tag-pill">${cr.icon} ${cr.name}</span>`).join("");
         const box = document.createElement("a");
         box.className = "box-card";
@@ -157,7 +160,7 @@
           <div>
             <div class="box-top">
               <div class="box-icon" style="background: ${subCat.iconBg}">${subCat.icon}</div>
-              <span class="box-badge">${subCat.crops.length} Crops</span>
+              <span class="box-badge">${subCat.crops.length} ${countNoun}</span>
             </div>
             <div style="margin-top: 14px;">
               <div class="box-title">${subCat.name}</div>
@@ -167,8 +170,8 @@
             </div>
           </div>
           <div class="box-footer">
-            <span>${cat.icon} ${cat.name}</span>
-            <span>Open Crops &rarr;</span>
+            <span>${cat.icon} ${cat.name.split(" (")[0]}</span>
+            <span>${openLabel}</span>
           </div>
         `;
         grid.appendChild(box);
