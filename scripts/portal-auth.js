@@ -158,6 +158,7 @@
       sessionStorage.setItem("verdant_logged_in", "1");
       sessionStorage.setItem("verdant_user_name", name);
       sessionStorage.setItem("verdant_user_email", email);
+      sessionStorage.setItem("msf_module", PORTALS[portalKey] ? portalKey : "farming");
       window.location.href = safeNext;
     };
 

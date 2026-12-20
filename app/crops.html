@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Malnad Smart Farms App — Crops</title>
-  <link rel="stylesheet" href="../styles/agri-style.css?v=10" />
+  <link rel="stylesheet" href="../styles/agri-style.css?v=11" />
 </head>
 <body>
   <div class="layout">
@@ -79,27 +79,29 @@
     </main>
   </div>
 
-  <script src="../scripts/agri-data.js?v=13"></script>
+  <script src="../scripts/agri-data.js?v=14"></script>
   <script>
     const catParam = window.AgriHelpers.getQueryParam("cat") || "all";
     const subParam = window.AgriHelpers.getQueryParam("sub") || "all";
+    const activeMod = window.AgriModules.getActiveModule();
 
     let items = [];
     let currentListType = "mixed";
     if (catParam === "all") {
       window.AgriHelpers.initShell("all_crops");
-      items = window.AgriHelpers.getAllCropEntries();
-      currentListType = "mixed";
-      document.title = "Malnad Smart Farms App — All Crops, Breeds & Machines";
-      document.getElementById("crops-heading").textContent = `🌍 All Items (${items.length})`;
+      items = window.AgriModules.getScopedEntries(activeMod.id);
+      currentListType = activeMod.id === "dairy" ? "mixed" : activeMod.id === "robotics" ? "machine" : activeMod.id === "farming" ? "crop" : "mixed";
+      const allLabel = activeMod.id === "farming" ? "All Crops" : activeMod.id === "all" ? "All Crops, Breeds & Machines" : `All ${activeMod.shortName} Items`;
+      document.title = `${activeMod.name} — ${allLabel}`;
+      document.getElementById("crops-heading").textContent = `${activeMod.icon} ${allLabel} (${items.length})`;
       document.getElementById("breadcrumb").innerHTML = `
-        <a class="crumb-link" href="../dashboard.html">All Categories</a> &rsaquo; <span>All Items</span>
+        <a class="crumb-link" href="../${activeMod.homeHref}">${window.AgriHelpers.escapeHtml(activeMod.name)}</a> &rsaquo; <span>${window.AgriHelpers.escapeHtml(allLabel)}</span>
       `;
-      document.getElementById("back-link").href = "../dashboard.html";
-      document.getElementById("back-link").textContent = "← All Categories";
-      document.getElementById("crops-subtitle").textContent = `${items.length} guides across crops, dairy breeds & farm machines • Click any box to open details`;
+      document.getElementById("back-link").href = `../${activeMod.homeHref}`;
+      document.getElementById("back-link").textContent = `← ${activeMod.shortName}`;
+      document.getElementById("crops-subtitle").textContent = `${items.length} guides in ${activeMod.shortName} • Click any box to open details`;
     } else {
-      const cat = window.AgriHelpers.getCategory(catParam) || window.AGRI_CATEGORIES[0];
+      const cat = window.AgriHelpers.getCategory(catParam) || window.AgriModules.getScopedCategories(activeMod.id)[0] || window.AGRI_CATEGORIES[0];
       window.AgriHelpers.initShell(cat.id);
       const subCat = subParam !== "all" ? window.AgriHelpers.getSubCategory(cat, subParam) : null;
 
@@ -107,10 +109,10 @@
         currentListType = subCat.itemType || (cat.itemType === "machine" ? "machine" : "crop");
         const noun = window.AgriHelpers.getItemNoun(currentListType, subCat.crops.length);
         items = subCat.crops.map((crop) => ({ cat, subCat, crop, itemType: window.AgriHelpers.getItemType(crop, subCat, cat) }));
-        document.title = `Malnad Smart Farms App — ${subCat.name}`;
+        document.title = `${activeMod.name} — ${subCat.name}`;
         document.getElementById("crops-heading").textContent = `${subCat.icon} ${subCat.name}`;
         document.getElementById("breadcrumb").innerHTML = `
-          <a class="crumb-link" href="../dashboard.html">All Categories</a> &rsaquo;
+          <a class="crumb-link" href="../${activeMod.homeHref}">${window.AgriHelpers.escapeHtml(activeMod.name)}</a> &rsaquo;
           <a class="crumb-link" href="category.html?cat=${cat.id}">${cat.name.split(" (")[0]}</a> &rsaquo;
           <span>${subCat.name}</span>
         `;
@@ -121,17 +123,17 @@
           sc.crops.forEach((crop) => items.push({ cat, subCat: sc, crop, itemType: window.AgriHelpers.getItemType(crop, sc, cat) }));
         });
         const noun = window.AgriHelpers.getItemNoun(currentListType, items.length);
-        document.title = `Malnad Smart Farms App — ${cat.name}`;
+        document.title = `${activeMod.name} — ${cat.name}`;
         document.getElementById("crops-heading").textContent = `${cat.icon} ${cat.name.split(" (")[0]}`;
         document.getElementById("breadcrumb").innerHTML = `
-          <a class="crumb-link" href="../dashboard.html">All Categories</a> &rsaquo;
+          <a class="crumb-link" href="../${activeMod.homeHref}">${window.AgriHelpers.escapeHtml(activeMod.name)}</a> &rsaquo;
           <a class="crumb-link" href="category.html?cat=${cat.id}">${cat.name.split(" (")[0]}</a> &rsaquo;
           <span>All</span>
         `;
         document.getElementById("crops-subtitle").textContent = `${items.length} ${noun} in ${cat.name.split(" (")[0]} • Click any box to open details`;
       }
-      document.getElementById("back-link").href = `category.html?cat=${cat.id}`;
-      document.getElementById("back-link").textContent = `← ${cat.name.split(" (")[0]}`;
+      document.getElementById("back-link").href = activeMod.id === "dairy" ? "dairy.html" : activeMod.id === "robotics" ? "robotics.html" : activeMod.id === "vertical" ? "hydroponics.html" : `category.html?cat=${cat.id}`;
+      document.getElementById("back-link").textContent = activeMod.id === "farming" || activeMod.id === "all" ? `← ${cat.name.split(" (")[0]}` : `← ${activeMod.shortName}`;
       window.AgriHelpers.setupBackLabel();
     }
 

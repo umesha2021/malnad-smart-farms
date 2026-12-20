@@ -9,7 +9,7 @@
   <meta property="og:description" content="Track daily milk yields, Fat/SNF, and fodder planning for dairy farms across India and beyond." />
   <meta property="og:type" content="website" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f3d2e'/%3E%3Cpath d='M9 24c1-9 6-14 14-16-1 8-6 14-14 16z' fill='%23e0a526'/%3E%3Cpath d='M9 24l9-9' stroke='%230f3d2e' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E" />
-  <link rel="stylesheet" href="styles/company-style.css?v=5" />
+  <link rel="stylesheet" href="styles/company-style.css?v=7" />
 </head>
 <body>
   <div id="company-navbar"></div>
@@ -162,12 +162,15 @@
         </div>
       </div>
     </section>
+    <!-- Other solutions -->
+    <div id="other-solutions"></div>
   </main>
 
   <div id="company-footer"></div>
-  <script src="scripts/company-ui.js?v=8"></script>
+  <script src="scripts/company-ui.js?v=9"></script>
   <script>
     window.CompanyUI.mountNavbar("dairy");
+    window.CompanyUI.mountOtherSolutions("dairy");
     window.CompanyUI.mountFooter();
   </script>
 </body>

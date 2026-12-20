@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Malnad Smart Farms App — Crop Dashboard</title>
-  <link rel="stylesheet" href="../styles/agri-style.css?v=10" />
+  <link rel="stylesheet" href="../styles/agri-style.css?v=11" />
 </head>
 <body>
   <div class="layout">
@@ -219,7 +219,7 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="../scripts/agri-data.js?v=13"></script>
+  <script src="../scripts/agri-data.js?v=14"></script>
   <script>
     const cropId = window.AgriHelpers.getQueryParam("id") || "mango";
     const ctx = window.AgriHelpers.findCropContext(cropId) || {
@@ -233,12 +233,13 @@
     if (itemType === "animal" || itemType === "machine") {
       window.location.replace(`item-detail.html?id=${encodeURIComponent(crop.id)}`);
     }
+    const activeMod = window.AgriModules.getActiveModule();
     window.AgriHelpers.initShell(cat.id);
 
-    document.title = `Malnad Smart Farms App — ${crop.name}`;
+    document.title = `${activeMod.name} — ${crop.name}`;
     document.getElementById("detail-heading").textContent = `${crop.icon} ${crop.name} Dashboard`;
     document.getElementById("breadcrumb").innerHTML = `
-      <a class="crumb-link" href="../dashboard.html">All Categories</a> &rsaquo;
+      <a class="crumb-link" href="../${activeMod.homeHref}">${window.AgriHelpers.escapeHtml(activeMod.name)}</a> &rsaquo;
       <a class="crumb-link" href="category.html?cat=${cat.id}">${cat.name}</a> &rsaquo;
       <a class="crumb-link" href="crops.html?cat=${cat.id}&sub=${subCat.id}">${subCat.name}</a> &rsaquo;
       <span>${crop.name}</span>
@@ -280,10 +281,27 @@
       .map((s) => `<div class="agro-item"><div class="agro-label">${s.label}</div><div class="agro-val">${s.val}</div></div>`)
       .join("");
 
-    const regHref = crop.id === "arecanut" ? "areca.html" : `land-registry.html?crop=${crop.id}`;
+    const regHref = cat.id === "dairy_livestock"
+      ? "dairy.html"
+      : cat.id === "vertical_hydroponics"
+        ? "hydroponics.html"
+        : cat.id === "protected_polyhouse"
+          ? "polyhouse.html"
+          : crop.id === "arecanut"
+            ? "areca.html"
+            : `land-registry.html?crop=${crop.id}`;
     document.getElementById("register-land-link").href = regHref;
     document.getElementById("intercrop-register-btn").href = regHref;
-    if (crop.id === "arecanut") {
+    if (cat.id === "dairy_livestock") {
+      document.getElementById("register-land-link").textContent = "🐄 Dairy Console";
+      document.getElementById("intercrop-register-btn").textContent = "Open Dairy Console →";
+    } else if (cat.id === "vertical_hydroponics") {
+      document.getElementById("register-land-link").textContent = "🥬 Hydroponics Console";
+      document.getElementById("intercrop-register-btn").textContent = "Open Hydroponics Console →";
+    } else if (cat.id === "protected_polyhouse") {
+      document.getElementById("register-land-link").textContent = "🏡 Polyhouse Console";
+      document.getElementById("intercrop-register-btn").textContent = "Open Polyhouse Console →";
+    } else if (crop.id === "arecanut") {
       document.getElementById("register-land-link").textContent = "🌴 Areca Land Registry";
       document.getElementById("intercrop-register-btn").textContent = "Open Areca Land Registry →";
     }

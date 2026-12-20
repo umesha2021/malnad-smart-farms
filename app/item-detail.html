@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Malnad Smart Farms App — Item Details</title>
   <meta name="description" content="Practical guide for dairy breeds, farm robotics, drones, and field sensors on Malnad Smart Farms App." />
-  <link rel="stylesheet" href="../styles/agri-style.css?v=10" />
+  <link rel="stylesheet" href="../styles/agri-style.css?v=11" />
 </head>
 <body>
   <div class="layout">
@@ -115,10 +115,11 @@
     </main>
   </div>
 
-  <script src="../scripts/agri-data.js?v=13"></script>
+  <script src="../scripts/agri-data.js?v=14"></script>
   <script>
     const itemId = window.AgriHelpers.getQueryParam("id");
     const ctx = itemId ? window.AgriHelpers.findCropContext(itemId) : null;
+    const activeMod = window.AgriModules.getActiveModule();
 
     if (!ctx) {
       window.AgriHelpers.initShell("all_subcategories");
@@ -140,7 +141,7 @@
           const monthIdx = new Date().getMonth();
           const monthName = isKn ? window.AgriI18n.MONTHS_KN[monthIdx] : window.AgriI18n.MONTHS_EN[monthIdx];
 
-          document.title = `Malnad Smart Farms App — ${item.name}`;
+          document.title = `${activeMod.name} — ${item.name}`;
           document.getElementById("item-heading").textContent = isKn && item.localName
             ? `${item.icon} ${item.localName}`
             : `${item.icon} ${item.name}`;
@@ -155,7 +156,7 @@
             crumbEl.appendChild(a);
             crumbEl.appendChild(document.createTextNode(" › "));
           };
-          addLink("../dashboard.html", t("Home", "ಮುಖಪುಟ"));
+          addLink(`../${activeMod.homeHref}`, t(activeMod.name, activeMod.knName));
           addLink(`category.html?cat=${cat.id}`, cat.name.split(" (")[0]);
           addLink(`crops.html?cat=${cat.id}&sub=${subCat.id}`, subCat.name);
           const curr = document.createElement("span");
@@ -171,9 +172,6 @@
           if (itemType === "animal") {
             consoleLink.href = "dairy.html";
             consoleLink.textContent = t("Open Dairy Console →", "ಡೈರಿ ಕನ್ಸೋಲ್ ತೆರೆಯಿರಿ →");
-          } else if (item.id === "lora_water_sensor") {
-            consoleLink.href = "smart-meter.html";
-            consoleLink.textContent = t("Open Smart Meter & Sensor →", "ಸ್ಮಾರ್ಟ್ ಮೀಟರ್ ತೆರೆಯಿರಿ →");
           } else {
             consoleLink.href = "robotics.html";
             consoleLink.textContent = t("Open Robotics Console →", "ರೋಬೋಟಿಕ್ಸ್ ಕನ್ಸೋಲ್ ತೆರೆಯಿರಿ →");

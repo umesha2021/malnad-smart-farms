@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Malnad Smart Farms App — Crop Management</title>
-  <link rel="stylesheet" href="styles/agri-style.css?v=10" />
+  <link rel="stylesheet" href="styles/agri-style.css?v=11" />
 </head>
 <body class="agrix-app">
   <div class="agrix-window">
@@ -28,15 +28,8 @@
         </svg>
       </button>
 
-      <nav class="agrix-nav" aria-label="Application navigation">
-        <a class="agrix-nav-link" href="index.html">Home</a>
+      <nav class="agrix-nav" id="dash-top-nav" aria-label="Application navigation">
         <a class="agrix-nav-link active" href="dashboard.html">Crop Management</a>
-        <a class="agrix-nav-link" href="app/dairy.html">Dairy Farm</a>
-        <a class="agrix-nav-link" href="app/polyhouse.html">Polyhouse</a>
-        <a class="agrix-nav-link" href="app/hydroponics.html">Vertical &amp; Hydro</a>
-        <a class="agrix-nav-link" href="app/smart-meter.html">Smart Meter</a>
-        <a class="agrix-nav-link" href="app/robotics.html">Robotics</a>
-        <a class="agrix-nav-link" href="app/monitoring.html">Monitoring</a>
       </nav>
 
       <div class="agrix-right-tools">
@@ -64,7 +57,7 @@
     <div class="agrix-subhead">
       <div>
         <div class="agrix-title-row">
-          <h1>Crop Management</h1>
+          <h1 id="dash-main-title">Crop Management</h1>
           <span class="agrix-coords">13.9299&deg; N, 75.5681&deg; E</span>
         </div>
         <div class="agrix-meta-row">
@@ -74,7 +67,7 @@
       </div>
       <div style="display: flex; gap: 10px; flex-wrap: wrap;">
         <a class="btn-glass-link" href="app/category.html?cat=all" style="height: 38px; padding: 0 14px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.2); background: rgba(255,255,255,0.08); color: #fff; text-decoration: none; font-size: 0.8rem; font-weight: 600; display: inline-flex; align-items: center;">Sub-Categories</a>
-        <a class="btn-glass-link" href="about.html" style="height: 38px; padding: 0 14px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.2); background: rgba(255,255,255,0.08); color: #fff; text-decoration: none; font-size: 0.8rem; font-weight: 600; display: inline-flex; align-items: center;">Company Site</a>
+        <a class="btn-glass-link" id="dash-company-link" href="about.html" style="height: 38px; padding: 0 14px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.2); background: rgba(255,255,255,0.08); color: #fff; text-decoration: none; font-size: 0.8rem; font-weight: 600; display: inline-flex; align-items: center;">Company Site</a>
       </div>
     </div>
 
@@ -247,9 +240,46 @@
   </aside>
   <div class="sidebar-backdrop" id="dash-drawer-backdrop"></div>
 
-  <script src="scripts/agri-data.js?v=13"></script>
+  <script src="scripts/agri-data.js?v=14"></script>
   <script>
     window.AgriHelpers.initShell("home");
+
+    const activeMod = window.AgriModules.getActiveModule();
+    const scopedCats = window.AgriModules.getScopedCategories(activeMod.id);
+    const allEntries = window.AgriModules.getScopedEntries(activeMod.id);
+    const summary = window.AgriHelpers.getSummaryStats(activeMod.id);
+
+    // Scope dashboard top navigation, heading, and company link to active module
+    (() => {
+      const topNav = document.getElementById("dash-top-nav");
+      if (topNav) {
+        topNav.replaceChildren();
+        window.AgriModules.getTopNavLinks(activeMod.id).forEach((item) => {
+          const a = document.createElement("a");
+          a.className = "agrix-nav-link" + (item.active ? " active" : "");
+          a.href = item.href;
+          a.textContent = item.label;
+          if (item.kn) a.dataset.kn = item.kn;
+          topNav.appendChild(a);
+        });
+      }
+      const mainTitle = document.getElementById("dash-main-title");
+      if (mainTitle && activeMod.id !== "all") {
+        mainTitle.textContent = `${activeMod.name} — Crop Management`;
+        mainTitle.dataset.kn = `${activeMod.knName} — ಬೆಳೆ ನಿರ್ವಹಣೆ`;
+      }
+      const plusBtn = document.querySelector(".agrix-plus-btn");
+      if (plusBtn && activeMod.id !== "farming" && activeMod.id !== "all") {
+        plusBtn.style.display = "none";
+      }
+      const companyLink = document.getElementById("dash-company-link");
+      if (companyLink) {
+        companyLink.href = activeMod.companyHref;
+        companyLink.textContent = activeMod.companyLinkEn;
+        companyLink.dataset.kn = activeMod.companyLinkKn;
+      }
+      window.AgriI18n.applyDOM();
+    })();
 
     // Wire dashboard mobile drawer (desktop hides it off-screen via inline transform unless .is-open)
     (() => {
@@ -268,9 +298,6 @@
       backdrop.addEventListener("click", () => setOpen(false));
       document.addEventListener("keydown", (e) => { if (e.key === "Escape") setOpen(false); });
     })();
-
-    const allEntries = window.AgriHelpers.getAllCropEntries();
-    const summary = window.AgriHelpers.getSummaryStats();
 
     // Clock in Subheader
     const updateClock = () => {
@@ -301,7 +328,7 @@
       }
       svg.innerHTML = inner;
 
-      document.getElementById("growth-category-rows").innerHTML = window.AGRI_CATEGORIES.slice(0, 3)
+      document.getElementById("growth-category-rows").innerHTML = scopedCats.slice(0, 3)
         .map((cat) => {
           const count = cat.subCategories.reduce((s, sc) => s + sc.crops.length, 0);
           return `<div class="agrix-list-row"><span>${cat.icon} ${cat.name.split(" (")[0]}</span><strong>${count} Crops</strong></div>`;
@@ -362,7 +389,7 @@
 
     // Category Cards
     const grid = document.getElementById("category-grid");
-    window.AGRI_CATEGORIES.forEach((cat) => {
+    scopedCats.forEach((cat) => {
       const totalItems = window.AgriHelpers.getCategoryItemCount(cat);
       const itemNoun = window.AgriHelpers.getItemNoun(cat.itemType || "crop", totalItems);
       const subTags = cat.subCategories.map((sc) => `<span class="tag-pill">${sc.icon} ${sc.name}</span>`).join("");

@@ -3,18 +3,19 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Smart Meter &amp; LoRa Water Sensor — Malnad Smart Farms</title>
+  <title>Smart Pump Meter — Malnad Smart Farms</title>
   <meta name="description" content="LoRa water level sensor and smart pump meter prototypes built for low-signal rural farms across India by Malnad Smart Farms." />
-  <meta property="og:title" content="Smart Meter & LoRa Water Sensor — Malnad Smart Farms" />
-  <meta property="og:description" content="Monitor borewell pumps, solar inverters, drip water flow, and paddy standing water level on any farm." />
+  <meta property="og:title" content="Smart Meter &amp; LoRa Water Sensor — Malnad Smart Farms" />
+  <meta property="og:description" content="Monitor pump ON/OFF hours, energy kWh, voltage/phase faults, dry-run alerts, drip water flow, and paddy water level on any farm." />
   <meta property="og:type" content="website" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f3d2e'/%3E%3Cpath d='M9 24c1-9 6-14 14-16-1 8-6 14-14 16z' fill='%23e0a526'/%3E%3Cpath d='M9 24l9-9' stroke='%230f3d2e' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E" />
-  <link rel="stylesheet" href="styles/company-style.css?v=5" />
+  <link rel="stylesheet" href="styles/company-style.css?v=7" />
 </head>
 <body>
   <div id="company-navbar"></div>
 
   <main id="main-content">
+    <!-- 1. Hero -->
     <section class="hero">
       <div class="container">
         <div class="hero-top">
@@ -23,15 +24,15 @@
               <span class="pulse-dot" aria-hidden="true"></span>
               <span data-kn="ಲೋರಾ ಸೆನ್ಸಾರ್ ಮತ್ತು ಪಂಪ್ ಮೀಟರ್ • ಪೈಲಟ್ ವಿನ್ಯಾಸ">LoRa Sensor &amp; Pump AMI &bull; Pilot Design</span>
             </div>
-            <h1 data-kn="ಭತ್ತದ ನೀರಿನ ಸೆನ್ಸಾರ್ ಮತ್ತು ಪಂಪ್‌ಗಳಿಗಾಗಿ ಸ್ಮಾರ್ಟ್ ಮೀಟರ್.">LoRa <em>Paddy Water Sensor</em> &amp; Smart Pump Metering.</h1>
+            <h1 data-kn="ಕೃಷಿ ಪಂಪ್‌ಗಳಿಗಾಗಿ ಸ್ಮಾರ್ಟ್ ಮೀಟರ್.">Smart <em>Pump Meter</em> for Every Farm.</h1>
           </div>
           <div class="hero-right">
-            <p data-kn="ಬೋರ್‌ವೆಲ್ ಪಂಪ್ ವಿದ್ಯುತ್ ಬಳಕೆ, ನೀರಿನ ಹರಿವು, ಡ್ರೈ-ರನ್ ಎಚ್ಚರಿಕೆ ಮತ್ತು ಭತ್ತದ ಗದ್ದೆಯ ನೀರಿನ ಮಟ್ಟವನ್ನು ಸರಳವಾಗಿ ಗಮನಿಸಿ.">
-              Designed to connect solar pumps, borewells, drip lines, and paddy fields over Sub-GHz RF Mesh / LoRa (865&ndash;868 MHz) where mobile signal is weak.
+            <p data-kn="ಬೋರ್‌ವೆಲ್ ಪಂಪ್ ವಿದ್ಯುತ್ ಬಳಕೆ, ನೀರಿನ ಹರಿವು ಮತ್ತು ಡ್ರೈ-ರನ್ ಎಚ್ಚರಿಕೆಯನ್ನು ಸರಳವಾಗಿ ಗಮನಿಸಿ.">
+              Designed to connect solar pumps, borewells and drip lines over Sub-GHz RF Mesh / LoRa (865&ndash;868 MHz) where mobile signal is weak.
             </p>
             <div class="hero-cta-row">
-              <a class="btn-lime" href="portals/login-smartmeter.html" data-kn="ಸ್ಮಾರ್ಟ್ ಮೀಟರ್ ಪೋರ್ಟಲ್ (ಡೆಮೋ)">Smart Meter Portal (Demo) &rarr;</a>
-              <a class="btn-pill-ghost" href="contact.html?service=LoRa+Paddy+Water+Sensor" data-kn="ಪೈಲಟ್ ಪರೀಕ್ಷೆಗೆ ಸೇರಿ">Join Sensor Pilot</a>
+              <a class="btn-lime" href="#meter-shows" data-kn="ಮೀಟರ್ ತೋರಿಸುವ ಮಾಹಿತಿ ನೋಡಿ">See What It Shows</a>
+              <a class="btn-pill-ghost" href="portals/login-smartmeter.html" data-kn="ಸ್ಮಾರ್ಟ್ ಮೀಟರ್ ಪೋರ್ಟಲ್ (ಡೆಮೋ)">Smart Meter Portal (Demo) &rarr;</a>
             </div>
           </div>
         </div>
@@ -57,51 +58,280 @@
       </div>
     </section>
 
-    <section class="section">
+    <!-- Highlight strip -->
+    <div class="dairy-ticker" data-kn="ಲೋರಾ ನೀರಿನ ಸೆನ್ಸಾರ್ • ಪಂಪ್ kWh ದಾಖಲೆ • ಡ್ರೈ-ರನ್ ಎಚ್ಚರಿಕೆ • ಹನಿ ನೀರಾವರಿ ಹರಿವು">
+      LoRa Water Sensor &bull; Pump kWh Logging &bull; Dry-Run Alerts &bull; Drip Line Flow Checks
+    </div>
+
+    <!-- 2. What we focus on (3 cards with photos) -->
+    <section class="section" id="focus">
       <div class="container">
-        <div style="margin-bottom: 28px;">
-          <span class="section-eyebrow" data-kn="ತಂತ್ರಜ್ಞಾನದ ವಿವರ">Architecture</span>
-          <h2 class="section-heading" data-kn="ರೈತರ ಪಂಪ್ ಮತ್ತು ಗದ್ದೆಗಾಗಿ ಸರಳ ಸೆನ್ಸಾರ್ ವ್ಯವಸ್ಥೆ">How Our Pump &amp; Field Sensors Work</h2>
-          <p class="section-lead" data-kn="ಕ್ಷೇತ್ರದ ನೋಡ್‌ಗಳಿಂದ ಸರಳ ವೆಬ್ ಡ್ಯಾಶ್‌ಬೋರ್ಡ್‌ಗೆ ತೆರೆದ JSON ಡೇಟಾ.">
-            Built on open hardware ideas (ESP32, LoRa, ultrasonic flow) with clean JSON payloads and no vendor lock-in.
+        <div class="section-header-block">
+          <span class="section-eyebrow" data-kn="ನಮ್ಮ ಗಮನ">What We Focus On</span>
+          <h2 class="section-heading" data-kn="ಪಂಪ್ ಮತ್ತು ಗದ್ದೆಯ ನೀರಿಗೆ ಸರಳ ಕಣ್ಗಾವಲು">Simple Hardware for Rural Farms</h2>
+          <p data-kn="ESP32, LoRa ಮತ್ತು ಅಲ್ಟ್ರಾಸಾನಿಕ್ ಹರಿವು ಮಾಪಕದ ತೆರೆದ ವಿನ್ಯಾಸ — ಯಾವುದೇ ಕಂಪನಿಯ ಬಂಧನವಿಲ್ಲ.">
+            Built on open hardware ideas (ESP32, LoRa, ultrasonic flow) with clean JSON data and no vendor lock-in.
           </p>
         </div>
 
         <div class="grid-3">
           <article class="card-white">
-            <div class="icon-box" aria-hidden="true">💧</div>
+            <img class="card-media-img" src="assets/smart-field.jpg" alt="Wireless soil and water level sensor beside drip line" width="640" height="400" loading="lazy" />
             <h3 data-kn="ಲೋರಾ ಭತ್ತದ ನೀರಿನ ಸೆನ್ಸಾರ್">LoRa Paddy Water Sensor</h3>
-            <p data-kn="ಗದ್ದೆಯಲ್ಲಿ ನಿಂತ ನೀರಿನ ಆಳ ಮತ್ತು ಮಣ್ಣಿನ ತೇವಾಂಶ ಅಳೆಯಲು ಸೋಲಾರ್ ಚಾಲಿತ ನೋಡ್.">
-              Solar-assisted field node design measuring standing paddy water level and root-zone soil moisture in weak-signal rural areas.
+            <p data-kn="ಮೊಬೈಲ್ ಸಿಗ್ನಲ್ ಕಡಿಮೆ ಇರುವ ಹೊಲಗಳಲ್ಲೂ ಗದ್ದೆಯ ನೀರಿನ ಆಳ ಮತ್ತು ಮಣ್ಣಿನ ತೇವಾಂಶ ಅಳೆಯುವ ಸೋಲಾರ್ ನೋಡ್.">
+              Solar-assisted field node measuring standing paddy water level and soil moisture where mobile signal is weak.
             </p>
           </article>
-          <article class="card-white">
-            <div class="icon-box" aria-hidden="true">📡</div>
-            <h3 data-kn="ಪಂಪ್ ವಿದ್ಯುತ್ ಮತ್ತು ಹರಿವು">Pump Energy &amp; Flow</h3>
-            <p data-kn="ವೋಲ್ಟೇಜ್, ಕರೆಂಟ್ (kWh) ಮತ್ತು ಡ್ರಿಪ್ ನೀರಿನ ಹರಿವು (L/min) ಪರಿಶೀಲಿಸಲು.">
-              Monitors pump voltage, energy (kWh), power factor, and water flow rate (L/min) to spot drops or line leaks early.
-            </p>
-          </article>
-          <article class="card-white">
-            <div class="icon-box" style="background: var(--areca-soft);" aria-hidden="true">🛡️</div>
-            <h3 data-kn="ಡ್ರೈ-ರನ್ ಮತ್ತು ಫೇಸ್ ಎಚ್ಚರಿಕೆ">Dry-Run &amp; Fault Alerts</h3>
-            <p data-kn="ಬೋರ್‌ವೆಲ್ ನೀರು ಖಾಲಿಯಾದರೆ ಅಥವಾ ವೋಲ್ಟೇಜ್ ಸಮಸ್ಯೆ ಇದ್ದರೆ ತಕ್ಷಣ ಎಚ್ಚರಿಕೆ.">
-              Planned dry-run cutoff warnings, phase-fault notifications, and drip-pipe leak checks to protect motors and water.
-            </p>
-          </article>
-        </div>
 
-        <div style="margin-top: 28px; text-align: center;">
-          <a class="btn-lime" href="portals/login-smartmeter.html" data-kn="ಡೆಮೋ ಕನ್ಸೋಲ್ ತೆರೆಯಿರಿ">Open Smart Meter Demo &rarr;</a>
+          <article class="card-white">
+            <img class="card-media-img" src="assets/smart-meter.jpg" alt="Pump energy and flow meter installed near farm borewell" width="640" height="400" loading="lazy" />
+            <h3 data-kn="ಪಂಪ್ ವಿದ್ಯುತ್ ಮತ್ತು ನೀರಿನ ಹರಿವು">Pump Energy &amp; Flow Meter</h3>
+            <p data-kn="ಬೋರ್‌ವೆಲ್ ಅಥವಾ ಸೋಲಾರ್ ಪಂಪ್ ಓಡಿದ ಸಮಯ, kWh ವಿದ್ಯುತ್ ಬಳಕೆ ಮತ್ತು ನೀರಿನ ಹರಿವನ್ನು (L/min) ದಾಖಲಿಸಿ.">
+              Logs pump run hours, energy (kWh), voltage, and water flow rate (L/min) to spot pipe leaks or weak flow early.
+            </p>
+          </article>
+
+          <article class="card-white">
+            <img class="card-media-img" src="assets/crop-soil.jpg" alt="Young crops growing in moist healthy farm soil" width="640" height="400" loading="lazy" />
+            <h3 data-kn="ಮೋಟಾರ್ ಮತ್ತು ಮಣ್ಣಿನ ರಕ್ಷಣೆ">Motor &amp; Soil Protection</h3>
+            <p data-kn="ಬೋರ್‌ವೆಲ್ ನೀರು ಕಡಿಮೆಯಾದಾಗ ಅಥವಾ ಫೇಸ್ ಸಮಸ್ಯೆ ಬಂದಾಗ ಎಚ್ಚರಿಕೆ ನೀಡಿ ಮೋಟಾರ್ ಹಾನಿಯನ್ನು ತಡೆಯುವ ವಿನ್ಯಾಸ.">
+              Planned dry-run and phase-fault alerts help protect pump motors while keeping crops from drying out.
+            </p>
+          </article>
         </div>
       </div>
     </section>
+
+    <!-- 3. What the meter shows (6 sample cards) + How it works (4 steps) -->
+    <section class="section" id="meter-shows" style="padding-top: 8px;">
+      <div class="container">
+        <div class="atlas-header">
+          <div>
+            <span class="section-eyebrow" data-kn="ಮೀಟರ್ ರೀಡಿಂಗ್‌ಗಳು (ಮಾದರಿ)">Meter Readings (Sample)</span>
+            <h2 class="section-heading" data-kn="ಸ್ಮಾರ್ಟ್ ಮೀಟರ್ ಏನು ತೋರಿಸುತ್ತದೆ">What the Meter Shows</h2>
+            <p class="section-lead" data-kn="ಕೆಳಗಿನ ಸಂಖ್ಯೆಗಳು ವಿವರಣೆಗಾಗಿ ನೀಡಿರುವ ಮಾದರಿ (sample) ಅಂಕಿಅಂಶಗಳು ಮಾತ್ರ; ನಿಮ್ಮ ಪಂಪ್ ಗಾತ್ರ ಮತ್ತು ಸ್ಥಳೀಯ ವಿದ್ಯುತ್ ದರದ ಆಧಾರದ ಮೇಲೆ ನಿಜವಾದ ಮೌಲ್ಯ ಬದಲಾಗುತ್ತದೆ.">
+              Numbers below are <strong>sample</strong> examples to show what the screen displays — actual values depend on your pump size, soil, and local tariff.
+            </p>
+          </div>
+          <a class="btn-forest" href="portals/login-smartmeter.html" data-kn="ಡೆಮೋ ಕನ್ಸೋಲ್ ತೆರೆಯಿರಿ">Open Meter Demo &rarr;</a>
+        </div>
+
+        <div class="grid-3">
+          <article class="card-white module-card-stack">
+            <div>
+              <div class="icon-box" aria-hidden="true">⏱️</div>
+              <span class="prod-badge" data-kn="ಸಮಯ ದಾಖಲೆ">Run Log</span>
+              <h3 data-kn="ಪಂಪ್ ಆನ್/ಆಫ್ ಗಂಟೆಗಳು">Pump ON/OFF Hours</h3>
+              <div class="module-sample-val" data-kn="4.5 ಗಂಟೆ / ದಿನ (ಮಾದರಿ)">4.5 hrs / day (sample)</div>
+              <p data-kn="ದಿನಕ್ಕೆ ಪಂಪ್ ಎಷ್ಟು ಹೊತ್ತು ಆನ್ ಆಗಿತ್ತು ಮತ್ತು ಯಾವ ಸಮಯದಲ್ಲಿ ನಿಂತಿತು ಎಂಬ ಸ್ಪಷ್ಟ ದಾಖಲೆ.">
+                See when the pump started and stopped each day without walking to the borewell shed.
+              </p>
+            </div>
+            <div class="module-card-foot">
+              <span class="module-sample-tag" data-kn="ಮಾದರಿ ಸಂಖ್ಯೆ">Sample reading</span>
+              <a class="card-link" href="portals/login-smartmeter.html" data-kn="ಡೆಮೋ ನೋಡಿ">View demo &rarr;</a>
+            </div>
+          </article>
+
+          <article class="card-white module-card-stack">
+            <div>
+              <div class="icon-box" aria-hidden="true">⚡</div>
+              <span class="prod-badge" data-kn="ವಿದ್ಯುತ್ ಬಳಕೆ">Energy Log</span>
+              <h3 data-kn="ವಿದ್ಯುತ್ ಬಳಕೆ (kWh)">Energy kWh</h3>
+              <div class="module-sample-val" data-kn="16.8 kWh / ದಿನ (ಮಾದರಿ)">16.8 kWh / day (sample)</div>
+              <p data-kn="ಸೋಲಾರ್ ಅಥವಾ ಗ್ರಿಡ್ ಪಂಪ್ ಬಳಸಿದ ದೈನಂದಿನ ಮತ್ತು ಮಾಸಿಕ ಯೂನಿಟ್ (kWh) ಲೆಕ್ಕಾಚಾರ.">
+                Track daily and monthly energy units used by borewell, drip, or polyhouse motors.
+              </p>
+            </div>
+            <div class="module-card-foot">
+              <span class="module-sample-tag" data-kn="ಮಾದರಿ ಸಂಖ್ಯೆ">Sample reading</span>
+              <a class="card-link" href="portals/login-smartmeter.html" data-kn="ಡೆಮೋ ನೋಡಿ">View demo &rarr;</a>
+            </div>
+          </article>
+
+          <article class="card-white module-card-stack">
+            <div>
+              <div class="icon-box" style="background: var(--areca-soft);" aria-hidden="true">⚠️</div>
+              <span class="prod-badge" data-kn="ವೋಲ್ಟೇಜ್ ತಪಾಸಣೆ">Power Health</span>
+              <h3 data-kn="ವೋಲ್ಟೇಜ್ ಮತ್ತು ಫೇಸ್ ದೋಷ">Voltage / Phase Faults</h3>
+              <div class="module-sample-val" data-kn="388 V ಎಚ್ಚರಿಕೆ (ಮಾದರಿ)">388 V alert (sample)</div>
+              <p data-kn="ಕಡಿಮೆ ವೋಲ್ಟೇಜ್ ಅಥವಾ ಫೇಸ್ ತಪ್ಪಿದಾಗ ತಕ್ಷಣ ಎಚ್ಚರಿಕೆ ನೀಡಿ ಮೋಟಾರ್ ವೈಂಡಿಂಗ್ ರಕ್ಷಣೆಗೆ ನೆರವು.">
+                Flags low voltage, phase imbalance, or missing phase so farmers can shut off the pump safely.
+              </p>
+            </div>
+            <div class="module-card-foot">
+              <span class="module-sample-tag" data-kn="ಮಾದರಿ ಸಂಖ್ಯೆ">Sample reading</span>
+              <a class="card-link" href="portals/login-smartmeter.html" data-kn="ಡೆಮೋ ನೋಡಿ">View demo &rarr;</a>
+            </div>
+          </article>
+
+          <article class="card-white module-card-stack">
+            <div>
+              <div class="icon-box" style="background: var(--soil-soft);" aria-hidden="true">🛡️</div>
+              <span class="prod-badge" data-kn="ಮೋಟಾರ್ ಸುರಕ್ಷತೆ">Motor Guard</span>
+              <h3 data-kn="ಡ್ರೈ-ರನ್ ಎಚ್ಚರಿಕೆ">Dry-Run Alert</h3>
+              <div class="module-sample-val" data-kn="ಕರೆಂಟ್ ಇಳಿಕೆ ಎಚ್ಚರಿಕೆ (ಮಾದರಿ)">Low-load alert (sample)</div>
+              <p data-kn="ಬೋರ್‌ವೆಲ್‌ನಲ್ಲಿ ನೀರು ಖಾಲಿಯಾಗಿ ಪಂಪ್ ಖಾಲಿ ತಿರುಗಿದರೆ ತಕ್ಷಣ ಫೋನ್‌ನಲ್ಲಿ ಎಚ್ಚರಿಕೆ.">
+                Warns when motor current drops suddenly because the borewell or sump has run low on water.
+              </p>
+            </div>
+            <div class="module-card-foot">
+              <span class="module-sample-tag" data-kn="ಮಾದರಿ ಸಂಖ್ಯೆ">Sample reading</span>
+              <a class="card-link" href="portals/login-smartmeter.html" data-kn="ಡೆಮೋ ನೋಡಿ">View demo &rarr;</a>
+            </div>
+          </article>
+
+          <article class="card-white module-card-stack">
+            <div>
+              <div class="icon-box" aria-hidden="true">🚿</div>
+              <span class="prod-badge" data-kn="ನೀರಾವರಿ ಹರಿವು">Flow Check</span>
+              <h3 data-kn="ನೀರಿನ ಹರಿವು (L/min)">Water Flow</h3>
+              <div class="module-sample-val" data-kn="140 L/min (ಮಾದರಿ)">140 L/min (sample)</div>
+              <p data-kn="ಡ್ರಿಪ್ ಪೈಪ್ ಒಡೆದಾಗ ಅಥವಾ ಫಿಲ್ಟರ್ ಮುಚ್ಚಿಕೊಂಡಾಗ ನೀರಿನ ಹರಿವಿನ ವ್ಯತ್ಯಾಸದಿಂದ ಬೇಗ ತಿಳಿಯುತ್ತದೆ.">
+                Spot clogged filters or broken drip pipes when flow suddenly drops or climbs above normal.
+              </p>
+            </div>
+            <div class="module-card-foot">
+              <span class="module-sample-tag" data-kn="ಮಾದರಿ ಸಂಖ್ಯೆ">Sample reading</span>
+              <a class="card-link" href="portals/login-smartmeter.html" data-kn="ಡೆಮೋ ನೋಡಿ">View demo &rarr;</a>
+            </div>
+          </article>
+
+          <article class="card-white module-card-stack">
+            <div>
+              <div class="icon-box" style="background: var(--areca-soft);" aria-hidden="true">🧾</div>
+              <span class="prod-badge" data-kn="ಅಂದಾಜು ಬಿಲ್">Cost Estimate</span>
+              <h3 data-kn="ಮಾಸಿಕ ಬಿಲ್ ಅಂದಾಜು">Monthly Bill Estimate</h3>
+              <div class="module-sample-val" data-kn="₹1,250 / ತಿಂಗಳು (ಮಾದರಿ)">&#8377;1,250 / month (sample)</div>
+              <p data-kn="ಉಪಯೋಗಿಸಿದ ಯೂನಿಟ್ (kWh) ಆಧರಿಸಿ ಅಂದಾಜು ಮಾಸಿಕ ವೆಚ್ಚ. ರಾಜ್ಯಗಳ ಕೃಷಿ ವಿದ್ಯುತ್ ದರ ಬದಲಾಗುತ್ತದೆ.">
+                Rough monthly estimate from logged kWh (sample only — farm electricity tariffs vary by state and subsidy).
+              </p>
+            </div>
+            <div class="module-card-foot">
+              <span class="module-sample-tag" data-kn="ಮಾದರಿ ಅಂದಾಜು">Sample estimate</span>
+              <a class="card-link" href="contact.html?service=LoRa+Paddy+Water+Sensor" data-kn="ಪೈಲಟ್ ವಿಚಾರಿಸಿ">Ask about pilot &rarr;</a>
+            </div>
+          </article>
+        </div>
+
+        <!-- How it works: 4 steps -->
+        <div style="margin-top: 44px;">
+          <div class="section-header-block">
+            <span class="section-eyebrow" data-kn="ಕೆಲಸ ಮಾಡುವ ವಿಧಾನ">How It Works</span>
+            <h2 class="section-heading" data-kn="ಸೆನ್ಸಾರ್‌ನಿಂದ ಫೋನ್ ಆ್ಯಪ್‌ವರೆಗೆ 4 ಸರಳ ಹಂತಗಳು">4 Simple Steps: Field to Phone</h2>
+          </div>
+
+          <div class="steps-grid">
+            <article class="step-card">
+              <div class="step-head">
+                <span class="step-num" aria-hidden="true">1</span>
+                <span class="module-sample-tag" data-kn="ಹಂತ 1">Step 1</span>
+              </div>
+              <h3 data-kn="ಸೆನ್ಸಾರ್ (Sensor)">Sensor</h3>
+              <p data-kn="ಗದ್ದೆಯ ನೀರಿನ ಮಟ್ಟ, ಮಣ್ಣಿನ ತೇವಾಂಶ, ಪಂಪ್ ವಿದ್ಯುತ್ ಮತ್ತು ಹರಿವನ್ನು ಅಳೆಯುತ್ತದೆ.">
+                Reads paddy water depth, soil moisture, pump power (kWh), voltage, and drip pipe flow.
+              </p>
+            </article>
+
+            <article class="step-card">
+              <div class="step-head">
+                <span class="step-num" aria-hidden="true">2</span>
+                <span class="module-sample-tag" data-kn="ಹಂತ 2">Step 2</span>
+              </div>
+              <h3 data-kn="ಲೋರಾ ರೇಡಿಯೋ (LoRa Radio)">LoRa Radio</h3>
+              <p data-kn="ಮೊಬೈಲ್ ನೆಟ್‌ವರ್ಕ್ ಇಲ್ಲದಿದ್ದರೂ 865–868 MHz ರೇಡಿಯೋ ಮೂಲಕ ಮಾಹಿತಿಯನ್ನು ಕಳುಹಿಸುತ್ತದೆ.">
+                Sends small packets over Sub-GHz LoRa (865–868 MHz) even where mobile signal is weak.
+              </p>
+            </article>
+
+            <article class="step-card">
+              <div class="step-head">
+                <span class="step-num" aria-hidden="true">3</span>
+                <span class="module-sample-tag" data-kn="ಹಂತ 3">Step 3</span>
+              </div>
+              <h3 data-kn="ಗೇಟ್‌ವೇ (Gateway)">Gateway</h3>
+              <p data-kn="ಹಲವು ಹೊಲಗಳ ಸೆನ್ಸಾರ್ ಮಾಹಿತಿಯನ್ನು ಒಂದೆಡೆ ಸಂಗ್ರಹಿಸಿ, ಸರಳ JSON ರೂಪದಲ್ಲಿ ಅಪ್‌ಲೋಡ್ ಮಾಡುತ್ತದೆ.">
+                Collects readings from nearby field nodes and forwards clean JSON data when connected.
+              </p>
+            </article>
+
+            <article class="step-card">
+              <div class="step-head">
+                <span class="step-num" aria-hidden="true">4</span>
+                <span class="module-sample-tag" data-kn="ಹಂತ 4">Step 4</span>
+              </div>
+              <h3 data-kn="ಫೋನ್ ಆ್ಯಪ್ (Phone App)">Phone App</h3>
+              <p data-kn="ಕನ್ನಡ ಮತ್ತು ಇಂಗ್ಲಿಷ್‌ನಲ್ಲಿ ಸರಳ ಸಂಖ್ಯೆಗಳು, ಪಂಪ್ ದಾಖಲೆ ಮತ್ತು ಎಚ್ಚರಿಕೆಗಳನ್ನು ತೋರಿಸುತ್ತದೆ.">
+                Shows plain numbers, pump hours, and fault alerts on your phone in Kannada or English.
+              </p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. How it helps farmers -->
+    <section class="section" id="benefits" style="padding-top: 8px;">
+      <div class="container">
+        <div class="section-header-block">
+          <span class="section-eyebrow" data-kn="ರೈತರಿಗೆ ಲಾಭ">How It Helps Farmers</span>
+          <h2 class="section-heading" data-kn="ದೈನಂದಿನ ಕೆಲಸದಲ್ಲಿ ಸರಳ ನೆರವು">Practical Benefits in Plain Words</h2>
+        </div>
+
+        <div class="grid-3">
+          <article class="benefit-card">
+            <div class="icon-box" aria-hidden="true">💧</div>
+            <h3 data-kn="ನೀರು ಉಳಿಸಿ">Save water</h3>
+            <p data-kn="ಹರಿವು ಮತ್ತು ಗದ್ದೆಯ ನೀರಿನ ಮಟ್ಟ ತಿಳಿಯುವುದರಿಂದ ಪಂಪ್ ಅಗತ್ಯಕ್ಕಿಂತ ಹೆಚ್ಚು ಹೊತ್ತು ಓಡುವುದಿಲ್ಲ ಮತ್ತು ಸೋರಿಕೆ ಬೇಗ ತಿಳಿಯುತ್ತದೆ.">
+              Seeing water flow and paddy depth helps avoid over-pumping and catches drip-line leaks before water pools.
+            </p>
+          </article>
+
+          <article class="benefit-card">
+            <div class="icon-box" style="background: var(--areca-soft);" aria-hidden="true">🙌</div>
+            <h3 data-kn="ಶ್ರಮ ಮತ್ತು ಸಮಯ ಉಳಿಸಿ">Save labour</h3>
+            <p data-kn="ಪಂಪ್ ಓಡುತ್ತಿದೆಯೇ ಎಂದು ನೋಡಲು ಪದೇಪದೇ ಬೋರ್‌ವೆಲ್ ಬಳಿ ನಡೆದು ಹೋಗುವ ತೊಂದರೆ ಕಡಿಮೆಯಾಗುತ್ತದೆ.">
+              Fewer extra trips to the pump shed just to check if power returned, water is flowing, or the motor stopped.
+            </p>
+          </article>
+
+          <article class="benefit-card">
+            <div class="icon-box" style="background: var(--soil-soft);" aria-hidden="true">🔍</div>
+            <h3 data-kn="ಸಮಸ್ಯೆಗಳನ್ನು ಬೇಗ ಗುರುತಿಸಿ">Know problems early</h3>
+            <p data-kn="ಕಡಿಮೆ ವೋಲ್ಟೇಜ್, ಫೇಸ್ ದೋಷ ಅಥವಾ ಡ್ರೈ-ರನ್ ಎಚ್ಚರಿಕೆಯಿಂದ ಮೋಟಾರ್ ಸುಟ್ಟುಹೋಗುವ ಮುನ್ನವೇ ಕ್ರಮ ತೆಗೆದುಕೊಳ್ಳಬಹುದು.">
+              Early alerts for low voltage, phase faults, or dry-running give farmers time to act before a motor burns out.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Demo-portal banner -->
+    <section class="section" style="padding-top: 8px;">
+      <div class="container">
+        <div class="pilot-cta-card">
+          <div>
+            <h2 data-kn="ಸ್ಮಾರ್ಟ್ ಮೀಟರ್ ಡೆಮೋ ಪೋರ್ಟಲ್ ತೆರೆಯಿರಿ">Try the Smart Meter Demo Portal</h2>
+            <p data-kn="ಮಾದರಿ ಮೀಟರ್‌ಗಳು, kWh ದಾಖಲೆ ಮತ್ತು ಡ್ರಿಪ್ ಹರಿವು ಪರೀಕ್ಷೆಯನ್ನು ನಮ್ಮ ಡೆಮೋ ಪೋರ್ಟಲ್‌ನಲ್ಲಿ ನೋಡಿ. ಸದ್ಯಕ್ಕೆ ಇದು ಡೆಮೋ ಮಾತ್ರ (ನಿಜವಾದ ಖಾತೆಗಳಿಲ್ಲ).">
+              Preview sample pump meters, energy logs, voltage checks, and drip flow readings inside our demo portal (no real accounts yet).
+            </p>
+          </div>
+          <div class="pilot-cta-actions">
+            <a class="btn-primary" href="portals/login-smartmeter.html" data-kn="ಸ್ಮಾರ್ಟ್ ಮೀಟರ್ ಲಾಗಿನ್">Open Smart Meter Portal &rarr;</a>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- Other solutions -->
+    <div id="other-solutions"></div>
   </main>
 
+  <!-- 6. Same footer -->
   <div id="company-footer"></div>
-  <script src="scripts/company-ui.js?v=8"></script>
+  <script src="scripts/company-ui.js?v=9"></script>
   <script>
     window.CompanyUI.mountNavbar("smartmeter");
+    window.CompanyUI.mountOtherSolutions("smartmeter");
     window.CompanyUI.mountFooter();
   </script>
 </body>

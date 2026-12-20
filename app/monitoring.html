@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Malnad Smart Farms App — Crop &amp; Sensor Monitoring Hub</title>
-  <link rel="stylesheet" href="../styles/agri-style.css?v=10" />
+  <link rel="stylesheet" href="../styles/agri-style.css?v=11" />
 </head>
 <body>
   <div class="layout">
@@ -41,7 +41,7 @@
         </div>
 
         <div class="topbar-actions">
-          <a class="secondary-action" href="crops.html?cat=all">All Crops</a>
+          <a class="secondary-action" id="mon-topbar-link" href="smart-meter.html">⚡ Smart Meter Console</a>
           <div class="user-pill">
             <div class="avatar" id="user-avatar">DG</div>
             <div>
@@ -54,10 +54,10 @@
 
       <!-- Zone Selector Tabs -->
       <div class="option-tabs" id="zone-tabs" role="tablist" aria-label="Select farm zone to monitor">
-        <button type="button" class="option-tab active" data-zone="malnad-areca-1" data-name="Malnad Areca & Pepper Block" data-moist="64">🌴 Areca &amp; Pepper Node</button>
-        <button type="button" class="option-tab" data-zone="polyhouse-bay-1" data-name="Polyhouse Bay #1 (UV Climate)" data-moist="68">🏡 Polyhouse Node</button>
-        <button type="button" class="option-tab" data-zone="vertical-nft-bay-1" data-name="Vertical NFT Facility (Rack 1–6)" data-moist="91">🥬 Vertical Hydroponics Node</button>
-        <button type="button" class="option-tab" data-zone="dairy-shed-1" data-name="Malnad Dairy Shed & Fodder Pad" data-moist="74">🐄 Dairy Shed Node</button>
+        <button type="button" class="option-tab active" data-zone="paddy-water-1" data-name="Paddy Water Sensor Node #1" data-moist="72">🌾 Paddy Water Node</button>
+        <button type="button" class="option-tab" data-zone="borewell-pump-1" data-name="Borewell Pump #1 Sensor Node" data-moist="64">⚡ Borewell Pump Node</button>
+        <button type="button" class="option-tab" data-zone="drip-manifold-1" data-name="Drip Manifold Flow Node" data-moist="68">💧 Drip Flow Node</button>
+        <button type="button" class="option-tab" data-zone="field-soil-2" data-name="Soil Moisture Station #2" data-moist="58">📡 Soil Station #2</button>
       </div>
 
       <!-- Alert Summary Across Atlas -->
@@ -67,7 +67,7 @@
             <h2 class="panel-title">💧 Farm-Wide Irrigation &amp; Stress Watch</h2>
             <p class="section-sub">Crops currently flagged below optimal moisture threshold</p>
           </div>
-          <a class="secondary-action" href="../dashboard.html">Open Full Telemetry Dashboard &rarr;</a>
+          <a class="secondary-action" id="mon-watch-cta" href="smart-meter.html">Open Smart Meter Console &rarr;</a>
         </div>
         <div class="subcrop-grid" id="watch-grid"></div>
       </section>
@@ -79,9 +79,10 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="../scripts/agri-data.js?v=13"></script>
+  <script src="../scripts/agri-data.js?v=14"></script>
   <script>
     window.AgriHelpers.initShell("monitoring");
+    const activeMod = window.AgriModules.getActiveModule();
 
     window.showToast = (msg) => {
       const t = document.getElementById("toast");
@@ -90,31 +91,48 @@
       setTimeout(() => t.classList.remove("show"), 2600);
     };
 
-    const watchEntries = window.AgriHelpers.getAllCropEntries().filter((e) => e.itemType === "crop" && e.crop.status === "attention");
+    const watchSection = document.querySelector('section[aria-label="Irrigation watch summary"]');
+    const watchEntries = activeMod.id === "smartmeter"
+      ? []
+      : window.AgriModules.getScopedEntries(activeMod.id).filter((e) => e.itemType === "crop" && e.crop.status === "attention");
     const watchGrid = document.getElementById("watch-grid");
-    watchGrid.innerHTML = watchEntries.map(({ cat, subCat, crop }) => `
-      <a class="subcrop-box" href="${window.AgriHelpers.getCropUrl(crop.id)}">
-        <div class="sub-head">
-          <div class="sub-identity">
-            <div class="sub-icon" style="background: ${crop.iconBg}">${crop.icon}</div>
-            <div>
-              <div class="sub-name">${crop.name}</div>
-              <div class="sub-kn">${crop.localName}</div>
+    if (activeMod.id === "smartmeter") {
+      if (watchSection) watchSection.style.display = "none";
+    } else if (watchGrid) {
+      const watchCta = document.getElementById("mon-watch-cta");
+      if (watchCta) {
+        watchCta.href = `../${activeMod.homeHref}`;
+        watchCta.textContent = `Open ${activeMod.shortName} →`;
+      }
+      const topLink = document.getElementById("mon-topbar-link");
+      if (topLink && activeMod.id !== "all") {
+        topLink.href = `../${activeMod.homeHref}`;
+        topLink.textContent = `← ${activeMod.shortName}`;
+      }
+      watchGrid.innerHTML = watchEntries.map(({ cat, subCat, crop }) => `
+        <a class="subcrop-box" href="${window.AgriHelpers.getCropUrl(crop.id)}">
+          <div class="sub-head">
+            <div class="sub-identity">
+              <div class="sub-icon" style="background: ${crop.iconBg}">${crop.icon}</div>
+              <div>
+                <div class="sub-name">${crop.name}</div>
+                <div class="sub-kn">${crop.localName}</div>
+              </div>
             </div>
+            <span class="sub-status attention">Needs Water</span>
           </div>
-          <span class="sub-status attention">Needs Water</span>
-        </div>
-        <div class="sub-metrics">
-          <div><div class="sub-metric-label">Area</div><div class="sub-metric-val">${crop.area}</div></div>
-          <div><div class="sub-metric-label">Moisture</div><div class="sub-metric-val">${crop.moisture}%</div></div>
-          <div><div class="sub-metric-label">Yield</div><div class="sub-metric-val">${crop.yield}</div></div>
-        </div>
-        <div class="sub-open">
-          <span>${cat.name} &bull; ${subCat.name}</span>
-          <span>Inspect &rarr;</span>
-        </div>
-      </a>
-    `).join("");
+          <div class="sub-metrics">
+            <div><div class="sub-metric-label">Area</div><div class="sub-metric-val">${crop.area}</div></div>
+            <div><div class="sub-metric-label">Moisture</div><div class="sub-metric-val">${crop.moisture}%</div></div>
+            <div><div class="sub-metric-label">Yield</div><div class="sub-metric-val">${crop.yield}</div></div>
+          </div>
+          <div class="sub-open">
+            <span>${cat.name} &bull; ${subCat.name}</span>
+            <span>Inspect &rarr;</span>
+          </div>
+        </a>
+      `).join("");
+    }
 
     function mountZone(zoneId, zoneName, seedMoist) {
       window.AgriMonitorWidget.mount({
@@ -133,7 +151,7 @@
       });
     });
 
-    mountZone("malnad-areca-1", "Malnad Areca & Pepper Block", 64);
+    mountZone("paddy-water-1", "Paddy Water Sensor Node #1", 72);
   </script>
 </body>
 </html>

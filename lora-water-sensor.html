@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LoRa Paddy Water Sensor — Malnad Smart Farms | AWD Pilot Design</title>
+  <meta name="description" content="Low-power LoRa paddy water (AWD) sensor pilot design measuring field water level and soil moisture for farmers everywhere. Join as a pilot farmer." />
+  <meta property="og:title" content="LoRa Paddy Water Sensor — Malnad Smart Farms" />
+  <meta property="og:description" content="Solar-assisted LoRa water level and soil moisture sensor design for Alternate Wetting and Drying (AWD) paddy farming." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="assets/smart-field.jpg" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f3d2e'/%3E%3Cpath d='M9 24c1-9 6-14 14-16-1 8-6 14-14 16z' fill='%23e0a526'/%3E%3Cpath d='M9 24l9-9' stroke='%230f3d2e' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="styles/company-style.css?v=7" />
+</head>
+<body>
+  <div id="company-navbar"></div>
+
+  <main id="main-content">
+    <!-- 1. Hero -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-top">
+          <div>
+            <div class="hero-tag">
+              <span class="pulse-dot" aria-hidden="true"></span>
+              <span data-kn="ಪೈಲಟ್ ವಿನ್ಯಾಸ • AWD ಭತ್ತದ ನೀರಿನ ಸೆನ್ಸಾರ್">Pilot Design &bull; AWD Paddy Water Sensor</span>
+            </div>
+            <h1 data-kn="ಭತ್ತದ ಗದ್ದೆಗೆ ಲೋರಾ ನೀರಿನ (AWD) ಸೆನ್ಸಾರ್.">LoRa <em>Paddy Water Sensor</em> for Smart Irrigation.</h1>
+          </div>
+          <div class="hero-right">
+            <p data-kn="ಮೊಬೈಲ್ ಸಿಗ್ನಲ್ ಕಡಿಮೆ ಇರುವ ಗದ್ದೆಗಳಲ್ಲೂ ನಿಂತ ನೀರಿನ ಮಟ್ಟ ಮತ್ತು ಮಣ್ಣಿನ ತೇವಾಂಶ ಅಳೆಯುವ ಸೋಲಾರ್ ಲೋರಾ ಸೆನ್ಸಾರ್ ಪೈಲಟ್ ವಿನ್ಯಾಸ. ಪರ್ಯಾಯ ಒದ್ದೆ-ಒಣ (AWD) ನೀರಾವರಿಗಾಗಿ.">
+              A low-power, solar-assisted LoRa field node designed to measure standing paddy water level and soil moisture — built for Alternate Wetting and Drying (AWD) irrigation even where mobile signal is weak.
+            </p>
+            <div class="hero-cta-row">
+              <a class="btn-lime" href="contact.html?service=LoRa+Paddy+Water+Sensor" data-kn="ಪೈಲಟ್ ರೈತರಾಗಿ ಸೇರಿ">Join as Pilot Farmer &rarr;</a>
+              <a class="btn-pill-ghost" href="#how-it-works" data-kn="ಕೆಲಸ ಮಾಡುವ ವಿಧಾನ">How It Works</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <img src="assets/smart-field.jpg" alt="Wireless soil moisture and water level sensor beside green crop rows" width="1280" height="720" />
+          <div class="hero-scrim" aria-hidden="true"></div>
+          <div class="hero-float-bottom">
+            <div class="hero-metrics-bar">
+              <div><div class="hm-val">AWD</div><div class="hm-lbl" data-kn="ಪರ್ಯಾಯ ಒದ್ದೆ-ಒಣ ವಿಧಾನ">Water-Level Method</div></div>
+              <div><div class="hm-val">LoRa</div><div class="hm-lbl" data-kn="ಕಡಿಮೆ ಸಿಗ್ನಲ್ ಪ್ರದೇಶಕ್ಕೂ">865&ndash;868 MHz Link</div></div>
+              <div><div class="hm-val" data-kn="ಪೈಲಟ್">Pilot</div><div class="hm-lbl" data-kn="ಪೈಲಟ್ ವಿನ್ಯಾಸ ಹಂತ">Pilot Design Stage</div></div>
+            </div>
+            <a class="featured-spotlight" href="contact.html?service=LoRa+Paddy+Water+Sensor">
+              <div style="width: 44px; height: 44px; border-radius: 12px; background: var(--emerald-100); display: grid; place-items: center; font-size: 1.4rem; flex-shrink: 0;" aria-hidden="true">📡</div>
+              <div>
+                <div style="font-size: 0.76rem; font-weight: 700; color: var(--leaf-dark); text-transform: uppercase;" data-kn="ಪೈಲಟ್ ಕಾರ್ಯಕ್ರಮ">Pilot Design</div>
+                <div style="font-size: 0.96rem; font-weight: 800; color: var(--forest);" data-kn="ಪೈಲಟ್ ರೈತರಾಗಿ ಸೇರಿ">Join as Pilot Farmer &rarr;</div>
+              </div>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Highlight strip -->
+    <div class="dairy-ticker" data-kn="ಗದ್ದೆಯ ನೀರಿನ ಮಟ್ಟ • ಮಣ್ಣಿನ ತೇವಾಂಶ • AWD ನೀರಾವರಿ ಬೆಂಬಲ • ಪೈಲಟ್ ವಿನ್ಯಾಸ ಹಂತದಲ್ಲಿದೆ">
+      Field Water Level &bull; Soil Moisture &bull; AWD Irrigation Support &bull; Status: Pilot Design
+    </div>
+
+    <!-- 2. Focus cards with pictures -->
+    <section class="section" id="focus">
+      <div class="container">
+        <div class="section-header-block">
+          <span class="section-eyebrow" data-kn="ಇದು ಏನು ಅಳೆಯುತ್ತದೆ">What It Measures</span>
+          <h2 class="section-heading" data-kn="ಗದ್ದೆಯ ನೀರು ಮತ್ತು ಮಣ್ಣಿನ ತೇವಾಂಶಕ್ಕೆ ಸರಳ ಕಣ್ಗಾವಲು">Clear Readings From Inside Your Field</h2>
+          <p data-kn="ಗದ್ದೆಯಲ್ಲಿ ನಿಂತಿರುವ ನೀರಿನ ಎತ್ತರ ಮತ್ತು ಮಣ್ಣಿನ ತೇವಾಂಶವನ್ನು ತಿಳಿಯುವುದರಿಂದ ಪಂಪ್ ಯಾವಾಗ ಬೇಕೋ ಆಗ ಮಾತ್ರ ಓಡಿಸಲು ಸಹಾಯವಾಗುತ್ತದೆ.">
+            Knowing when standing water drains down and how moist the soil remains helps farmers irrigate on actual field need instead of guesswork.
+          </p>
+        </div>
+
+        <div class="grid-3">
+          <article class="card-white">
+            <img class="card-media-img" src="assets/smart-field.jpg" alt="Sensor probe reading paddy field water level" width="640" height="400" loading="lazy" />
+            <h3 data-kn="ಗದ್ದೆಯ ನೀರಿನ ಮಟ್ಟ">Field Water Level</h3>
+            <p data-kn="ಪರ್ಫೊರೇಟೆಡ್ ಟ್ಯೂಬ್‌ನಲ್ಲಿ ನೀರು ಮಣ್ಣಿನ ಮೇಲ್ಮೈಗಿಂತ ಮೇಲೆ ಅಥವಾ ಕೆಳಗೆ ಎಷ್ಟು ಇದೆ ಎಂಬುದನ್ನು ಅಳೆಯುತ್ತದೆ.">
+              Tracks water level above and just below the paddy soil surface inside a perforated field pipe.
+            </p>
+          </article>
+
+          <article class="card-white">
+            <img class="card-media-img" src="assets/crop-soil.jpg" alt="Healthy young crop plants in moist soil" width="640" height="400" loading="lazy" />
+            <h3 data-kn="ಮಣ್ಣಿನ ತೇವಾಂಶ">Soil Moisture</h3>
+            <p data-kn="ನೀರು ಬತ್ತಿದ ನಂತರವೂ ಬೇರುಗಳ ಬಳಿ ತೇವಾಂಶ ಎಷ್ಟು ಉಳಿದಿದೆ ಎಂದು ತಿಳಿದು ಬೆಳೆ ಒಣಗುವುದನ್ನು ತಡೆಯಲು ನೆರವು.">
+              Checks moisture in the root zone after surface water drains, helping farmers avoid stressing young rice plants.
+            </p>
+          </article>
+
+          <article class="card-white">
+            <img class="card-media-img" src="assets/smart-meter.jpg" alt="Field gateway and pump metering hardware" width="640" height="400" loading="lazy" />
+            <h3 data-kn="ಕಡಿಮೆ ವಿದ್ಯುತ್ ಲೋರಾ ಲಿಂಕ್">Low-Power LoRa Link</h3>
+            <p data-kn="ಹಳ್ಳಿಗಳಲ್ಲಿ ಮೊಬೈಲ್ ನೆಟ್‌ವರ್ಕ್ ಕಡಿಮೆ ಇದ್ದರೂ ಸಬ್-GHz ಲೋರಾ ರೇಡಿಯೋ ಮೂಲಕ ಗೇಟ್‌ವೇಗೆ ಮಾಹಿತಿ ಕಳುಹಿಸುತ್ತದೆ.">
+              Uses Sub-GHz LoRa radio so sensors in low-signal fields can report readings to a single farm gateway.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Why AWD saves water + How it works (4 steps) -->
+    <section class="section" id="how-it-works" style="padding-top: 8px;">
+      <div class="container">
+        <div class="atlas-header">
+          <div>
+            <span class="status-chip is-pilot" data-kn="ಸ್ಥಿತಿ: ಪೈಲಟ್ ವಿನ್ಯಾಸ">Status: Pilot design</span>
+            <h2 class="section-heading" style="margin-top: 8px;" data-kn="AWD ವಿಧಾನ ನೀರನ್ನು ಏಕೆ ಉಳಿಸುತ್ತದೆ">Why AWD Helps Save Water</h2>
+            <p class="section-lead" data-kn="ಪರ್ಯಾಯ ಒದ್ದೆ-ಒಣ (AWD) ನೀರಾವರಿಯಲ್ಲಿ ಗದ್ದೆಯಲ್ಲಿ ಯಾವಾಗಲೂ ಆಳವಾಗಿ ನೀರು ನಿಲ್ಲಿಸುವ ಬದಲು, ನೀರು ಮಣ್ಣಿನ ಮಟ್ಟದಿಂದ ಸ್ವಲ್ಪ ಕೆಳಗೆ ಹೋದ ಮೇಲೆ ಮತ್ತೆ ಹಾಯಿಸಲಾಗುತ್ತದೆ. ನಿಜವಾದ ನೀರಿನ ಉಳಿತಾಯ ಮಣ್ಣು, ಮಳೆ ಮತ್ತು ಸ್ಥಳೀಯ ಬೆಳೆ ಪದ್ಧತಿಯನ್ನು ಅವಲಂಬಿಸಿರುತ್ತದೆ.">
+              In Alternate Wetting and Drying (AWD), farmers let standing water drop safely before re-flooding instead of keeping the paddy constantly flooded. This generally reduces wasted irrigation water and pumping hours — though actual water savings vary by soil type, rainfall, and local farming practice.
+            </p>
+          </div>
+          <a class="btn-forest" href="contact.html?service=LoRa+Paddy+Water+Sensor" data-kn="ಪೈಲಟ್‌ಗಾಗಿ ಸೇರಿ">Join Pilot &rarr;</a>
+        </div>
+
+        <div class="grid-3" style="margin-bottom: 42px;">
+          <article class="card-white module-card-stack">
+            <div>
+              <div class="icon-box" aria-hidden="true">📏</div>
+              <span class="status-chip is-pilot" data-kn="ಪೈಲಟ್ ಮಾಪನ">Pilot Spec</span>
+              <h3 data-kn="ನೀರಿನ ಮಟ್ಟದ ಸೆನ್ಸಾರ್ ನೋಡ್">Water-Level Field Node</h3>
+              <p data-kn="ಮಣ್ಣಿನ ಮೇಲ್ಮೈಗಿಂತ ಮೇಲೆ ಮತ್ತು ಕೆಳಗೆ ನೀರಿನ ಮಟ್ಟವನ್ನು ಪರಿಶೀಲಿಸಲು ಸರಳ ಅಲ್ಟ್ರಾಸಾನಿಕ್ / ಪ್ರೋಬ್ ವಿನ್ಯಾಸ.">
+                Simple ultrasonic or probe concept housed in a weatherproof cap to read water height inside a field tube.
+              </p>
+            </div>
+            <div class="module-card-foot">
+              <span class="module-sample-tag" data-kn="ಪೈಲಟ್ ವಿನ್ಯಾಸ">Pilot design</span>
+              <span style="font-size: 0.85rem; color: var(--ink-muted);" data-kn="ಸೋಲಾರ್ ಸಹಾಯಕ">Solar-assisted</span>
+            </div>
+          </article>
+
+          <article class="card-white module-card-stack">
+            <div>
+              <div class="icon-box" style="background: var(--areca-soft);" aria-hidden="true">🌱</div>
+              <span class="status-chip is-pilot" data-kn="ಪೈಲಟ್ ಮಾಪನ">Pilot Spec</span>
+              <h3 data-kn="ಮಣ್ಣಿನ ತೇವಾಂಶ ಪರಿಶೀಲನೆ">Root-Zone Moisture Check</h3>
+              <p data-kn="ಮೇಲ್ಮೈ ನೀರು ಕಡಿಮೆಯಾದಾಗ ಕೆಳಮಣ್ಣಿನಲ್ಲಿರುವ ತೇವಾಂಶವನ್ನು ಗಮನಿಸಲು ಕೆಪ್ಯಾಸಿಟಿವ್ ಪ್ರೋಬ್ ಬೆಂಬಲ.">
+                Optional capacitive soil sensor checks moisture below the crust so crops are watered on time during dry spells.
+              </p>
+            </div>
+            <div class="module-card-foot">
+              <span class="module-sample-tag" data-kn="ಪೈಲಟ್ ವಿನ್ಯಾಸ">Pilot design</span>
+              <span style="font-size: 0.85rem; color: var(--ink-muted);" data-kn="ತುಕ್ಕು ನಿರೋಧಕ">Corrosion-resistant</span>
+            </div>
+          </article>
+
+          <article class="card-white module-card-stack">
+            <div>
+              <div class="icon-box" style="background: var(--soil-soft);" aria-hidden="true">🌾</div>
+              <span class="status-chip is-concept" data-kn="KVK ಮಾರ್ಗದರ್ಶನ">Important Note</span>
+              <h3 data-kn="ನಿಮ್ಮ KVK ಸಲಹೆ ಪಾಲಿಸಿ">Follow Local AWD Timing</h3>
+              <p data-kn="ಹೂಬಿಡುವ ಸಮಯದಲ್ಲಿ ಭತ್ತದ ಗದ್ದೆಯಲ್ಲಿ ತೇವಾಂಶ ಕಾಪಾಡುವುದು ಮುಖ್ಯ. ನಿಮ್ಮ ಜಿಲ್ಲೆಯ KVK ಸಲಹೆಯಂತೆ ನೀರು ಹಾಯಿಸಿ.">
+                During flowering stages, paddy needs steady moisture. Always match AWD intervals to your soil and local KVK guidance.
+              </p>
+            </div>
+            <div class="module-card-foot">
+              <span class="module-sample-tag" data-kn="ಸುರಕ್ಷಿತ ಪದ್ಧತಿ">Safe practice</span>
+              <a class="card-link" href="contact.html?service=LoRa+Paddy+Water+Sensor" data-kn="ಪೈಲಟ್ ಸೇರಿ">Join pilot &rarr;</a>
+            </div>
+          </article>
+        </div>
+
+        <div class="section-header-block">
+          <span class="section-eyebrow" data-kn="ಕೆಲಸ ಮಾಡುವ ವಿಧಾನ">How It Works</span>
+          <h2 class="section-heading" data-kn="ಸೆನ್ಸಾರ್ &rarr; ಲೋರಾ &rarr; ಗೇಟ್‌ವೇ &rarr; ಫೋನ್">Sensor &rarr; LoRa &rarr; Gateway &rarr; Phone</h2>
+        </div>
+
+        <div class="steps-grid">
+          <article class="step-card">
+            <div class="step-head">
+              <span class="step-num" aria-hidden="true">1</span>
+              <span class="module-sample-tag" data-kn="ಹಂತ 1">Step 1</span>
+            </div>
+            <h3 data-kn="ಸೆನ್ಸಾರ್ (Sensor)">Sensor</h3>
+            <p data-kn="ಗದ್ದೆಯಲ್ಲಿ ನಿಂತ ನೀರಿನ ಮಟ್ಟ ಮತ್ತು ಮಣ್ಣಿನ ತೇವಾಂಶವನ್ನು ನಿಯಮಿತವಾಗಿ ಅಳೆಯುತ್ತದೆ.">
+              Reads paddy standing water level and soil moisture directly inside the field plot.
+            </p>
+          </article>
+
+          <article class="step-card">
+            <div class="step-head">
+              <span class="step-num" aria-hidden="true">2</span>
+              <span class="module-sample-tag" data-kn="ಹಂತ 2">Step 2</span>
+            </div>
+            <h3 data-kn="ಲೋರಾ (LoRa)">LoRa Radio</h3>
+            <p data-kn="ಕಡಿಮೆ ವಿದ್ಯುತ್ ಬಳಸಿ 865–868 MHz ರೇಡಿಯೋ ಮೂಲಕ ಮಾಹಿತಿಯನ್ನು ಕಳುಹಿಸುತ್ತದೆ.">
+              Transmits small low-power packets over Sub-GHz LoRa radio without needing SIM cards on every plot.
+            </p>
+          </article>
+
+          <article class="step-card">
+            <div class="step-head">
+              <span class="step-num" aria-hidden="true">3</span>
+              <span class="module-sample-tag" data-kn="ಹಂತ 3">Step 3</span>
+            </div>
+            <h3 data-kn="ಗೇಟ್‌ವೇ (Gateway)">Gateway</h3>
+            <p data-kn="ಮನೆ ಅಥವಾ ಪಂಪ್ ಶೆಡ್‌ನಲ್ಲಿರುವ ಒಂದೇ ಗೇಟ್‌ವೇ ಸುತ್ತಲಿನ ಹೊಲಗಳ ಡೇಟಾ ಸಂಗ್ರಹಿಸುತ್ತದೆ.">
+              One gateway at the farmhouse or pump shed collects data from multiple nearby sensors.
+            </p>
+          </article>
+
+          <article class="step-card">
+            <div class="step-head">
+              <span class="step-num" aria-hidden="true">4</span>
+              <span class="module-sample-tag" data-kn="ಹಂತ 4">Step 4</span>
+            </div>
+            <h3 data-kn="ಫೋನ್ (Phone)">Phone</h3>
+            <p data-kn="ಕನ್ನಡ ಮತ್ತು ಇಂಗ್ಲಿಷ್‌ನಲ್ಲಿ ನೀರಿನ ಮಟ್ಟದ ಸ್ಥಿತಿಯನ್ನು ಸರಳವಾಗಿ ತೋರಿಸುತ್ತದೆ.">
+              Shows plain wet/dry status and simple irrigation reminders on your phone in Kannada or English.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. How it helps farmers -->
+    <section class="section" id="benefits" style="padding-top: 8px;">
+      <div class="container">
+        <div class="section-header-block">
+          <span class="section-eyebrow" data-kn="ರೈತರಿಗೆ ಲಾಭ">How It Helps Farmers</span>
+          <h2 class="section-heading" data-kn="ದೈನಂದಿನ ಕೆಲಸದಲ್ಲಿ ಸರಳ ನೆರವು">Practical Benefits in Plain Words</h2>
+        </div>
+
+        <div class="grid-3">
+          <article class="benefit-card">
+            <div class="icon-box" aria-hidden="true">💧</div>
+            <h3 data-kn="ಅಗತ್ಯವಿಲ್ಲದ ನೀರು ಹಾಯಿಸುವುದನ್ನು ತಪ್ಪಿಸಿ">Avoid unnecessary pumping</h3>
+            <p data-kn="ಗದ್ದೆಯಲ್ಲಿ ನೀರು ಇನ್ನೂ ಇದ್ದಾಗ ಪಂಪ್ ಆನ್ ಮಾಡುವುದನ್ನು ತಪ್ಪಿಸಿ ನೀರು ಮತ್ತು ವಿದ್ಯುತ್ ಉಳಿಸಲು ನೆರವಾಗುತ್ತದೆ.">
+              Checking actual field water height helps avoid running pumps when the soil is still sufficiently moist.
+            </p>
+          </article>
+
+          <article class="benefit-card">
+            <div class="icon-box" style="background: var(--areca-soft);" aria-hidden="true">🚶</div>
+            <h3 data-kn="ಗದ್ದೆ ಸುತ್ತಾಡುವ ಶ್ರಮ ಕಡಿಮೆ">Fewer extra field walks</h3>
+            <p data-kn="ದೂರದ ಗದ್ದೆಗೆ ಪದೇಪದೇ ನೀರು ನೋಡಲು ಹೋಗುವ ಬದಲು ಫೋನ್‌ನಲ್ಲಿ ಮೂಲ ಸ್ಥಿತಿ ತಿಳಿಯಬಹುದು.">
+              Cuts repeated trips to distant plots just to peek at standing water during busy farm weeks.
+            </p>
+          </article>
+
+          <article class="benefit-card">
+            <div class="icon-box" style="background: var(--soil-soft);" aria-hidden="true">🔍</div>
+            <h3 data-kn="ಬೆಳೆ ಒಣಗುವ ಮುನ್ನ ಎಚ್ಚರಿಕೆ">Catch dry spells early</h3>
+            <p data-kn="ಮೇಲ್ಮೈ ನೀರು ಬೇಗ ಇಳಿದು ಮಣ್ಣು ಒಣಗಲು ಆರಂಭವಾದಾಗ ಮುಂಚಿತವಾಗಿ ಗಮನಿಸಲು ಸಹಾಯ.">
+              Helps farmers spot fast-draining plots early so young paddy is not left stressed during hot weather.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Pilot banner -->
+    <section class="section" style="padding-top: 8px;">
+      <div class="container">
+        <div class="pilot-cta-card">
+          <div>
+            <h2 data-kn="ಪೈಲಟ್ ರೈತರಾಗಿ ಸೇರಿಕೊಳ್ಳಿ">Join as a Pilot Farmer</h2>
+            <p data-kn="ಈ ಸೆನ್ಸಾರ್ ಸದ್ಯಕ್ಕೆ ಪೈಲಟ್ ವಿನ್ಯಾಸ ಹಂತದಲ್ಲಿದೆ. ನಿಮ್ಮ ಭತ್ತದ ಗದ್ದೆಯಲ್ಲಿ ಪರೀಕ್ಷಿಸಿ ಪ್ರಾಮಾಣಿಕ ಸಲಹೆ ನೀಡಲು ಆಸಕ್ತಿ ಇದ್ದರೆ ನಮ್ಮನ್ನು ಸಂಪರ್ಕಿಸಿ.">
+              Status: <strong>Pilot design</strong>. If you grow paddy and want to test an early LoRa AWD water sensor on your field and share honest feedback, let us know.
+            </p>
+          </div>
+          <div class="pilot-cta-actions">
+            <a class="btn-primary" href="contact.html?service=LoRa+Paddy+Water+Sensor" data-kn="ಪೈಲಟ್ ರೈತರಾಗಿ ಸೇರಿ">Join as pilot farmer &rarr;</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Other solutions -->
+    <div id="other-solutions"></div>
+  </main>
+
+  <div id="company-footer"></div>
+  <script src="scripts/company-ui.js?v=9"></script>
+  <script>
+    window.CompanyUI.mountNavbar("lora");
+    window.CompanyUI.mountOtherSolutions("lora");
+    window.CompanyUI.mountFooter();
+  </script>
+</body>
+</html>

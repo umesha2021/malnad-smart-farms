@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Malnad Smart Farms App — Crop Land Registration</title>
-  <link rel="stylesheet" href="../styles/agri-style.css?v=10" />
+  <link rel="stylesheet" href="../styles/agri-style.css?v=11" />
   <style>
     .reg-layout {
       display: grid;
@@ -302,12 +302,13 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="../scripts/agri-data.js?v=13"></script>
+  <script src="../scripts/agri-data.js?v=14"></script>
   <script>
     const cropParam = window.AgriHelpers.getQueryParam("crop") || "all";
     window.AgriHelpers.initShell("land_registry");
 
-    const allEntries = window.AgriHelpers.getAllCropEntries();
+    const activeMod = window.AgriModules.getActiveModule();
+    const scopedCats = window.AgriModules.getScopedCategories(activeMod.id);
     const cropSelect = document.getElementById("main-crop");
     const landTypeSelect = document.getElementById("land-type");
     const varietyInput = document.getElementById("variety");
@@ -319,8 +320,8 @@
       landTypeSelect.appendChild(opt);
     });
 
-    // Group options by Category -> Sub-Category
-    window.AGRI_CATEGORIES.forEach((cat) => {
+    // Group options by Category -> Sub-Category (scoped to current module)
+    (scopedCats.length ? scopedCats : window.AGRI_CATEGORIES).forEach((cat) => {
       cat.subCategories.forEach((sc) => {
         const grp = document.createElement("optgroup");
         grp.label = `${cat.name} › ${sc.name}`;

@@ -9,7 +9,7 @@
   <meta property="og:description" content="Practical agricultural software and prototype hardware systems for farmers across India and beyond." />
   <meta property="og:type" content="website" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f3d2e'/%3E%3Cpath d='M9 24c1-9 6-14 14-16-1 8-6 14-14 16z' fill='%23e0a526'/%3E%3Cpath d='M9 24l9-9' stroke='%230f3d2e' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E" />
-  <link rel="stylesheet" href="styles/company-style.css?v=5" />
+  <link rel="stylesheet" href="styles/company-style.css?v=7" />
 </head>
 <body>
   <div id="company-navbar"></div>
@@ -42,8 +42,8 @@
           <div class="hero-float-bottom">
             <div class="hero-metrics-bar">
               <div>
-                <div class="hm-val">5</div>
-                <div class="hm-lbl" data-kn="ಕೃಷಿ ಮಾಡ್ಯೂಲ್‌ಗಳು">Farm Modules</div>
+                <div class="hm-val">8</div>
+                <div class="hm-lbl" data-kn="ಕೃಷಿ ಮಾಡ್ಯೂಲ್ ಪುಟಗಳು">Farm Module Pages</div>
               </div>
               <div>
                 <div class="hm-val" id="svc-crops-num">81+</div>
@@ -77,71 +77,93 @@
         </div>
 
         <div class="grid-3">
-          <article class="card-white" style="display: flex; flex-direction: column; justify-content: space-between; gap: 14px;">
+          <a class="card-white service-card-clickable" href="smart-farming-app.html">
+            <div>
+              <img class="card-media-img" src="assets/farm-rows.jpg" alt="Green crop rows managed with bilingual crop guides" width="640" height="400" loading="lazy" />
+              <h3 data-kn="01. ಸ್ಮಾರ್ಟ್ ಫಾರ್ಮಿಂಗ್ ಆ್ಯಪ್">01. Smart Farming App</h3>
+              <p data-kn="81+ ಕನ್ನಡ/ಇಂಗ್ಲಿಷ್ ಬೆಳೆ ಮಾರ್ಗದರ್ಶಿಗಳು, 10 ವಿಭಾಗಗಳು, ಜಮೀನು ದಾಖಲೆ, ಮಿಶ್ರ ಬೆಳೆ, ಜೇನು ಮತ್ತು ಅಡಿಕೆ ಯೋಜಕಗಳು.">
+                81+ bilingual crop guides across 10 categories, land registry, intercrop, honey, and areca planners.
+              </p>
+            </div>
+            <span class="card-link" data-kn="ಮಾಡ್ಯೂಲ್ ಪುಟ ತೆರೆಯಿರಿ">Open Smart Farming App &rarr;</span>
+          </a>
+
+          <a class="card-white service-card-clickable" href="lora-water-sensor.html">
+            <div>
+              <img class="card-media-img" src="assets/smart-field.jpg" alt="Wireless soil moisture and water level sensor in paddy field" width="640" height="400" loading="lazy" />
+              <h3 data-kn="02. ಲೋರಾ ಭತ್ತದ ನೀರಿನ ಸೆನ್ಸಾರ್">02. LoRa Paddy Water Sensor</h3>
+              <p data-kn="AWD ನೀರಾವರಿಗಾಗಿ ಗದ್ದೆಯ ನೀರಿನ ಮಟ್ಟ ಮತ್ತು ಮಣ್ಣಿನ ತೇವಾಂಶ ಅಳೆಯುವ ಪೈಲಟ್ ವಿನ್ಯಾಸ.">
+                Low-power LoRa AWD field water-level and soil-moisture sensor design (pilot stage).
+              </p>
+            </div>
+            <span class="card-link" data-kn="ಸೆನ್ಸಾರ್ ಪುಟ ತೆರೆಯಿರಿ">Explore LoRa Sensor &rarr;</span>
+          </a>
+
+          <a class="card-white service-card-clickable" href="rice-transplanter.html">
+            <div>
+              <img class="card-media-img" src="assets/agri-robotics.jpg" alt="Autonomous rice transplanter prototype concept" width="640" height="400" loading="lazy" />
+              <h3 data-kn="03. TVSD ಭತ್ತ ನಾಟಿ ಯಂತ್ರ">03. TVSD Rice Transplanter</h3>
+              <p data-kn="4-ಸಾಲಿನ, 25 cm ಅಂತರದ ಸ್ವಯಂಚಾಲಿತ ಭತ್ತ ನಾಟಿ ಯಂತ್ರ. ಬರುತ್ತಿದೆ: 2 ಸೆಪ್ಟೆಂಬರ್ 2027 (ವೇಗ: ಸಿಮ್ಯುಲೇಶನ್).">
+                4-row, 25 cm autonomous paddy transplanter coming 2 September 2027 (simulation figures labelled).
+              </p>
+            </div>
+            <span class="card-link" data-kn="TVSD ಪುಟ ತೆರೆಯಿರಿ">Explore Transplanter &rarr;</span>
+          </a>
+
+          <a class="card-white service-card-clickable" href="smart-meter.html">
+            <div>
+              <img class="card-media-img" src="assets/smart-meter.jpg" alt="Smart energy and water flow meter for farm pumps" width="640" height="400" loading="lazy" />
+              <h3 data-kn="04. ಪಂಪ್‌ಗಳಿಗಾಗಿ ಸ್ಮಾರ್ಟ್ ಮೀಟರ್">04. Smart Meter for Pumps</h3>
+              <p data-kn="ಬೋರ್‌ವೆಲ್ ಮತ್ತು ಸೋಲಾರ್ ಪಂಪ್ ಗಂಟೆಗಳು, kWh, ವೋಲ್ಟೇಜ್ ದೋಷ, ಹರಿವು ಮತ್ತು ಡ್ರೈ-ರನ್ ಎಚ್ಚರಿಕೆ.">
+                Pump run hours, energy kWh, voltage faults, water flow checks, and dry-run alert logging.
+              </p>
+            </div>
+            <span class="card-link" data-kn="ಸ್ಮಾರ್ಟ್ ಮೀಟರ್ ನೋಡಿ">Explore Smart Meter &rarr;</span>
+          </a>
+
+          <a class="card-white service-card-clickable" href="dairy-farm.html">
             <div>
               <img class="card-media-img" src="assets/dairy-farm.jpg" alt="Dairy cows on green pasture" width="640" height="400" loading="lazy" />
-              <h3 data-kn="01. ಡೈರಿ ಫಾರ್ಮ್ ಮತ್ತು A2 ಹಾಲು">01. Dairy Farm &amp; A2 Herd</h3>
+              <h3 data-kn="05. ಡೈರಿ ಫಾರ್ಮ್ ಮತ್ತು A2 ಹಾಲು">05. Dairy Farm &amp; A2 Herd</h3>
               <p data-kn="ಮಲೆನಾಡು ಗಿಡ್ಡ, ಗಿರ್, HF ಕ್ರಾಸ್ ಮತ್ತು ಮುರ್ರಾ ಎಮ್ಮೆ ಹಾಲಿನ ದಾಖಲೆ, ಕೊಬ್ಬು/SNF ಮತ್ತು CO-4 ಮೇವಿನ ಯೋಜನೆ.">
                 Herd records for Malnad Gidda, Gir, HF Cross &amp; Murrah Buffalo, Fat/SNF logging, and CO-4 fodder planning.
               </p>
             </div>
-            <a class="card-link" href="dairy-farm.html" data-kn="ಡೈರಿ ವಿವರ ನೋಡಿ">Explore Dairy &rarr;</a>
-          </article>
+            <span class="card-link" data-kn="ಡೈರಿ ವಿವರ ನೋಡಿ">Explore Dairy &rarr;</span>
+          </a>
 
-          <article class="card-white" style="display: flex; flex-direction: column; justify-content: space-between; gap: 14px;">
-            <div>
-              <img class="card-media-img" src="assets/polyhouse-farm.jpg" alt="UV polyhouse growing vegetables" width="640" height="400" loading="lazy" />
-              <h3 data-kn="02. ಪಾಲಿಹೌಸ್ ಕೃಷಿ">02. Polyhouse Cultivation</h3>
-              <p data-kn="ಕ್ಯಾಪ್ಸಿಕಂ, ಸೌತೆಕಾಯಿ, ಜರ್ಬೆರಾ ಮತ್ತು ಚೆರ್ರಿ ಟೊಮೆಟೊ ಪಾಲಿಹೌಸ್ ತಾಪಮಾನ ಮತ್ತು ತೇವಾಂಶ ಯೋಜನೆ.">
-                Climate planning guides for 200-micron UV polyhouses growing capsicum, cucumber, gerbera &amp; cherry tomato.
-              </p>
-            </div>
-            <a class="card-link" href="vertical-farm.html" data-kn="ಪಾಲಿಹೌಸ್ ವಿವರ ನೋಡಿ">Explore Polyhouse &rarr;</a>
-          </article>
-
-          <article class="card-white" style="display: flex; flex-direction: column; justify-content: space-between; gap: 14px;">
+          <a class="card-white service-card-clickable" href="vertical-farm.html">
             <div>
               <img class="card-media-img" src="assets/vertical-hydroponics.jpg" alt="Indoor multi-tier NFT hydroponic racks" width="640" height="400" loading="lazy" />
-              <h3 data-kn="03. ವರ್ಟಿಕಲ್ ಫಾರ್ಮಿಂಗ್ ಮತ್ತು ಹೈಡ್ರೋಪೋನಿಕ್ಸ್">03. Vertical &amp; Hydroponics</h3>
-              <p data-kn="ಸೊಪ್ಪು, ಬೇಸಿಲ್, ಮೈಕ್ರೋಗ್ರೀನ್ ಮತ್ತು ಹೈಡ್ರೋಪೋನಿಕ್ ಮೇವಿನ EC, PPM ಮತ್ತು pH ಲೆಕ್ಕಾಚಾರ.">
+              <h3 data-kn="06. ವರ್ಟಿಕಲ್ ಫಾರ್ಮಿಂಗ್ ಮತ್ತು ಹೈಡ್ರೋಪೋನಿಕ್ಸ್">06. Vertical &amp; Hydroponics</h3>
+              <p data-kn="ಸೊಪ್ಪು, ಬೇಸಿಲ್, ಪಾಲಕ್, ಮೈಕ್ರೋಗ್ರೀನ್ ಮತ್ತು ಸ್ಟ್ರಾಬೆರಿ ಬೆಳೆಗಳಿಗೆ EC, PPM ಮತ್ತು pH ಮಾರ್ಗದರ್ಶನ.">
                 Multi-tier NFT rack planning and nutrient calculators covering EC, PPM, pH, and water temperature checks.
               </p>
             </div>
-            <a class="card-link" href="vertical-farm.html" data-kn="ವರ್ಟಿಕಲ್ ವಿವರ ನೋಡಿ">Explore Vertical Farm &rarr;</a>
-          </article>
+            <span class="card-link" data-kn="ವರ್ಟಿಕಲ್ ವಿವರ ನೋಡಿ">Explore Vertical Farm &rarr;</span>
+          </a>
 
-          <article class="card-white" style="display: flex; flex-direction: column; justify-content: space-between; gap: 14px;">
+          <a class="card-white service-card-clickable" href="polyhouse.html">
             <div>
-              <img class="card-media-img" src="assets/smart-field.jpg" alt="Wireless soil moisture sensor in crop field" width="640" height="400" loading="lazy" />
-              <h3 data-kn="04. ಲೋರಾ ನೀರಿನ ಸೆನ್ಸಾರ್ ಮತ್ತು ಮಾನಿಟರಿಂಗ್">04. LoRa Sensors &amp; Pump AMI</h3>
-              <p data-kn="ಭತ್ತದ ಗದ್ದೆಯ ನೀರಿನ ಮಟ್ಟ, ಮಣ್ಣಿನ ತೇವಾಂಶ ಮತ್ತು ಬೋರ್‌ವೆಲ್ ಪಂಪ್ ಡ್ರೈ-ರನ್ ಎಚ್ಚರಿಕೆ.">
-                Solar ESP32 &amp; LoRa sensor concepts for paddy water level, soil moisture, and pump energy/flow alerts.
+              <img class="card-media-img" src="assets/polyhouse-farm.jpg" alt="UV polyhouse growing capsicum, tomato, and flowers" width="640" height="400" loading="lazy" />
+              <h3 data-kn="07. ಪಾಲಿಹೌಸ್ ಮತ್ತು ಸಂರಕ್ಷಿತ ಕೃಷಿ">07. Polyhouse Farming</h3>
+              <p data-kn="ಕ್ಯಾಪ್ಸಿಕಂ, ಟೊಮೆಟೊ, ಜರ್ಬೆರಾ ಮತ್ತು ಗುಲಾಬಿ ಬೆಳೆಗಳಿಗಾಗಿ ವಾತಾವರಣ ನಿಯಂತ್ರಣ (VPD) ಮತ್ತು ಹನಿ ನೀರಾವರಿ.">
+                UV polyhouse guides for capsicum, tomato, gerbera, and rose with climate control and drip irrigation.
               </p>
             </div>
-            <a class="card-link" href="smart-meter.html" data-kn="ಸ್ಮಾರ್ಟ್ ಮೀಟರ್ ನೋಡಿ">Explore Smart Meter &rarr;</a>
-          </article>
+            <span class="card-link" data-kn="ಪಾಲಿಹೌಸ್ ವಿವರ ನೋಡಿ">Explore Polyhouse &rarr;</span>
+          </a>
 
-          <article class="card-white" style="display: flex; flex-direction: column; justify-content: space-between; gap: 14px;">
+          <a class="card-white service-card-clickable" href="agri-drone.html">
             <div>
-              <img class="card-media-img" src="assets/agri-robotics.jpg" alt="Autonomous agricultural field robot prototype concept" width="640" height="400" loading="lazy" />
-              <h3 data-kn="05. ಭತ್ತ ನಾಟಿ ಯಂತ್ರ (TVSD) ಮತ್ತು ರೋಬೋಟಿಕ್ಸ್">05. Robotics &amp; TVSD Transplanter</h3>
-              <p data-kn="TVSD ಭತ್ತ ನಾಟಿ ಯಂತ್ರ ಬರುವ ದಿನಾಂಕ: 2 ಸೆಪ್ಟೆಂಬರ್ 2027. ವೇಗದ ಅಂಕಿಅಂಶಗಳು ಕಂಪ್ಯೂಟರ್ ಸಿಮ್ಯುಲೇಶನ್ ಮಾತ್ರ.">
-                TVSD Rice Transplanter (coming 2 September 2027) and rover concepts. Any speed numbers are computer simulation.
+              <img class="card-media-img" src="assets/agri-services.jpg" alt="Overhead farmland view for agri drone concept" width="640" height="400" loading="lazy" />
+              <h3 data-kn="08. ಕೃಷಿ ಡ್ರೋನ್ (ಪರಿಕಲ್ಪನೆ)">08. Agri Drone (Concept)</h3>
+              <p data-kn="DGCA ಡ್ರೋನ್ ನಿಯಮಗಳನ್ನು ಪಾಲಿಸುವ ಸಿಂಪಡಣೆ ಮತ್ತು ಬೆಳೆ ಸಮೀಕ್ಷೆ ಡ್ರೋನ್ ಪರಿಕಲ್ಪನೆ. ಸಾಮರ್ಥ್ಯ ಅಂಕಿಗಳಿಲ್ಲ.">
+                Spraying and crop-survey drones at concept stage following DGCA drone rules (no performance claims).
               </p>
             </div>
-            <a class="card-link" href="robotics-agri.html" data-kn="ರೋಬೋಟಿಕ್ಸ್ ನೋಡಿ">Explore Robotics &rarr;</a>
-          </article>
-
-          <article class="card-white" style="display: flex; flex-direction: column; justify-content: space-between; gap: 14px;">
-            <div>
-              <img class="card-media-img" src="assets/hero-farm.jpg" alt="Green plantation hills and farmland" width="640" height="400" loading="lazy" />
-              <h3 data-kn="06. ಬೆಳೆ ಮಾರ್ಗದರ್ಶಿಗಳು, ಜೇನು ಮತ್ತು ಜಮೀನು ದಾಖಲೆ">06. Crops, Honey &amp; Land Planner</h3>
-              <p data-kn="ಭತ್ತ, ಗೋಧಿ, ತರಕಾರಿಗಳು, ಅಡಿಕೆ ಮಿಶ್ರ ಬೆಳೆ ಯೋಜನೆ, ಜೇನುಪೆಟ್ಟಿಗೆ ಲೆಕ್ಕಾಚಾರ ಮತ್ತು ಕನ್ನಡ/ಇಂಗ್ಲಿಷ್ ಬೆಳೆ ಮಾರ್ಗದರ್ಶಿಗಳು.">
-                81+ bilingual crop guides, intercrop planning (including areca), beekeeping sizing, and farm plot registry in the demo app.
-              </p>
-            </div>
-            <a class="card-link" href="portals/login-farming.html" data-kn="ಫಾರ್ಮಿಂಗ್ ಆ್ಯಪ್ ತೆರೆಯಿರಿ">Open Farming Demo &rarr;</a>
-          </article>
+            <span class="card-link" data-kn="ಡ್ರೋನ್ ಪುಟ ತೆರೆಯಿರಿ">Explore Agri Drone &rarr;</span>
+          </a>
         </div>
       </div>
     </section>
@@ -218,7 +240,7 @@
   <div id="company-footer"></div>
 
   <script src="scripts/agri-data.js?v=10"></script>
-  <script src="scripts/company-ui.js?v=8"></script>
+  <script src="scripts/company-ui.js?v=9"></script>
   <script>
     window.CompanyUI.mountNavbar("services");
     window.CompanyUI.mountFooter();

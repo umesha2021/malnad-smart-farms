@@ -165,10 +165,23 @@ h1, h2, h3, .box-title, .panel-title, .brand {
 
 .cat-nav-item.active {
   background: rgba(224, 165, 38, 0.22);
-  border-left-color: #e0a526;
+  border-left-color: var(--module-accent, #e0a526);
   color: #ffffff;
   font-weight: 700;
-  box-shadow: inset 0 0 0 1px rgba(224, 165, 38, 0.38);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.22);
+}
+
+.sidebar-signout-item {
+  width: 100%;
+  font-family: inherit;
+  text-align: left;
+  margin-top: 4px;
+  color: rgba(255, 224, 214, 0.92);
+}
+
+.sidebar-signout-item:hover {
+  background: rgba(200, 62, 62, 0.28);
+  color: #ffffff;
 }
 
 .cat-nav-left {
@@ -2230,6 +2243,121 @@ body.agrix-app {
   background: rgba(224, 165, 38, 0.2);
   border-color: rgba(224, 165, 38, 0.58);
   color: #fff3cf;
+}
+
+/* Module scope badge, accent & cross-module switch bar (Task 6) */
+.module-active-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  color: var(--module-accent, var(--forest-900));
+  background: var(--module-accent-soft, var(--emerald-100));
+  border: 1px solid rgba(15, 61, 46, 0.14);
+  border-left: 4px solid var(--module-accent, var(--emerald-500));
+  padding: 4px 12px;
+  border-radius: 999px;
+  margin-bottom: 6px;
+  max-width: 100%;
+}
+
+.module-switch-bar {
+  width: 100%;
+  background: #ffffff;
+  border: 1.5px solid var(--module-accent, var(--soil-600));
+  border-left: 5px solid var(--module-accent, var(--soil-600));
+  color: var(--text-primary);
+  border-radius: 14px;
+  padding: 12px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  box-shadow: var(--shadow-sm);
+}
+
+.module-switch-bar.is-dark {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.34);
+  border-left-color: var(--harvest-400);
+  color: #ffffff;
+}
+
+.module-switch-text {
+  font-size: 0.94rem;
+  font-weight: 700;
+  line-height: 1.4;
+  flex: 1 1 220px;
+  min-width: 0;
+}
+
+.module-switch-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.module-switch-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 8px 16px;
+  border-radius: 12px;
+  background: var(--forest-900);
+  color: #ffffff;
+  font-size: 0.88rem;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.module-switch-btn:hover {
+  filter: brightness(1.08);
+}
+
+.module-switch-bar.is-dark .module-switch-btn {
+  background: var(--harvest-400);
+  color: var(--text-primary);
+}
+
+.module-stay-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 8px 12px;
+  border-radius: 12px;
+  border: 1.5px solid var(--border);
+  background: var(--bg-page);
+  color: var(--text-primary);
+  font-size: 0.86rem;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.module-switch-bar.is-dark .module-stay-link {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.28);
+  color: #ffffff;
+}
+
+body[data-module="dairy"] .breadcrumb a.crumb-link:first-child,
+body[data-module="smartmeter"] .breadcrumb a.crumb-link:first-child,
+body[data-module="vertical"] .breadcrumb a.crumb-link:first-child,
+body[data-module="robotics"] .breadcrumb a.crumb-link:first-child,
+body[data-module="farming"] .breadcrumb a.crumb-link:first-child {
+  color: var(--module-accent, var(--emerald-500));
+}
+
+body[data-module] .sidebar-lang-wrap .app-lang-btn.active {
+  background: var(--harvest-400);
+  color: var(--text-primary);
 }
 
 /* Global Search Across Crops, Animals & Machines */

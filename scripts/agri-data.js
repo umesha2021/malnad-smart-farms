@@ -1108,6 +1108,477 @@
     return cards;
   }
 
+  const FARMING_CAT_IDS = ["horticulture", "cereals", "pulses", "oilseeds", "commercial", "zaid_fodder"];
+  const CATEGORY_OWNER_MODULE = {
+    horticulture: "farming",
+    cereals: "farming",
+    pulses: "farming",
+    oilseeds: "farming",
+    commercial: "farming",
+    zaid_fodder: "farming",
+    protected_polyhouse: "vertical",
+    vertical_hydroponics: "vertical",
+    dairy_livestock: "dairy",
+    robotics_agri: "robotics"
+  };
+
+  const MSF_MODULES = {
+    dairy: {
+      id: "dairy",
+      name: "Dairy Farm App",
+      knName: "ಡೈರಿ ಫಾರ್ಮ್ ಆ್ಯಪ್",
+      shortName: "Dairy Farm",
+      knShortName: "ಡೈರಿ ಫಾರ್ಮ್",
+      icon: "🐄",
+      accent: "#b77b16",
+      accentSoft: "#fdf4e1",
+      homeHref: "app/dairy.html",
+      companyHref: "dairy-farm.html",
+      companyLinkEn: "Company Dairy Page",
+      companyLinkKn: "ಕಂಪನಿ ಡೈರಿ ಪುಟ",
+      portalHref: "portals/login-dairy.html",
+      categories: ["dairy_livestock"],
+      searchPlaceholder: "Search dairy breeds & fodder...",
+      searchPlaceholderKn: "ಹಸು/ಎಮ್ಮೆ ತಳಿಗಳು ಮತ್ತು ಮೇವನ್ನು ಹುಡುಕಿ...",
+      cardDesc: "Track Malnad Gidda, Gir, HF Cross & Murrah herds alongside green fodder & silage.",
+      cardDescKn: "ಮಲೆನಾಡು ಗಿಡ್ಡ, ಗಿರ್, HF ಕ್ರಾಸ್ ಮತ್ತು ಮುರ್ರಾ ತಳಿಗಳು ಹಾಗೂ ಹಸಿರು ಮೇವಿನ ನಿರ್ವಹಣೆ."
+    },
+    smartmeter: {
+      id: "smartmeter",
+      name: "Smart Meter App",
+      knName: "ಸ್ಮಾರ್ಟ್ ಮೀಟರ್ ಆ್ಯಪ್",
+      shortName: "Smart Meter",
+      knShortName: "ಸ್ಮಾರ್ಟ್ ಮೀಟರ್",
+      icon: "⚡",
+      accent: "#1d6f8a",
+      accentSoft: "#e6f4f8",
+      homeHref: "app/smart-meter.html",
+      companyHref: "smart-meter.html",
+      companyLinkEn: "Company Smart Meter Page",
+      companyLinkKn: "ಕಂಪನಿ ಸ್ಮಾರ್ಟ್ ಮೀಟರ್ ಪುಟ",
+      portalHref: "portals/login-smartmeter.html",
+      categories: [],
+      searchPlaceholder: "Search meter console & sensors...",
+      searchPlaceholderKn: "ಮೀಟರ್ ಮತ್ತು ಸೆನ್ಸರ್ ಹುಡುಕಿ...",
+      cardDesc: "LoRa & Sub-GHz pump energy monitoring, drip flow checks, and sensor logs.",
+      cardDescKn: "ಲೋರಾ ಪಂಪ್ ವಿದ್ಯುತ್ ಮೀಟರ್, ನೀರಿನ ಹರಿವು ಮತ್ತು ಸೆನ್ಸರ್ ದಾಖಲೆಗಳು."
+    },
+    vertical: {
+      id: "vertical",
+      name: "Vertical & Polyhouse App",
+      knName: "ವರ್ಟಿಕಲ್ ಮತ್ತು ಪಾಲಿಹೌಸ್ ಆ್ಯಪ್",
+      shortName: "Vertical & Polyhouse",
+      knShortName: "ವರ್ಟಿಕಲ್ ಮತ್ತು ಪಾಲಿಹೌಸ್",
+      icon: "🥬",
+      accent: "#0d9488",
+      accentSoft: "#e3f7ef",
+      homeHref: "app/hydroponics.html",
+      companyHref: "vertical-farm.html",
+      companyLinkEn: "Company Vertical Page",
+      companyLinkKn: "ಕಂಪನಿ ವರ್ಟಿಕಲ್ ಪುಟ",
+      portalHref: "portals/login-vertical.html",
+      categories: ["vertical_hydroponics", "protected_polyhouse"],
+      searchPlaceholder: "Search hydro & polyhouse crops...",
+      searchPlaceholderKn: "ಹೈಡ್ರೋ ಮತ್ತು ಪಾಲಿಹೌಸ್ ಬೆಳೆ ಹುಡುಕಿ...",
+      cardDesc: "NFT hydroponics EC/pH tools and UV polyhouse climate (VPD) planning.",
+      cardDescKn: "ಎನ್‌ಎಫ್‌ಟಿ ಹೈಡ್ರೋಪೋನಿಕ್ಸ್ EC/pH ಮತ್ತು ಪಾಲಿಹೌಸ್ VPD ಯೋಜನೆ."
+    },
+    robotics: {
+      id: "robotics",
+      name: "Robotics Fleet App",
+      knName: "ರೋಬೋಟಿಕ್ಸ್ ಆ್ಯಪ್",
+      shortName: "Robotics Fleet",
+      knShortName: "ರೋಬೋಟಿಕ್ಸ್",
+      icon: "🤖",
+      accent: "#2563eb",
+      accentSoft: "#e9effb",
+      homeHref: "app/robotics.html",
+      companyHref: "robotics-agri.html",
+      companyLinkEn: "Company Robotics Page",
+      companyLinkKn: "ಕಂಪನಿ ರೋಬೋಟಿಕ್ಸ್ ಪುಟ",
+      portalHref: "portals/login-robotics.html",
+      categories: ["robotics_agri"],
+      searchPlaceholder: "Search rovers, drones & sensors...",
+      searchPlaceholderKn: "ರೋವರ್, ಡ್ರೋನ್ ಮತ್ತು ಸೆನ್ಸರ್ ಹುಡುಕಿ...",
+      cardDesc: "Planned rovers, TVSD transplanter (coming 2 Sep 2027), drones & LoRa sensors.",
+      cardDescKn: "ರೋವರ್, TVSD ನಾಟಿ ಯಂತ್ರ (2 ಸೆಪ್ಟೆಂಬರ್ 2027), ಡ್ರೋನ್ ಮತ್ತು ಸೆನ್ಸರ್‌ಗಳು."
+    },
+    farming: {
+      id: "farming",
+      name: "Smart Farming App",
+      knName: "ಸ್ಮಾರ್ಟ್ ಫಾರ್ಮಿಂಗ್ ಆ್ಯಪ್",
+      shortName: "Smart Farming",
+      knShortName: "ಸ್ಮಾರ್ಟ್ ಫಾರ್ಮಿಂಗ್",
+      icon: "🌾",
+      accent: "#3f8f4f",
+      accentSoft: "#e7f3ea",
+      homeHref: "dashboard.html",
+      companyHref: "smart-farming-app.html",
+      companyLinkEn: "Company Farming App Page",
+      companyLinkKn: "ಕಂಪನಿ ಫಾರ್ಮಿಂಗ್ ಆ್ಯಪ್ ಪುಟ",
+      portalHref: "portals/login-farming.html",
+      categories: FARMING_CAT_IDS,
+      searchPlaceholder: "Search crops & varieties...",
+      searchPlaceholderKn: "ಬೆಳೆಗಳು ಮತ್ತು ತಳಿಗಳನ್ನು ಹುಡುಕಿ...",
+      cardDesc: "Crop guides, land registry, intercrops, areca & honey planners in EN & KN.",
+      cardDescKn: "ಬೆಳೆ ಮಾರ್ಗದರ್ಶಿಗಳು, ಜಮೀನು ದಾಖಲೆ, ಮಿಶ್ರ ಬೆಳೆ, ಅಡಿಕೆ ಮತ್ತು ಜೇನು ಯೋಜನೆ."
+    },
+    all: {
+      id: "all",
+      name: "Malnad Smart Farms App",
+      knName: "ಮಲೆನಾಡು ಸ್ಮಾರ್ಟ್ ಫಾರ್ಮ್ಸ್ ಆ್ಯಪ್",
+      shortName: "All Modules",
+      knShortName: "ಎಲ್ಲಾ ವಿಭಾಗಗಳು",
+      icon: "🌿",
+      accent: "#0f3d2e",
+      accentSoft: "#e7f3ea",
+      homeHref: "dashboard.html",
+      companyHref: "index.html",
+      companyLinkEn: "Company Home",
+      companyLinkKn: "ಕಂಪನಿ ಮುಖಪುಟ",
+      portalHref: "login.html",
+      categories: null, // null = all categories
+      searchPlaceholder: "Search crops, animals, machines...",
+      searchPlaceholderKn: "ಬೆಳೆಗಳು, ತಳಿಗಳು, ಯಂತ್ರಗಳನ್ನು ಹುಡುಕಿ...",
+      cardDesc: "Full preview access across crops, dairy, vertical, smart meter & robotics.",
+      cardDescKn: "ಬೆಳೆಗಳು, ಡೈರಿ, ವರ್ಟಿಕಲ್, ಸ್ಮಾರ್ಟ್ ಮೀಟರ್ ಮತ್ತು ರೋಬೋಟಿಕ್ಸ್ ಪೂರ್ಣ ನೋಟ."
+    }
+  };
+
+  window.MSF_MODULES = MSF_MODULES;
+
+  window.AgriModules = {
+    STORAGE_KEY: "msf_module",
+    MODULES: MSF_MODULES,
+    getModule(id) {
+      return MSF_MODULES[id] || MSF_MODULES.all;
+    },
+    getActiveModuleId() {
+      try {
+        const val = sessionStorage.getItem(this.STORAGE_KEY);
+        if (val && Object.prototype.hasOwnProperty.call(MSF_MODULES, val)) {
+          return val;
+        }
+      } catch {
+        // ignore storage errors
+      }
+      return "all";
+    },
+    setActiveModuleId(id) {
+      const safe = Object.prototype.hasOwnProperty.call(MSF_MODULES, id) ? id : "all";
+      try {
+        sessionStorage.setItem(this.STORAGE_KEY, safe);
+      } catch {
+        // ignore storage errors
+      }
+      return safe;
+    },
+    getActiveModule() {
+      return this.getModule(this.getActiveModuleId());
+    },
+    getScopedCategories(modId) {
+      const id = modId || this.getActiveModuleId();
+      const mod = this.getModule(id);
+      if (!mod.categories) return window.AGRI_CATEGORIES;
+      return window.AGRI_CATEGORIES.filter((cat) => mod.categories.includes(cat.id));
+    },
+    getScopedEntries(modId) {
+      const id = modId || this.getActiveModuleId();
+      const mod = this.getModule(id);
+      const allowed = mod.categories ? new Set(mod.categories) : null;
+      const entries = [];
+      window.AGRI_CATEGORIES.forEach((cat) => {
+        if (allowed && !allowed.has(cat.id)) return;
+        cat.subCategories.forEach((subCat) => {
+          subCat.crops.forEach((crop) => {
+            entries.push({ cat, subCat, crop, itemType: window.AgriHelpers.getItemType(crop, subCat, cat) });
+          });
+        });
+      });
+      return entries;
+    },
+    getOwnerModuleForCategory(catId) {
+      return CATEGORY_OWNER_MODULE[catId] || null;
+    },
+    getOwnerModuleForPage(pageName, searchStr) {
+      const params = new URLSearchParams(searchStr || "");
+      const p = String(pageName || "").toLowerCase();
+      if (p === "dairy.html") return "dairy";
+      if (p === "smart-meter.html" || p === "monitoring.html") return "smartmeter";
+      if (p === "hydroponics.html" || p === "polyhouse.html") return "vertical";
+      if (p === "robotics.html") return "robotics";
+      if (
+        p === "dashboard.html" ||
+        p === "land-registry.html" ||
+        p === "land-plan.html" ||
+        p === "areca.html" ||
+        p === "areca-land.html" ||
+        p === "honey.html" ||
+        p === "honey-land.html"
+      ) {
+        return "farming";
+      }
+      if (p === "category.html" || p === "crops.html") {
+        const catParam = params.get("cat") || "all";
+        if (catParam === "all") return null; // allowed in current module, filtered to it
+        return this.getOwnerModuleForCategory(catParam);
+      }
+      if (p === "crop-detail.html" || p === "item-detail.html") {
+        const itemId = params.get("id");
+        if (!itemId) return null;
+        const ctx = window.AgriHelpers.findCropContext(itemId);
+        return ctx ? this.getOwnerModuleForCategory(ctx.cat.id) : null;
+      }
+      return null;
+    },
+    getTopNavLinks(modId) {
+      const id = modId || this.getActiveModuleId();
+      if (id === "dairy") {
+        return [
+          { href: "dairy-farm.html", label: "Company Dairy", kn: "ಕಂಪನಿ ಡೈರಿ", active: false },
+          { href: "app/dairy.html", label: "Dairy Dashboard", kn: "ಡೈರಿ ಡ್ಯಾಶ್‌ಬೋರ್ಡ್", active: true },
+          { href: "app/crops.html?cat=dairy_livestock&sub=dairy_breeds", label: "Dairy Breeds", kn: "ಹಸು/ಎಮ್ಮೆ ತಳಿಗಳು", active: false },
+          { href: "app/crops.html?cat=dairy_livestock&sub=green_fodder", label: "Green Fodder", kn: "ಹಸಿರು ಮೇವು", active: false }
+        ];
+      }
+      if (id === "smartmeter") {
+        return [
+          { href: "smart-meter.html", label: "Company Smart Meter", kn: "ಕಂಪನಿ ಸ್ಮಾರ್ಟ್ ಮೀಟರ್", active: false },
+          { href: "app/smart-meter.html", label: "Smart Meter Console", kn: "ಸ್ಮಾರ್ಟ್ ಮೀಟರ್ ಕನ್ಸೋಲ್", active: true },
+          { href: "app/monitoring.html", label: "Monitoring & Sensors", kn: "ಮೇಲ್ವಿಚಾರಣೆ ಮತ್ತು ಸೆನ್ಸರ್", active: false }
+        ];
+      }
+      if (id === "vertical") {
+        return [
+          { href: "vertical-farm.html", label: "Company Vertical", kn: "ಕಂಪನಿ ವರ್ಟಿಕಲ್", active: false },
+          { href: "app/hydroponics.html", label: "Hydroponics", kn: "ಹೈಡ್ರೋಪೋನಿಕ್ಸ್", active: true },
+          { href: "app/polyhouse.html", label: "Polyhouse", kn: "ಪಾಲಿಹೌಸ್", active: false },
+          { href: "app/crops.html?cat=vertical_hydroponics", label: "Hydro Crops", kn: "ಹೈಡ್ರೋ ಬೆಳೆಗಳು", active: false },
+          { href: "app/crops.html?cat=protected_polyhouse", label: "Polyhouse Crops", kn: "ಪಾಲಿಹೌಸ್ ಬೆಳೆಗಳು", active: false }
+        ];
+      }
+      if (id === "robotics") {
+        return [
+          { href: "robotics-agri.html", label: "Company Robotics", kn: "ಕಂಪನಿ ರೋಬೋಟಿಕ್ಸ್", active: false },
+          { href: "app/robotics.html", label: "Robotics Console", kn: "ರೋಬೋಟಿಕ್ಸ್ ಕನ್ಸೋಲ್", active: true },
+          { href: "app/crops.html?cat=robotics_agri", label: "Robots & Drones", kn: "ರೋಬೋಟ್ ಮತ್ತು ಡ್ರೋನ್", active: false }
+        ];
+      }
+      if (id === "farming") {
+        return [
+          { href: "smart-farming-app.html", label: "Farming App Page", kn: "ಫಾರ್ಮಿಂಗ್ ಆ್ಯಪ್ ಪುಟ", active: false },
+          { href: "dashboard.html", label: "Crop Management", kn: "ಬೆಳೆ ನಿರ್ವಹಣೆ", active: true },
+          { href: "app/category.html?cat=all", label: "Categories", kn: "ವಿಭಾಗಗಳು", active: false },
+          { href: "app/crops.html?cat=all", label: "All Crops", kn: "ಎಲ್ಲಾ ಬೆಳೆಗಳು", active: false },
+          { href: "app/land-registry.html?crop=all", label: "Land Registry", kn: "ಜಮೀನು ನೋಂದಣಿ", active: false },
+          { href: "app/areca.html", label: "Areca", kn: "ಅಡಿಕೆ", active: false },
+          { href: "app/honey.html", label: "Honey", kn: "ಜೇನು ಕೃಷಿ", active: false }
+        ];
+      }
+      // "all"
+      return [
+        { href: "index.html", label: "Home", kn: "ಮುಖಪುಟ", active: false },
+        { href: "dashboard.html", label: "Crop Management", kn: "ಬೆಳೆ ನಿರ್ವಹಣೆ", active: true },
+        { href: "app/dairy.html", label: "Dairy Farm", kn: "ಡೈರಿ ಫಾರ್ಮ್", active: false },
+        { href: "app/polyhouse.html", label: "Polyhouse", kn: "ಪಾಲಿಹೌಸ್", active: false },
+        { href: "app/hydroponics.html", label: "Vertical & Hydro", kn: "ವರ್ಟಿಕಲ್ ಮತ್ತು ಹೈಡ್ರೋ", active: false },
+        { href: "app/smart-meter.html", label: "Smart Meter", kn: "ಸ್ಮಾರ್ಟ್ ಮೀಟರ್", active: false },
+        { href: "app/robotics.html", label: "Robotics", kn: "ರೋಬೋಟಿಕ್ಸ್", active: false },
+        { href: "app/monitoring.html", label: "Monitoring", kn: "ಮೇಲ್ವಿಚಾರಣೆ", active: false }
+      ];
+    },
+    buildSidebarHtml(modId, activeKey, currentPage) {
+      const mod = this.getModule(modId);
+      const esc = (s) => window.AgriHelpers.escapeHtml(s);
+      const params = new URLSearchParams(window.location.search);
+      const subParam = params.get("sub") || "";
+      const itemIdParam = params.get("id") || "";
+      const catParam = params.get("cat") || "";
+
+      const navItem = (href, icon, label, knLabel, badge, active) => `
+        <a class="cat-nav-item ${active ? "active" : ""}" href="${href}"${active ? ' aria-current="page"' : ""}>
+          <span class="cat-nav-left"><span aria-hidden="true">${icon}</span><span data-kn="${esc(knLabel)}">${esc(label)}</span></span>
+          ${badge !== null && badge !== undefined && badge !== "" ? `<span class="cat-count">${esc(badge)}</span>` : ""}
+        </a>`;
+      const sectionLabel = (en, kn) => `<div class="sidebar-label" style="margin-top: 8px;" data-kn="${esc(kn)}">${esc(en)}</div>`;
+      const signOutBtn = () => `
+        <button type="button" class="cat-nav-item sidebar-signout-item" data-module-signout="1">
+          <span class="cat-nav-left"><span aria-hidden="true">🚪</span><span data-kn="ಸೈನ್ ಔಟ್">Sign Out</span></span>
+        </button>`;
+
+      const isActive = (k) => activeKey === k;
+
+      if (mod.id === "dairy") {
+        const dairyCat = window.AgriHelpers.getCategory("dairy_livestock");
+        const breedsSub = dairyCat ? window.AgriHelpers.getSubCategory(dairyCat, "dairy_breeds") : null;
+        const fodderSub = dairyCat ? window.AgriHelpers.getSubCategory(dairyCat, "green_fodder") : null;
+        const breedCount = breedsSub ? breedsSub.crops.length : 0;
+        const fodderCount = fodderSub ? fodderSub.crops.length : 0;
+
+        let html = `
+          ${navItem(`${APP_PREFIX}dairy.html`, "🐄", "Dairy Dashboard", "ಡೈರಿ ಡ್ಯಾಶ್‌ಬೋರ್ಡ್", "Home", isActive("dairy") && currentPage === "dairy.html")}
+          ${navItem(`${APP_PREFIX}crops.html?cat=dairy_livestock&sub=dairy_breeds`, "🥛", "Dairy Breeds", "ಹಸು/ಎಮ್ಮೆ ತಳಿಗಳು", breedCount, catParam === "dairy_livestock" && subParam === "dairy_breeds")}
+          ${navItem(`${APP_PREFIX}crops.html?cat=dairy_livestock&sub=green_fodder`, "🌾", "Green Fodder & Silage", "ಹಸಿರು ಮೇವು ಮತ್ತು ಸೈಲೇಜ್", fodderCount, catParam === "dairy_livestock" && subParam === "green_fodder")}
+        `;
+        if (breedsSub && breedsSub.crops.length > 0) {
+          html += sectionLabel("Breed Guides", "ತಳಿ ಮಾರ್ಗದರ್ಶಿಗಳು");
+          breedsSub.crops.forEach((b) => {
+            html += navItem(
+              window.AgriHelpers.getCropUrl(b.id),
+              b.icon,
+              b.name,
+              b.localName || b.name,
+              "",
+              itemIdParam === b.id
+            );
+          });
+        }
+        if (fodderSub && fodderSub.crops.length > 0) {
+          html += sectionLabel("Fodder Guides", "ಮೇವಿನ ಮಾರ್ಗದರ್ಶಿಗಳು");
+          fodderSub.crops.forEach((f) => {
+            html += navItem(
+              window.AgriHelpers.getCropUrl(f.id),
+              f.icon,
+              f.name.split(" & ")[0],
+              f.localName || f.name,
+              "",
+              itemIdParam === f.id
+            );
+          });
+        }
+        html += sectionLabel("More", "ಇನ್ನಷ್ಟು");
+        html += navItem(`${ROOT_PREFIX}dairy-farm.html`, "🏡", "Company Dairy Page", "ಕಂಪನಿ ಡೈರಿ ಪುಟ", "Web", false);
+        html += signOutBtn();
+        return html;
+      }
+
+      if (mod.id === "smartmeter") {
+        return `
+          ${navItem(`${APP_PREFIX}smart-meter.html`, "⚡", "Smart Meter Console", "ಸ್ಮಾರ್ಟ್ ಮೀಟರ್ ಕನ್ಸೋಲ್", "AMI", isActive("smart_meter") || currentPage === "smart-meter.html")}
+          ${navItem(`${APP_PREFIX}monitoring.html`, "📡", "Crop Monitoring / Sensors", "ಬೆಳೆ ಮೇಲ್ವಿಚಾರಣೆ / ಸೆನ್ಸರ್", "IoT", isActive("monitoring") || currentPage === "monitoring.html")}
+          ${sectionLabel("More", "ಇನ್ನಷ್ಟು")}
+          ${navItem(`${ROOT_PREFIX}smart-meter.html`, "🏡", "Company Smart Meter Page", "ಕಂಪನಿ ಸ್ಮಾರ್ಟ್ ಮೀಟರ್ ಪುಟ", "Web", false)}
+          ${signOutBtn()}
+        `;
+      }
+
+      if (mod.id === "vertical") {
+        const vhCat = window.AgriHelpers.getCategory("vertical_hydroponics");
+        const polyCat = window.AgriHelpers.getCategory("protected_polyhouse");
+        const vhCount = window.AgriHelpers.getCategoryItemCount(vhCat);
+        const polyCount = window.AgriHelpers.getCategoryItemCount(polyCat);
+        return `
+          ${navItem(`${APP_PREFIX}hydroponics.html`, "🥬", "Hydroponics Console", "ಹೈಡ್ರೋಪೋನಿಕ್ಸ್ ಕನ್ಸೋಲ್", "NFT", isActive("hydroponics") || currentPage === "hydroponics.html")}
+          ${navItem(`${APP_PREFIX}polyhouse.html`, "🏡", "Polyhouse Console", "ಪಾಲಿಹೌಸ್ ಕನ್ಸೋಲ್", "VPD", isActive("polyhouse") || currentPage === "polyhouse.html")}
+          ${sectionLabel("Crop Lists", "ಬೆಳೆ ಪಟ್ಟಿಗಳು")}
+          ${navItem(`${APP_PREFIX}crops.html?cat=vertical_hydroponics`, "💧", "Vertical & Hydro Crops", "ವರ್ಟಿಕಲ್ ಮತ್ತು ಹೈಡ್ರೋ ಬೆಳೆಗಳು", vhCount, catParam === "vertical_hydroponics" || isActive("vertical_hydroponics"))}
+          ${navItem(`${APP_PREFIX}crops.html?cat=protected_polyhouse`, "🫑", "Polyhouse Crops", "ಪಾಲಿಹೌಸ್ ಬೆಳೆಗಳು", polyCount, catParam === "protected_polyhouse" || isActive("protected_polyhouse"))}
+          ${sectionLabel("More", "ಇನ್ನಷ್ಟು")}
+          ${navItem(`${ROOT_PREFIX}vertical-farm.html`, "🌐", "Company Vertical Page", "ಕಂಪನಿ ವರ್ಟಿಕಲ್ ಪುಟ", "Web", false)}
+          ${navItem(`${ROOT_PREFIX}polyhouse.html`, "🌿", "Company Polyhouse Page", "ಕಂಪನಿ ಪಾಲಿಹೌಸ್ ಪುಟ", "Web", false)}
+          ${signOutBtn()}
+        `;
+      }
+
+      if (mod.id === "robotics") {
+        const roboCat = window.AgriHelpers.getCategory("robotics_agri");
+        const totalUnits = window.AgriHelpers.getCategoryItemCount(roboCat);
+        let html = `
+          ${navItem(`${APP_PREFIX}robotics.html`, "🤖", "Robotics Console", "ರೋಬೋಟಿಕ್ಸ್ ಕನ್ಸೋಲ್", "Fleet", isActive("robotics") || currentPage === "robotics.html")}
+          ${navItem(`${APP_PREFIX}crops.html?cat=robotics_agri`, "🛸", "Robots & Drones List", "ರೋಬೋಟ್ ಮತ್ತು ಡ್ರೋನ್ ಪಟ್ಟಿ", totalUnits, catParam === "robotics_agri" && !subParam)}
+        `;
+        if (roboCat) {
+          html += sectionLabel("Units & Sensors", "ಯಂತ್ರಗಳು ಮತ್ತು ಸೆನ್ಸರ್");
+          roboCat.subCategories.forEach((sc) => {
+            sc.crops.forEach((u) => {
+              html += navItem(
+                window.AgriHelpers.getCropUrl(u.id),
+                u.icon,
+                u.name,
+                u.localName || u.name,
+                "",
+                itemIdParam === u.id
+              );
+            });
+          });
+        }
+        html += sectionLabel("More", "ಇನ್ನಷ್ಟು");
+        html += navItem(`${ROOT_PREFIX}robotics-agri.html`, "🌐", "Company Robotics Page", "ಕಂಪನಿ ರೋಬೋಟಿಕ್ಸ್ ಪುಟ", "Web", false);
+        html += signOutBtn();
+        return html;
+      }
+
+      if (mod.id === "farming") {
+        const farmingCats = this.getScopedCategories("farming");
+        const totalSubCats = farmingCats.reduce((sum, c) => sum + c.subCategories.length, 0);
+        const totalCrops = this.getScopedEntries("farming").length;
+        let html = `
+          ${navItem(`${ROOT_PREFIX}dashboard.html`, "📦", "Smart Farming Home", "ಸ್ಮಾರ್ಟ್ ಫಾರ್ಮಿಂಗ್ ಮುಖಪುಟ", farmingCats.length, isActive("home"))}
+          ${navItem(`${APP_PREFIX}category.html?cat=all`, "🗂️", "Crop Sub-Categories", "ಬೆಳೆ ಉಪ-ವಿಭಾಗಗಳು", totalSubCats, isActive("all_subcategories"))}
+          ${navItem(`${APP_PREFIX}crops.html?cat=all`, "🌍", "All Crops", "ಎಲ್ಲಾ ಬೆಳೆಗಳು", totalCrops, isActive("all_crops"))}
+          ${sectionLabel("Land & Planners", "ಜಮೀನು ಮತ್ತು ಯೋಜನೆ")}
+          ${navItem(`${APP_PREFIX}land-registry.html?crop=all`, "📋", "Land Registry", "ಜಮೀನು ನೋಂದಣಿ", "Reg", isActive("land_registry"))}
+          ${navItem(`${APP_PREFIX}areca.html`, "🌴", "Areca Registry", "ಅಡಿಕೆ ಜಮೀನು", "Areca", isActive("areca"))}
+          ${navItem(`${APP_PREFIX}honey.html`, "🍯", "Honey / Apiculture", "ಜೇನು ಕೃಷಿ", "Bees", isActive("honey"))}
+          ${sectionLabel("Crop Categories", "ಬೆಳೆ ವಿಭಾಗಗಳು")}
+        `;
+        farmingCats.forEach((cat) => {
+          const shortEn = cat.name.split(" (")[0];
+          const count = window.AgriHelpers.getCategoryItemCount(cat);
+          html += navItem(
+            `${APP_PREFIX}category.html?cat=${cat.id}`,
+            cat.icon,
+            shortEn,
+            cat.localName.split(" •")[0],
+            count,
+            isActive(cat.id)
+          );
+        });
+        html += sectionLabel("More", "ಇನ್ನಷ್ಟು");
+        html += navItem(`${ROOT_PREFIX}smart-farming-app.html`, "🌐", "Company Farming Page", "ಕಂಪನಿ ಫಾರ್ಮಿಂಗ್ ಪುಟ", "Web", false);
+        html += signOutBtn();
+        return html;
+      }
+
+      // "all": everything (as before)
+      const totalSubCats = window.AGRI_CATEGORIES.reduce((sum, c) => sum + c.subCategories.length, 0);
+      const totalItems = window.AgriHelpers.getAllCropEntries().length;
+      let html = `
+        ${navItem(`${ROOT_PREFIX}index.html`, "🏡", "Company Home", "ಕಂಪನಿ ಮುಖಪುಟ", "Web", false)}
+        ${navItem(`${ROOT_PREFIX}services.html`, "🛰️", "Services & Plans", "ಸೇವೆಗಳು ಮತ್ತು ಯೋಜನೆಗಳು", "Info", false)}
+        ${navItem(`${ROOT_PREFIX}dashboard.html`, "📦", "Smart App Home", "ಸ್ಮಾರ್ಟ್ ಆ್ಯಪ್ ಮುಖಪುಟ", window.AGRI_CATEGORIES.length, isActive("home"))}
+        ${navItem(`${APP_PREFIX}category.html?cat=all`, "🗂️", "All Sub-Categories", "ಎಲ್ಲಾ ಉಪ-ವಿಭಾಗಗಳು", totalSubCats, isActive("all_subcategories"))}
+        ${navItem(`${APP_PREFIX}crops.html?cat=all`, "🌍", "All Crops & Items", "ಎಲ್ಲಾ ಬೆಳೆಗಳು ಮತ್ತು ಅಂಶಗಳು", totalItems, isActive("all_crops"))}
+        ${sectionLabel("Advanced Systems", "ಮುಂದುವರಿದ ವ್ಯವಸ್ಥೆಗಳು")}
+        ${navItem(`${APP_PREFIX}dairy.html`, "🐄", "Dairy Farm & Breeds", "ಡೈರಿ ಫಾರ್ಮ್ ಮತ್ತು ತಳಿಗಳು", "Herd", isActive("dairy"))}
+        ${navItem(`${APP_PREFIX}polyhouse.html`, "🏡", "Polyhouse & VPD", "ಪಾಲಿಹೌಸ್ ಮತ್ತು ವಿಪಿಡಿ", "Climate", isActive("polyhouse"))}
+        ${navItem(`${APP_PREFIX}hydroponics.html`, "🥬", "Vertical & Hydro", "ಲಂಬ ಕೃಷಿ ಮತ್ತು ಹೈಡ್ರೋ", "NFT", isActive("hydroponics"))}
+        ${navItem(`${APP_PREFIX}robotics.html`, "🤖", "Robotics & Sensors", "ರೋಬೋಟಿಕ್ಸ್ ಮತ್ತು ಸೆನ್ಸರ್", "Fleet", isActive("robotics"))}
+        ${navItem(`${APP_PREFIX}smart-meter.html`, "⚡", "Smart Meter AMI", "ಸ್ಮಾರ್ಟ್ ಮೀಟರ್", "AMI", isActive("smart_meter"))}
+        ${navItem(`${APP_PREFIX}monitoring.html`, "📡", "Crop Monitoring", "ಬೆಳೆ ಮೇಲ್ವಿಚಾರಣೆ", "IoT", isActive("monitoring"))}
+        ${sectionLabel("Land & Planners", "ಜಮೀನು ಮತ್ತು ಯೋಜನೆ")}
+        ${navItem(`${APP_PREFIX}land-registry.html?crop=all`, "📋", "Land Registry", "ಜಮೀನು ನೋಂದಣಿ", "Reg", isActive("land_registry"))}
+        ${navItem(`${APP_PREFIX}areca.html`, "🌴", "Areca Registry", "ಅಡಿಕೆ ಜಮೀನು", "Areca", isActive("areca"))}
+        ${navItem(`${APP_PREFIX}honey.html`, "🍯", "Honey / Apiculture", "ಜೇನು ಕೃಷಿ", "Bees", isActive("honey"))}
+        ${sectionLabel("Categories", "ವಿಭಾಗಗಳು")}
+      `;
+      window.AGRI_CATEGORIES.forEach((cat) => {
+        const shortEn = cat.name.split(" (")[0];
+        const count = window.AgriHelpers.getCategoryItemCount(cat);
+        html += navItem(
+          `${APP_PREFIX}category.html?cat=${cat.id}`,
+          cat.icon,
+          shortEn,
+          cat.localName.split(" •")[0],
+          count,
+          isActive(cat.id)
+        );
+      });
+      html += signOutBtn();
+      return html;
+    }
+  };
+
   window.AgriHelpers = {
     getQueryParam(key) {
       return new URLSearchParams(window.location.search).get(key);
@@ -1170,9 +1641,10 @@
     },
     getMonthlyTasks: buildMonthlyTasks,
     getPestCards: buildPestCards,
-    getSummaryStats() {
-      const entries = this.getAllCropEntries();
-      const totalSubCategories = window.AGRI_CATEGORIES.reduce((sum, c) => sum + c.subCategories.length, 0);
+    getSummaryStats(modId) {
+      const entries = modId ? window.AgriModules.getScopedEntries(modId) : this.getAllCropEntries();
+      const cats = modId ? window.AgriModules.getScopedCategories(modId) : window.AGRI_CATEGORIES;
+      const totalSubCategories = cats.reduce((sum, c) => sum + c.subCategories.length, 0);
       const totalCrops = entries.length;
       const cropOnlyEntries = entries.filter((e) => e.itemType === "crop");
       const animalCount = entries.filter((e) => e.itemType === "animal").length;
@@ -1188,16 +1660,25 @@
         const areca = JSON.parse(localStorage.getItem("verdant_areca_lands_v2") || "[]");
         const honey = JSON.parse(localStorage.getItem("verdant_honey_lands_v2") || "[]");
         const dairy = JSON.parse(localStorage.getItem("malnad_dairy_herd_v1") || "[]");
-        registeredLandsCount =
-          (Array.isArray(generic) ? generic.length : 0) +
-          (Array.isArray(areca) ? areca.length : 0) +
-          (Array.isArray(honey) ? honey.length : 0) +
-          (Array.isArray(dairy) ? dairy.length : 0);
+        if (modId === "farming") {
+          registeredLandsCount =
+            (Array.isArray(generic) ? generic.length : 0) +
+            (Array.isArray(areca) ? areca.length : 0) +
+            (Array.isArray(honey) ? honey.length : 0);
+        } else if (modId === "dairy") {
+          registeredLandsCount = Array.isArray(dairy) ? dairy.length : 0;
+        } else {
+          registeredLandsCount =
+            (Array.isArray(generic) ? generic.length : 0) +
+            (Array.isArray(areca) ? areca.length : 0) +
+            (Array.isArray(honey) ? honey.length : 0) +
+            (Array.isArray(dairy) ? dairy.length : 0);
+        }
       } catch {
         registeredLandsCount = 0;
       }
       return {
-        totalCategories: window.AGRI_CATEGORIES.length,
+        totalCategories: cats.length,
         totalSubCategories,
         totalCrops,
         cropOnlyCount: cropOnlyEntries.length,
@@ -1211,7 +1692,15 @@
     },
     mountGlobalSearch(hostEl) {
       if (!hostEl || hostEl.querySelector(".global-app-search")) return;
-      const entries = this.getAllCropEntries();
+      const mod = window.AgriModules.getActiveModule();
+      const entries = window.AgriModules.getScopedEntries(mod.id);
+      const quickItems = mod.id === "smartmeter"
+        ? [
+            { name: "Smart Meter Console", localName: "ಸ್ಮಾರ್ಟ್ ಮೀಟರ್ ಕನ್ಸೋಲ್", icon: "⚡", sub: "Pump AMI & flow logs", href: `${APP_PREFIX}smart-meter.html`, type: "tool" },
+            { name: "Crop Monitoring & Sensors", localName: "ಬೆಳೆ ಮೇಲ್ವಿಚಾರಣೆ ಮತ್ತು ಸೆನ್ಸರ್", icon: "📡", sub: "Field sensors & alerts", href: `${APP_PREFIX}monitoring.html`, type: "tool" },
+            { name: "Company Smart Meter Page", localName: "ಸ್ಮಾರ್ಟ್ ಮೀಟರ್ ಮಾಹಿತಿ ಪುಟ", icon: "🏡", sub: "LoRa & AMI overview", href: `${ROOT_PREFIX}smart-meter.html`, type: "tool" }
+          ]
+        : [];
 
       const wrap = document.createElement("div");
       wrap.className = "global-app-search";
@@ -1230,9 +1719,11 @@
       const input = document.createElement("input");
       input.type = "search";
       input.className = "global-search-input";
-      input.setAttribute("aria-label", "Search crops, dairy breeds, and farm machines");
-      input.setAttribute("placeholder", "Search crops, animals, machines...");
-      input.dataset.knPlaceholder = "ಬೆಳೆಗಳು, ತಳಿಗಳು, ಯಂತ್ರಗಳನ್ನು ಹುಡುಕಿ...";
+      const phEn = mod.searchPlaceholder || "Search crops, animals, machines...";
+      const phKn = mod.searchPlaceholderKn || "ಬೆಳೆಗಳು, ತಳಿಗಳು, ಯಂತ್ರಗಳನ್ನು ಹುಡುಕಿ...";
+      input.setAttribute("aria-label", phEn);
+      input.setAttribute("placeholder", phEn);
+      input.dataset.knPlaceholder = phKn;
       input.autocomplete = "off";
 
       const dropdown = document.createElement("div");
@@ -1248,6 +1739,7 @@
       const typeLabel = (t) => {
         if (t === "animal") return AgriI18n.t("Dairy breed", "ಹಸು/ಎಮ್ಮೆ ತಳಿ");
         if (t === "machine") return AgriI18n.t("Machine / sensor", "ಯಂತ್ರ / ಸೆನ್ಸರ್");
+        if (t === "tool") return AgriI18n.t("Smart Meter", "ಸ್ಮಾರ್ಟ್ ಮೀಟರ್");
         return AgriI18n.t("Crop", "ಬೆಳೆ");
       };
 
@@ -1258,47 +1750,70 @@
           dropdown.replaceChildren();
           return;
         }
-        const matches = entries.filter(({ cat, subCat, crop }) => {
-          return (
+        const results = [];
+        if (quickItems.length > 0) {
+          quickItems.forEach((qi) => {
+            if (
+              qi.name.toLowerCase().includes(q) ||
+              qi.localName.toLowerCase().includes(q) ||
+              qi.sub.toLowerCase().includes(q)
+            ) {
+              results.push({
+                href: qi.href,
+                icon: qi.icon,
+                titleEn: qi.name,
+                titleKn: qi.localName,
+                meta: `${typeLabel("tool")} · ${qi.sub}`
+              });
+            }
+          });
+        } else {
+          entries.filter(({ cat, subCat, crop }) => (
             crop.name.toLowerCase().includes(q) ||
             (crop.localName || "").toLowerCase().includes(q) ||
             (crop.desc || "").toLowerCase().includes(q) ||
             (crop.varieties || "").toLowerCase().includes(q) ||
             subCat.name.toLowerCase().includes(q) ||
             cat.name.toLowerCase().includes(q)
-          );
-        }).slice(0, 10);
+          )).slice(0, 10).forEach(({ subCat, crop, itemType }) => {
+            results.push({
+              href: this.getCropUrl(crop.id),
+              icon: crop.icon,
+              titleEn: crop.name,
+              titleKn: crop.localName ? `${crop.localName} (${crop.name})` : crop.name,
+              meta: `${typeLabel(itemType)} · ${subCat.name}`
+            });
+          });
+        }
 
         dropdown.replaceChildren();
-        if (matches.length === 0) {
+        if (results.length === 0) {
           const empty = document.createElement("div");
           empty.className = "global-search-empty";
           empty.textContent = AgriI18n.t(
-            `No match for "${input.value.trim()}"`,
-            `"${input.value.trim()}" ಗೆ ಯಾವುದೇ ಫಲಿತಾಂಶವಿಲ್ಲ`
+            `No match in ${mod.shortName} for "${input.value.trim()}"`,
+            `${mod.knShortName} ನಲ್ಲಿ "${input.value.trim()}" ಗೆ ಫಲಿತಾಂಶವಿಲ್ಲ`
           );
           dropdown.appendChild(empty);
         } else {
-          matches.forEach(({ subCat, crop, itemType }) => {
+          results.forEach((item) => {
             const link = document.createElement("a");
             link.className = "global-search-item";
-            link.href = this.getCropUrl(crop.id);
+            link.href = item.href;
             link.setAttribute("role", "option");
 
             const ic = document.createElement("span");
             ic.className = "global-search-icon";
-            ic.textContent = crop.icon;
+            ic.textContent = item.icon;
 
             const textWrap = document.createElement("span");
             textWrap.className = "global-search-text";
 
             const title = document.createElement("strong");
-            title.textContent = AgriI18n.getLang() === "kn" && crop.localName
-              ? `${crop.localName} (${crop.name})`
-              : crop.name;
+            title.textContent = AgriI18n.getLang() === "kn" ? item.titleKn : item.titleEn;
 
             const meta = document.createElement("span");
-            meta.textContent = `${typeLabel(itemType)} · ${subCat.name}`;
+            meta.textContent = item.meta;
 
             textWrap.appendChild(title);
             textWrap.appendChild(meta);
@@ -1358,37 +1873,88 @@
       bar.textContent = "Demo app · numbers shown here are sample data, not real farm readings";
       container.prepend(bar);
     },
+    ensureModuleSwitchBar(container, ownerMod, activeMod, currentRel) {
+      if (!container || container.querySelector(".module-switch-bar")) return;
+      const bar = document.createElement("div");
+      bar.className = "module-switch-bar";
+      bar.id = "module-switch-bar";
+      bar.setAttribute("role", "status");
+      if (container.classList.contains("agrix-window")) {
+        bar.classList.add("is-dark");
+      }
+
+      const text = document.createElement("span");
+      text.className = "module-switch-text";
+      text.dataset.kn = `ಈ ಪುಟವು ${ownerMod.knName} ಗೆ ಸೇರಿದೆ. ಮಾಡ್ಯೂಲ್ ಬದಲಾಯಿಸುವುದೇ?`;
+      text.textContent = `This page belongs to ${ownerMod.name}. Switch module?`;
+
+      const actions = document.createElement("div");
+      actions.className = "module-switch-actions";
+
+      const switchBtn = document.createElement("a");
+      switchBtn.className = "module-switch-btn";
+      switchBtn.href = `${ROOT_PREFIX}${ownerMod.portalHref}?next=${encodeURIComponent(currentRel)}`;
+      switchBtn.dataset.kn = `${ownerMod.knShortName} ಪೋರ್ಟಲ್‌ಗೆ ಹೋಗಿ →`;
+      switchBtn.textContent = `Switch to ${ownerMod.shortName} →`;
+
+      const stayBtn = document.createElement("a");
+      stayBtn.className = "module-stay-link";
+      stayBtn.href = `${ROOT_PREFIX}${activeMod.homeHref}`;
+      stayBtn.dataset.kn = `${activeMod.knShortName} ಗೆ ಹಿಂತಿರುಗಿ`;
+      stayBtn.textContent = `Back to ${activeMod.shortName}`;
+
+      actions.appendChild(switchBtn);
+      actions.appendChild(stayBtn);
+      bar.appendChild(text);
+      bar.appendChild(actions);
+
+      const demoBar = container.querySelector(".demo-data-bar");
+      if (demoBar && demoBar.nextSibling) {
+        demoBar.parentNode.insertBefore(bar, demoBar.nextSibling);
+      } else if (demoBar) {
+        demoBar.parentNode.appendChild(bar);
+      } else {
+        container.prepend(bar);
+      }
+    },
+    signOutCurrentModule() {
+      const mod = window.AgriModules.getActiveModule();
+      const target = mod && mod.id !== "all" && mod.portalHref
+        ? `${ROOT_PREFIX}${mod.portalHref}`
+        : `${ROOT_PREFIX}login.html`;
+      sessionStorage.removeItem("verdant_logged_in");
+      sessionStorage.removeItem("verdant_user_name");
+      sessionStorage.removeItem("verdant_user_email");
+      sessionStorage.removeItem("msf_module");
+      window.location.href = target;
+    },
     ensureAppFooter(mainEl) {
       if (!mainEl || mainEl.querySelector(".app-footer")) return;
+      const mod = window.AgriModules.getActiveModule();
       const footer = document.createElement("footer");
       footer.className = "app-footer";
 
       const note = document.createElement("span");
-      note.dataset.kn = "ಮಲೆನಾಡು ಸ್ಮಾರ್ಟ್ ಫಾರ್ಮ್ಸ್ ಆ್ಯಪ್ · ಎಲ್ಲಾ ರೈತರಿಗೂ";
-      note.textContent = "Malnad Smart Farms App · For farmers everywhere";
+      note.dataset.kn = `${mod.knName} · ಮಲೆನಾಡು ಸ್ಮಾರ್ಟ್ ಫಾರ್ಮ್ಸ್`;
+      note.textContent = `${mod.name} · Malnad Smart Farms`;
 
       const actions = document.createElement("div");
       actions.className = "app-footer-actions";
 
-      const homeLink = document.createElement("a");
-      homeLink.className = "secondary-action";
-      homeLink.href = `${ROOT_PREFIX}index.html`;
-      homeLink.dataset.kn = "ಕಂಪನಿ ಮುಖಪುಟ";
-      homeLink.textContent = "Company Home";
+      const companyLink = document.createElement("a");
+      companyLink.className = "secondary-action";
+      companyLink.href = `${ROOT_PREFIX}${mod.companyHref}`;
+      companyLink.dataset.kn = mod.companyLinkKn;
+      companyLink.textContent = mod.companyLinkEn;
 
       const signOutBtn = document.createElement("button");
       signOutBtn.type = "button";
       signOutBtn.className = "secondary-action app-footer-signout";
       signOutBtn.dataset.kn = "ಸೈನ್ ಔಟ್";
       signOutBtn.textContent = "Sign Out";
-      signOutBtn.addEventListener("click", () => {
-        sessionStorage.removeItem("verdant_logged_in");
-        sessionStorage.removeItem("verdant_user_name");
-        sessionStorage.removeItem("verdant_user_email");
-        window.location.href = `${ROOT_PREFIX}login.html`;
-      });
+      signOutBtn.addEventListener("click", () => this.signOutCurrentModule());
 
-      actions.appendChild(homeLink);
+      actions.appendChild(companyLink);
       actions.appendChild(signOutBtn);
       footer.appendChild(note);
       footer.appendChild(actions);
@@ -1398,6 +1964,7 @@
       if (!sidebar || document.getElementById("mobile-app-bar")) return;
       const layout = sidebar.closest(".layout");
       if (!layout) return;
+      const mod = window.AgriModules.getActiveModule();
 
       const bar = document.createElement("div");
       bar.className = "mobile-app-bar";
@@ -1410,12 +1977,12 @@
             <line x1="4" y1="17" x2="20" y2="17"></line>
           </svg>
         </button>
-        <a class="mobile-app-brand" href="${ROOT_PREFIX}dashboard.html" data-kn="ಮಲೆನಾಡು ಸ್ಮಾರ್ಟ್ ಫಾರ್ಮ್ಸ್">Malnad Smart Farms</a>
+        <a class="mobile-app-brand" href="${ROOT_PREFIX}${mod.homeHref}" data-kn="${this.escapeHtml(mod.knName)}">${this.escapeHtml(mod.name)}</a>
         ${AgriI18n.createToggleHtml()}
       `;
 
       sidebar.id = "app-sidebar";
-      sidebar.setAttribute("aria-label", "App navigation menu");
+      sidebar.setAttribute("aria-label", `${mod.name} navigation menu`);
 
       const closeBtn = document.createElement("button");
       closeBtn.type = "button";
@@ -1462,14 +2029,25 @@
       const currentRel = IN_APP
         ? `app/${currentPage}${window.location.search}`
         : `${currentPage}${window.location.search}`;
+      const ownerModId = window.AgriModules.getOwnerModuleForPage(currentPage, window.location.search);
       if (sessionStorage.getItem("verdant_logged_in") !== "1") {
-        let portal = "portals/login-farming.html";
-        if (currentPage === "dairy.html") portal = "portals/login-dairy.html";
-        else if (currentPage === "smart-meter.html") portal = "portals/login-smartmeter.html";
-        else if (currentPage === "hydroponics.html" || currentPage === "polyhouse.html") portal = "portals/login-vertical.html";
-        else if (currentPage === "robotics.html") portal = "portals/login-robotics.html";
-        window.location.replace(`${ROOT_PREFIX}${portal}?next=${encodeURIComponent(currentRel)}`);
+        const portalModId = ownerModId || "farming";
+        const portalMod = window.AgriModules.getModule(portalModId);
+        const portalPath = portalMod && portalMod.portalHref ? portalMod.portalHref : "portals/login-farming.html";
+        window.location.replace(`${ROOT_PREFIX}${portalPath}?next=${encodeURIComponent(currentRel)}`);
         return;
+      }
+
+      const mod = window.AgriModules.getActiveModule();
+      const ownerMod = ownerModId ? window.AgriModules.getModule(ownerModId) : null;
+      document.body.dataset.module = mod.id;
+      document.documentElement.style.setProperty("--module-accent", mod.accent);
+      document.documentElement.style.setProperty("--module-accent-soft", mod.accentSoft);
+
+      // Update document title to start with the active module name
+      if (mod.id !== "all") {
+        const cleanTitle = document.title.replace(/^(Malnad Smart Farms App|Dairy Farm App|Smart Meter App|Vertical & Polyhouse App|Robotics Fleet App|Smart Farming App)\s*[—-]\s*/i, "");
+        document.title = cleanTitle ? `${mod.name} — ${cleanTitle}` : mod.name;
       }
 
       const storedName = sessionStorage.getItem("verdant_user_name") || "Demo Grower";
@@ -1490,11 +2068,60 @@
       if (emailEl) emailEl.textContent = storedEmail;
       if (avatarEl) avatarEl.textContent = initials;
       if (greetEl) greetEl.textContent = `Welcome back, ${storedName.split(" ")[0]}`;
-      document.querySelectorAll(".brand span").forEach((el) => {
-        if (el.textContent.trim() === "Verdant AgriOS" || el.textContent.trim() === "Malnad Smart Farms") {
-          el.textContent = "Malnad Smart Farms App";
+
+      // Brand labels in sidebar / topbar start with the module name
+      document.querySelectorAll(".brand").forEach((a) => {
+        a.setAttribute("href", `${ROOT_PREFIX}${mod.homeHref}`);
+        const span = a.querySelector("span");
+        if (span) {
+          span.textContent = mod.name;
+          span.dataset.kn = mod.knName;
         }
       });
+      document.querySelectorAll(".agrix-brand").forEach((a) => {
+        a.setAttribute("href", `${ROOT_PREFIX}${mod.homeHref}`);
+        const span = a.querySelector("span");
+        if (span) {
+          span.textContent = mod.name;
+          span.dataset.kn = mod.knName;
+        }
+      });
+
+      // Update sidebar footer card copy to match active module
+      document.querySelectorAll(".sidebar-card").forEach((card) => {
+        const titleEl = card.querySelector(".sidebar-card-title");
+        const descEl = card.querySelector("p");
+        if (titleEl) {
+          titleEl.textContent = mod.shortName;
+          titleEl.dataset.kn = mod.knShortName;
+        }
+        if (descEl && mod.cardDesc) {
+          descEl.textContent = mod.cardDesc;
+          descEl.dataset.kn = mod.cardDescKn;
+        }
+      });
+
+      // Normalize breadcrumb so its first item is the active module name
+      document.querySelectorAll(".breadcrumb").forEach((bc) => {
+        const firstLink = bc.querySelector("a.crumb-link");
+        if (firstLink && mod.id !== "all") {
+          firstLink.href = `${ROOT_PREFIX}${mod.homeHref}`;
+          firstLink.textContent = mod.name;
+          firstLink.dataset.kn = mod.knName;
+        }
+      });
+
+      // Inject subtle module badge inside greeting / subhead when scoped
+      if (mod.id !== "all") {
+        const greeting = document.querySelector(".greeting");
+        if (greeting && !greeting.querySelector(".module-active-badge")) {
+          const badge = document.createElement("div");
+          badge.className = "module-active-badge";
+          badge.dataset.kn = `${mod.icon} ${mod.knName}`;
+          badge.textContent = `${mod.icon} ${mod.name}`;
+          greeting.prepend(badge);
+        }
+      }
 
       const sidebar = document.querySelector(".sidebar");
       const mainEl = document.querySelector(".main") || document.querySelector(".agrix-window");
@@ -1503,51 +2130,13 @@
       if (nav) {
         const prevLabel = nav.previousElementSibling;
         if (prevLabel && prevLabel.classList.contains("sidebar-label")) {
-          prevLabel.textContent = "Farm Workspace";
-          prevLabel.dataset.kn = "ಕೃಷಿ ವಿಭಾಗ";
+          prevLabel.textContent = mod.shortName;
+          prevLabel.dataset.kn = mod.knShortName;
         }
-        const totalSubCats = window.AGRI_CATEGORIES.reduce((sum, c) => sum + c.subCategories.length, 0);
-        const totalItems = this.getAllCropEntries().length;
-        const isActive = (k) => activeKey === k;
-        const navItem = (href, icon, label, knLabel, badge, active) => `
-          <a class="cat-nav-item ${active ? "active" : ""}" href="${href}"${active ? ' aria-current="page"' : ""}>
-            <span class="cat-nav-left"><span aria-hidden="true">${icon}</span><span data-kn="${knLabel}">${label}</span></span>
-            <span class="cat-count">${badge}</span>
-          </a>`;
-
-        let html = `
-          ${navItem(`${ROOT_PREFIX}index.html`, "🏡", "Company Home", "ಕಂಪನಿ ಮುಖಪುಟ", "Web", false)}
-          ${navItem(`${ROOT_PREFIX}services.html`, "🛰️", "Services & Plans", "ಸೇವೆಗಳು ಮತ್ತು ಯೋಜನೆಗಳು", "Info", false)}
-          ${navItem(`${ROOT_PREFIX}dashboard.html`, "📦", "Smart App Home", "ಸ್ಮಾರ್ಟ್ ಆ್ಯಪ್ ಮುಖಪುಟ", window.AGRI_CATEGORIES.length, isActive("home"))}
-          ${navItem(`${APP_PREFIX}category.html?cat=all`, "🗂️", "All Sub-Categories", "ಎಲ್ಲಾ ಉಪ-ವಿಭಾಗಗಳು", totalSubCats, isActive("all_subcategories"))}
-          ${navItem(`${APP_PREFIX}crops.html?cat=all`, "🌍", "All Crops & Items", "ಎಲ್ಲಾ ಬೆಳೆಗಳು ಮತ್ತು ಅಂಶಗಳು", totalItems, isActive("all_crops"))}
-          <div class="sidebar-label" style="margin-top: 8px;" data-kn="ಮುಂದುವರಿದ ವ್ಯವಸ್ಥೆಗಳು">Advanced Systems</div>
-          ${navItem(`${APP_PREFIX}dairy.html`, "🐄", "Dairy Farm & Breeds", "ಡೈರಿ ಫಾರ್ಮ್ ಮತ್ತು ತಳಿಗಳು", "Herd", isActive("dairy"))}
-          ${navItem(`${APP_PREFIX}polyhouse.html`, "🏡", "Polyhouse & VPD", "ಪಾಲಿಹೌಸ್ ಮತ್ತು ವಿಪಿಡಿ", "Climate", isActive("polyhouse"))}
-          ${navItem(`${APP_PREFIX}hydroponics.html`, "🥬", "Vertical & Hydro", "ಲಂಬ ಕೃಷಿ ಮತ್ತು ಹೈಡ್ರೋ", "NFT", isActive("hydroponics"))}
-          ${navItem(`${APP_PREFIX}robotics.html`, "🤖", "Robotics & Sensors", "ರೋಬೋಟಿಕ್ಸ್ ಮತ್ತು ಸೆನ್ಸರ್", "Fleet", isActive("robotics"))}
-          ${navItem(`${APP_PREFIX}smart-meter.html`, "⚡", "Smart Meter AMI", "ಸ್ಮಾರ್ಟ್ ಮೀಟರ್", "AMI", isActive("smart_meter"))}
-          ${navItem(`${APP_PREFIX}monitoring.html`, "📡", "Crop Monitoring", "ಬೆಳೆ ಮೇಲ್ವಿಚಾರಣೆ", "IoT", isActive("monitoring"))}
-          <div class="sidebar-label" style="margin-top: 8px;" data-kn="ಜಮೀನು ಮತ್ತು ಯೋಜನೆ">Land &amp; Planners</div>
-          ${navItem(`${APP_PREFIX}land-registry.html?crop=all`, "📋", "Land Registry", "ಜಮೀನು ನೋಂದಣಿ", "Reg", isActive("land_registry"))}
-          ${navItem(`${APP_PREFIX}areca.html`, "🌴", "Areca Registry", "ಅಡಿಕೆ ಜಮೀನು", "Areca", isActive("areca"))}
-          ${navItem(`${APP_PREFIX}honey.html`, "🍯", "Honey / Apiculture", "ಜೇನು ಕೃಷಿ", "Bees", isActive("honey"))}
-          <div class="sidebar-label" style="margin-top: 8px;" data-kn="ವಿಭಾಗಗಳು">Categories</div>
-        `;
-
-        window.AGRI_CATEGORIES.forEach((cat) => {
-          const shortEn = cat.name.split(" (")[0];
-          const count = this.getCategoryItemCount(cat);
-          html += navItem(
-            `${APP_PREFIX}category.html?cat=${cat.id}`,
-            cat.icon,
-            shortEn,
-            cat.localName.split(" •")[0],
-            count,
-            isActive(cat.id)
-          );
+        nav.innerHTML = window.AgriModules.buildSidebarHtml(mod.id, activeKey, currentPage);
+        nav.querySelectorAll("[data-module-signout]").forEach((btn) => {
+          btn.addEventListener("click", () => this.signOutCurrentModule());
         });
-        nav.innerHTML = html;
       }
 
       if (sidebar) {
@@ -1577,10 +2166,16 @@
         } else {
           this.ensureDemoBar(mainEl);
         }
+
+        // Cross-module URL guard banner (Task 6 requirement 4)
+        if (mod.id !== "all" && ownerMod && ownerMod.id !== mod.id) {
+          this.ensureModuleSwitchBar(mainEl, ownerMod, mod, currentRel);
+        }
+
         this.ensureAppFooter(mainEl);
       }
 
-      // Mount global top-bar search across crops, animals, machines
+      // Mount global top-bar search scoped to active module
       const topbarActions = document.querySelector(".topbar-actions") || document.querySelector(".agrix-right-tools");
       if (topbarActions) {
         this.mountGlobalSearch(topbarActions);
@@ -1598,12 +2193,7 @@
       const logoutBtn = document.getElementById("logout-btn");
       if (logoutBtn && !logoutBtn.dataset.logoutBound) {
         logoutBtn.dataset.logoutBound = "1";
-        logoutBtn.addEventListener("click", () => {
-          sessionStorage.removeItem("verdant_logged_in");
-          sessionStorage.removeItem("verdant_user_name");
-          sessionStorage.removeItem("verdant_user_email");
-          window.location.href = `${ROOT_PREFIX}login.html`;
-        });
+        logoutBtn.addEventListener("click", () => this.signOutCurrentModule());
       }
     },
     initLandTabs(defaultTab) {
