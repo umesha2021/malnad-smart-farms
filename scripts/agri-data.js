@@ -2056,6 +2056,47 @@
         .module-tile-go{font-weight:700;color:var(--tile-accent)}</style>${tiles}`;
       sub.after(sec);
     },
+    // Smart Farming home: every sub-module as a clickable tile, right under the title (owner asked for this).
+    showFarmingModules() {
+      const esc = (t) => window.AgriHelpers.escapeHtml(t);
+      const sub = document.querySelector(".agrix-subhead");
+      if (!sub || document.getElementById("farm-modules")) return;
+      const tile = (href, icon, en, kn, note, accent, soft) => `<a class="fm-tile" href="${href}" style="--a:${accent};--s:${soft}">
+          <span class="fm-ic" aria-hidden="true">${icon}</span><span class="fm-tx"><strong data-kn="${esc(kn)}">${esc(en)}</strong>
+          <small>${esc(note)}</small></span><span class="fm-go" aria-hidden="true">→</span></a>`;
+      const tools = [
+        ["app/land-registry.html?crop=all", "📋", "Land Registry", "ಜಮೀನು ನೋಂದಣಿ", "Register land & intercrops"],
+        ["app/land-plan.html", "🗺️", "Land Plan", "ಜಮೀನು ಯೋಜನೆ", "Plan crops on your land"],
+        ["app/areca.html", "🌴", "Areca Registry", "ಅಡಿಕೆ ಜಮೀನು", "Areca gardens & intercrops"],
+        ["app/honey.html", "🍯", "Honey / Apiculture", "ಜೇನು ಕೃಷಿ", "Bee boxes & honey"],
+        ["app/crops.html?cat=all", "🌍", "All Crops", "ಎಲ್ಲಾ ಬೆಳೆಗಳು", "Search every crop guide"]
+      ].map((t) => tile(t[0], t[1], t[2], t[3], t[4], "#3f8f4f", "#e7f3ea")).join("");
+      const groups = window.AgriModules.getScopedCategories("farming").map((cat) => {
+        const tiles = cat.subCategories.map((sc) => tile(`app/crops.html?cat=${cat.id}&sub=${sc.id}`, sc.icon || cat.icon,
+          sc.name.split(" (")[0], sc.localName || sc.name, `${sc.crops.length} crops`, sc.accent || "#3f8f4f", sc.iconBg || "#e7f3ea")).join("");
+        return `<div class="fm-group"><h3><a href="app/category.html?cat=${cat.id}"><span aria-hidden="true">${cat.icon}</span>
+          <span data-kn="${esc(cat.localName.split(" •")[0])}">${esc(cat.name.split(" (")[0])}</span></a></h3><div class="fm-grid">${tiles}</div></div>`;
+      }).join("");
+      const sec = document.createElement("section");
+      sec.id = "farm-modules"; sec.setAttribute("aria-label", "Smart Farming modules");
+      sec.innerHTML = `<style>
+        #farm-modules{background:rgba(255,255,255,.96);border-radius:20px;padding:22px;margin:6px 0 24px;color:#1c2321}
+        #farm-modules h2{margin:0 0 4px;font-size:1.35rem}#farm-modules .fm-lead{margin:0 0 16px;color:#4b5563}
+        #farm-modules h3{margin:20px 0 10px;font-size:1.05rem}#farm-modules h3 a{color:#14532d;text-decoration:none;display:inline-flex;gap:8px}
+        #farm-modules h3 a:hover{text-decoration:underline}
+        .fm-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+        .fm-tile{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:14px;background:#fff;border:1px solid #e5e7eb;
+          border-left:5px solid var(--a);color:#1c2321;text-decoration:none;transition:transform .12s,box-shadow .12s}
+        .fm-tile:hover,.fm-tile:focus-visible{transform:translateY(-2px);box-shadow:0 6px 16px rgba(15,61,46,.14)}
+        .fm-ic{font-size:24px;width:44px;height:44px;flex:none;display:grid;place-items:center;border-radius:12px;background:var(--s)}
+        .fm-tx{display:flex;flex-direction:column;flex:1;min-width:0}.fm-tx strong{font-size:.98rem}.fm-tx small{color:#6b7280}
+        .fm-go{color:var(--a);font-weight:700}
+        @media(max-width:600px){#farm-modules{padding:16px}.fm-grid{grid-template-columns:1fr}}</style>
+        <h2 data-kn="ಸ್ಮಾರ್ಟ್ ಫಾರ್ಮಿಂಗ್‌ನ ಎಲ್ಲಾ ವಿಭಾಗಗಳು">All Smart Farming Modules</h2>
+        <p class="fm-lead" data-kn="ಯಾವುದೇ ಪೆಟ್ಟಿಗೆ ಒತ್ತಿ, ಅದು ತೆರೆಯುತ್ತದೆ.">Tap any box to open it.</p>
+        <h3><span aria-hidden="true">🧰</span> <span data-kn="ಜಮೀನು ಮತ್ತು ಯೋಜನೆ">Land & Planners</span></h3><div class="fm-grid">${tools}</div>${groups}`;
+      sub.after(sec);
+    },
     initShell(activeKey) {
       const currentPage = window.location.pathname.split("/").pop() || "dashboard.html";
       const currentRel = IN_APP
@@ -2074,6 +2115,7 @@
       const ownerMod = ownerModId ? window.AgriModules.getModule(ownerModId) : null;
       document.body.dataset.module = mod.id;
       if (currentPage === "dashboard.html" && mod.id === "all") this.showModuleLauncher();
+      if (currentPage === "dashboard.html" && mod.id === "farming") this.showFarmingModules();
       document.documentElement.style.setProperty("--module-accent", mod.accent);
       document.documentElement.style.setProperty("--module-accent-soft", mod.accentSoft);
 
