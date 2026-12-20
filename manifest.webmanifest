@@ -1,0 +1,25 @@
+{
+  "name": "Malnad Smart Farms",
+  "short_name": "Smart Farms",
+  "description": "Crop guides, dairy, smart meter, vertical farming and robotics modules for farmers, in English and Kannada.",
+  "id": "./",
+  "start_url": "./login.html?source=app",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#071a11",
+  "theme_color": "#0f3d2e",
+  "lang": "en-IN",
+  "categories": ["agriculture", "productivity", "education"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-192-maskable.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
+    { "src": "icons/icon-512-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Smart Farming", "url": "./app/farming.html?module=farming", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Dairy Farm", "url": "./app/dairy.html?module=dairy", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Land Registry", "url": "./app/land-registry.html?crop=all&module=farming", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] }
+  ]
+}

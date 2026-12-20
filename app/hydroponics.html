@@ -84,6 +84,10 @@
       .calc-fields { grid-template-columns: 1fr; }
     }
   </style>
+  <link rel="manifest" href="../manifest.webmanifest" />
+  <meta name="theme-color" content="#0f3d2e" />
+  <link rel="apple-touch-icon" href="../icons/icon-180.png" />
+  <script>if ("serviceWorker" in navigator) addEventListener("load", () => navigator.serviceWorker.register("../sw.js").catch(() => {}));</script>
 </head>
 <body>
   <div class="layout">
@@ -220,7 +224,7 @@
     </main>
   </div>
 
-  <script src="../scripts/agri-data.js?v=20"></script>
+  <script src="../scripts/agri-data.js?v=21"></script>
   <script>
     window.AgriHelpers.initShell("hydroponics");
 

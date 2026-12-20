@@ -2121,6 +2121,40 @@
         <div class="fm-tools">${tools}</div><div class="fm-cards">${cards}</div>`;
       sub.after(sec);
     },
+    // Android-style bottom bar on phones (app pages only): Home, this module, Search, Menu.
+    addBottomBar(mod, currentPage) {
+      if (document.getElementById("msf-bottom")) return;
+      const homeHref = `${ROOT_PREFIX}app/modules.html?module=all`;
+      const modHref = mod.id === "all" ? homeHref : `${ROOT_PREFIX}${mod.homeHref}`;
+      const onHome = currentPage === "modules.html";
+      const onMod = !onHome && modHref.endsWith(currentPage);
+      const bar = document.createElement("nav");
+      bar.id = "msf-bottom"; bar.setAttribute("aria-label", "App navigation");
+      bar.innerHTML = `<style>
+        #msf-bottom{display:none}
+        @media(max-width:760px){
+          #msf-bottom{display:grid;grid-template-columns:repeat(4,1fr);position:fixed;left:0;right:0;bottom:0;z-index:900;
+            background:rgba(7,26,17,.96);backdrop-filter:blur(12px);border-top:1px solid rgba(255,255,255,.12);padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
+          #msf-bottom a,#msf-bottom button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 0;border:0;background:none;color:rgba(255,255,255,.72);
+            font:600 .7rem/1.1 inherit;text-decoration:none;border-radius:14px;cursor:pointer}
+          #msf-bottom .ic{font-size:1.25rem;width:48px;height:28px;display:grid;place-items:center;border-radius:999px}
+          #msf-bottom .on{color:#fff}#msf-bottom .on .ic{background:rgba(212,243,75,.22)}
+          body{padding-bottom:76px}
+        }</style>
+        <a href="${homeHref}" class="${onHome ? "on" : ""}"><span class="ic" aria-hidden="true">🏠</span><span data-kn="ಮುಖಪುಟ">Home</span></a>
+        <a href="${modHref}" class="${onMod ? "on" : ""}"><span class="ic" aria-hidden="true">${mod.id === "all" ? "🧩" : mod.icon}</span><span data-kn="${window.AgriHelpers.escapeHtml(mod.id === "all" ? "ವಿಭಾಗಗಳು" : mod.knShortName)}">${window.AgriHelpers.escapeHtml(mod.id === "all" ? "Modules" : mod.shortName)}</span></a>
+        <button type="button" data-act="search"><span class="ic" aria-hidden="true">🔍</span><span data-kn="ಹುಡುಕಿ">Search</span></button>
+        <button type="button" data-act="menu"><span class="ic" aria-hidden="true">☰</span><span data-kn="ಮೆನು">Menu</span></button>`;
+      bar.querySelector('[data-act="search"]').addEventListener("click", () => {
+        const inp = document.querySelector('.topbar input[type="search"], .topbar input[type="text"], input[placeholder^="Search"]');
+        if (inp) { inp.scrollIntoView({ block: "center" }); inp.focus(); }
+      });
+      bar.querySelector('[data-act="menu"]').addEventListener("click", () => {
+        const b = document.getElementById("app-menu-btn") || document.getElementById("dash-menu-btn");
+        if (b) b.click();
+      });
+      document.body.appendChild(bar);
+    },
     initShell(activeKey) {
       const currentPage = window.location.pathname.split("/").pop() || "dashboard.html";
       const currentRel = IN_APP
@@ -2138,6 +2172,7 @@
       const mod = window.AgriModules.getActiveModule();
       const ownerMod = ownerModId ? window.AgriModules.getModule(ownerModId) : null;
       document.body.dataset.module = mod.id;
+      this.addBottomBar(mod, currentPage);
       if (currentPage === "dashboard.html" && mod.id === "all") { window.location.replace(`${ROOT_PREFIX}app/modules.html`); return; }
       if (currentPage === "dashboard.html" && mod.id === "farming") { window.location.replace(`${ROOT_PREFIX}app/farming.html`); return; }
       document.documentElement.style.setProperty("--module-accent", mod.accent);
