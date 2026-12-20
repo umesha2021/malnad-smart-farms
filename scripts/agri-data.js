@@ -2056,45 +2056,68 @@
         .module-tile-go{font-weight:700;color:var(--tile-accent)}</style>${tiles}`;
       sub.after(sec);
     },
-    // Smart Farming home: every sub-module as a clickable tile, right under the title (owner asked for this).
+    // Smart Farming home: every sub-module, in the same dark-glass style as the dashboard cards.
     showFarmingModules() {
       const esc = (t) => window.AgriHelpers.escapeHtml(t);
       const sub = document.querySelector(".agrix-subhead");
       if (!sub || document.getElementById("farm-modules")) return;
-      const tile = (href, icon, en, kn, note, accent, soft) => `<a class="fm-tile" href="${href}" style="--a:${accent};--s:${soft}">
-          <span class="fm-ic" aria-hidden="true">${icon}</span><span class="fm-tx"><strong data-kn="${esc(kn)}">${esc(en)}</strong>
-          <small>${esc(note)}</small></span><span class="fm-go" aria-hidden="true">→</span></a>`;
+      const cats = window.AgriModules.getScopedCategories("farming");
+      const totalSubs = cats.reduce((n, c) => n + c.subCategories.length, 0);
+      const totalCrops = cats.reduce((n, c) => n + c.subCategories.reduce((m, sc) => m + sc.crops.length, 0), 0);
       const tools = [
-        ["app/land-registry.html?crop=all", "📋", "Land Registry", "ಜಮೀನು ನೋಂದಣಿ", "Register land & intercrops"],
-        ["app/land-plan.html", "🗺️", "Land Plan", "ಜಮೀನು ಯೋಜನೆ", "Plan crops on your land"],
-        ["app/areca.html", "🌴", "Areca Registry", "ಅಡಿಕೆ ಜಮೀನು", "Areca gardens & intercrops"],
-        ["app/honey.html", "🍯", "Honey / Apiculture", "ಜೇನು ಕೃಷಿ", "Bee boxes & honey"],
-        ["app/crops.html?cat=all", "🌍", "All Crops", "ಎಲ್ಲಾ ಬೆಳೆಗಳು", "Search every crop guide"]
-      ].map((t) => tile(t[0], t[1], t[2], t[3], t[4], "#3f8f4f", "#e7f3ea")).join("");
-      const groups = window.AgriModules.getScopedCategories("farming").map((cat) => {
-        const tiles = cat.subCategories.map((sc) => tile(`app/crops.html?cat=${cat.id}&sub=${sc.id}`, sc.icon || cat.icon,
-          sc.name.split(" (")[0], sc.localName || sc.name, `${sc.crops.length} crops`, sc.accent || "#3f8f4f", sc.iconBg || "#e7f3ea")).join("");
-        return `<div class="fm-group"><h3><a href="app/category.html?cat=${cat.id}"><span aria-hidden="true">${cat.icon}</span>
-          <span data-kn="${esc(cat.localName.split(" •")[0])}">${esc(cat.name.split(" (")[0])}</span></a></h3><div class="fm-grid">${tiles}</div></div>`;
+        ["app/land-registry.html?crop=all", "📋", "Land Registry", "ಜಮೀನು ನೋಂದಣಿ"],
+        ["app/land-plan.html", "🗺️", "Land Plan", "ಜಮೀನು ಯೋಜನೆ"],
+        ["app/areca.html", "🌴", "Areca", "ಅಡಿಕೆ"],
+        ["app/honey.html", "🍯", "Honey", "ಜೇನು"],
+        ["app/crops.html?cat=all", "🌍", "All Crops", "ಎಲ್ಲಾ ಬೆಳೆಗಳು"]
+      ].map((t) => `<a class="fm-tool" href="${t[0]}"><span class="fm-tool-ic" aria-hidden="true">${t[1]}</span><span data-kn="${esc(t[3])}">${esc(t[2])}</span></a>`).join("");
+      const cards = cats.map((cat) => {
+        const n = cat.subCategories.reduce((m, sc) => m + sc.crops.length, 0);
+        const chips = cat.subCategories.map((sc) => `<a class="fm-chip" href="app/crops.html?cat=${cat.id}&sub=${sc.id}">
+            <span aria-hidden="true">${sc.icon || cat.icon}</span><span class="fm-chip-name" data-kn="${esc(sc.localName || sc.name)}">${esc(sc.name.split(" (")[0])}</span>
+            <span class="fm-chip-n">${sc.crops.length}</span></a>`).join("");
+        return `<article class="fm-card">
+          <a class="fm-card-head" href="app/category.html?cat=${cat.id}">
+            <span class="fm-card-ic" aria-hidden="true">${cat.icon}</span>
+            <span class="fm-card-tt"><strong data-kn="${esc(cat.localName.split(" •")[0])}">${esc(cat.name.split(" (")[0])}</strong>
+            <small><span>${cat.subCategories.length}</span> <span data-kn="ಉಪ-ವಿಭಾಗ">sub-modules</span> · <span>${n}</span> <span data-kn="ಬೆಳೆಗಳು">crops</span></small></span>
+            <span class="fm-open" aria-hidden="true">↗</span></a>
+          <div class="fm-chips">${chips}</div></article>`;
       }).join("");
       const sec = document.createElement("section");
       sec.id = "farm-modules"; sec.setAttribute("aria-label", "Smart Farming modules");
       sec.innerHTML = `<style>
-        #farm-modules{background:rgba(255,255,255,.96);border-radius:20px;padding:22px;margin:6px 0 24px;color:#1c2321}
-        #farm-modules h2{margin:0 0 4px;font-size:1.35rem}#farm-modules .fm-lead{margin:0 0 16px;color:#4b5563}
-        #farm-modules h3{margin:20px 0 10px;font-size:1.05rem}#farm-modules h3 a{color:#14532d;text-decoration:none;display:inline-flex;gap:8px}
-        #farm-modules h3 a:hover{text-decoration:underline}
-        .fm-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
-        .fm-tile{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:14px;background:#fff;border:1px solid #e5e7eb;
-          border-left:5px solid var(--a);color:#1c2321;text-decoration:none;transition:transform .12s,box-shadow .12s}
-        .fm-tile:hover,.fm-tile:focus-visible{transform:translateY(-2px);box-shadow:0 6px 16px rgba(15,61,46,.14)}
-        .fm-ic{font-size:24px;width:44px;height:44px;flex:none;display:grid;place-items:center;border-radius:12px;background:var(--s)}
-        .fm-tx{display:flex;flex-direction:column;flex:1;min-width:0}.fm-tx strong{font-size:.98rem}.fm-tx small{color:#6b7280}
-        .fm-go{color:var(--a);font-weight:700}
-        @media(max-width:600px){#farm-modules{padding:16px}.fm-grid{grid-template-columns:1fr}}</style>
-        <h2 data-kn="ಸ್ಮಾರ್ಟ್ ಫಾರ್ಮಿಂಗ್‌ನ ಎಲ್ಲಾ ವಿಭಾಗಗಳು">All Smart Farming Modules</h2>
-        <p class="fm-lead" data-kn="ಯಾವುದೇ ಪೆಟ್ಟಿಗೆ ಒತ್ತಿ, ಅದು ತೆರೆಯುತ್ತದೆ.">Tap any box to open it.</p>
-        <h3><span aria-hidden="true">🧰</span> <span data-kn="ಜಮೀನು ಮತ್ತು ಯೋಜನೆ">Land & Planners</span></h3><div class="fm-grid">${tools}</div>${groups}`;
+        #farm-modules{margin:4px 0 26px;color:#fff}
+        .fm-top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:14px}
+        .fm-top h2{margin:0;font-size:1.25rem;color:#fff}.fm-top p{margin:4px 0 0;color:rgba(255,255,255,.7);font-size:.92rem}
+        .fm-stats{display:flex;gap:10px}.fm-stat{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:14px;padding:8px 14px;text-align:center}
+        .fm-stat b{display:block;font-size:1.25rem;color:#d4f34b}.fm-stat span{font-size:.75rem;color:rgba(255,255,255,.72)}
+        .fm-tools{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-bottom:16px}
+        .fm-tool{display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:16px;text-decoration:none;color:#fff;font-weight:600;
+          background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);transition:background .15s,transform .15s}
+        .fm-tool:hover,.fm-tool:focus-visible{background:linear-gradient(135deg,#d4f34b,#8cd644);color:#081c13;transform:translateY(-2px)}
+        .fm-tool-ic{font-size:20px;width:38px;height:38px;display:grid;place-items:center;border-radius:12px;background:rgba(255,255,255,.12);flex:none}
+        .fm-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+        .fm-card{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:22px;padding:18px;box-shadow:inset 0 1px 0 rgba(255,255,255,.1);
+          display:flex;flex-direction:column;gap:14px}
+        .fm-card-head{display:flex;align-items:center;gap:12px;text-decoration:none;color:#fff}
+        .fm-card-ic{font-size:26px;width:50px;height:50px;display:grid;place-items:center;border-radius:15px;background:rgba(212,243,75,.16);flex:none}
+        .fm-card-tt{display:flex;flex-direction:column;flex:1;min-width:0}.fm-card-tt strong{font-size:1.05rem}.fm-card-tt small{color:rgba(255,255,255,.7)}
+        .fm-open{width:32px;height:32px;display:grid;place-items:center;border-radius:50%;background:#d4f34b;color:#081c13;font-weight:800;flex:none}
+        .fm-card-head:hover strong{text-decoration:underline}
+        .fm-chips{display:flex;flex-wrap:wrap;gap:8px}
+        .fm-chip{display:inline-flex;align-items:center;gap:6px;padding:7px 10px;border-radius:999px;text-decoration:none;color:#fff;font-size:.88rem;
+          background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);transition:background .12s}
+        .fm-chip:hover,.fm-chip:focus-visible{background:rgba(212,243,75,.22);border-color:#d4f34b}
+        .fm-chip-n{background:rgba(255,255,255,.16);border-radius:999px;padding:1px 7px;font-size:.75rem;font-weight:700}
+        @media(max-width:1100px){.fm-cards{grid-template-columns:repeat(2,1fr)}.fm-tools{grid-template-columns:repeat(3,1fr)}}
+        @media(max-width:640px){.fm-cards{grid-template-columns:1fr}.fm-tools{grid-template-columns:repeat(2,1fr)}.fm-stats{width:100%}.fm-stat{flex:1}}</style>
+        <div class="fm-top"><div><h2 data-kn="ಸ್ಮಾರ್ಟ್ ಫಾರ್ಮಿಂಗ್ ವಿಭಾಗಗಳು">Smart Farming Modules</h2>
+          <p data-kn="ಯಾವುದೇ ವಿಭಾಗ ಅಥವಾ ಉಪ-ವಿಭಾಗ ಒತ್ತಿ ತೆರೆಯಿರಿ.">Tap any module or sub-module to open it.</p></div>
+          <div class="fm-stats"><div class="fm-stat"><b>${cats.length}</b><span data-kn="ವಿಭಾಗಗಳು">Modules</span></div>
+          <div class="fm-stat"><b>${totalSubs}</b><span data-kn="ಉಪ-ವಿಭಾಗಗಳು">Sub-modules</span></div>
+          <div class="fm-stat"><b>${totalCrops}</b><span data-kn="ಬೆಳೆ ಮಾರ್ಗದರ್ಶಿ">Crop guides</span></div></div></div>
+        <div class="fm-tools">${tools}</div><div class="fm-cards">${cards}</div>`;
       sub.after(sec);
     },
     initShell(activeKey) {
