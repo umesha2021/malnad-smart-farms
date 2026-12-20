@@ -1256,11 +1256,22 @@
     getActiveModuleId() {
       try {
         const val = sessionStorage.getItem(this.STORAGE_KEY);
-        if (val && Object.prototype.hasOwnProperty.call(MSF_MODULES, val)) {
+        if (val && Object.prototype.hasOwnProperty.call(MSF_MODULES, val) && val !== "all") {
           return val;
         }
       } catch {
         // ignore storage errors
+      }
+      // Main-login users ("all"): a module page still shows ONLY its own module (owner: "if I click Dairy, only dairy").
+      // The full menu stays on the dashboard launcher and on shared pages (crops/category with cat=all).
+      try {
+        const page = (window.location.pathname.split("/").pop() || "dashboard.html").toLowerCase();
+        if (page !== "dashboard.html") {
+          const owner = this.getOwnerModuleForPage(page, window.location.search);
+          if (owner && Object.prototype.hasOwnProperty.call(MSF_MODULES, owner)) return owner;
+        }
+      } catch {
+        // ignore
       }
       return "all";
     },
