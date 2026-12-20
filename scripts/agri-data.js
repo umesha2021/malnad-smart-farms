@@ -1760,3 +1760,21 @@
     }
   };
 })();
+
+/* Demo notice (added 2026-12-20): every app page shows that its numbers are sample data, not real farm readings. */
+(function () {
+  function addNotice() {
+    if (document.getElementById("demo-data-notice")) return;
+    var kn = (localStorage.getItem("msf_lang") || localStorage.getItem("lang") || "") === "kn";
+    var n = document.createElement("div");
+    n.id = "demo-data-notice";
+    n.setAttribute("role", "note");
+    n.textContent = kn ? "ಡೆಮೋ ಆ್ಯಪ್ · ಇಲ್ಲಿನ ಸಂಖ್ಯೆಗಳು ಮಾದರಿ ಮಾತ್ರ, ನಿಜವಾದ ಜಮೀನಿನ ಮಾಹಿತಿ ಅಲ್ಲ"
+                     : "Demo app · numbers shown here are sample data, not real farm readings";
+    n.style.cssText = "position:fixed;left:50%;bottom:12px;transform:translateX(-50%);z-index:9999;" +
+      "background:#e0a526;color:#1c2321;font:600 13px/1.3 system-ui,sans-serif;padding:7px 14px;" +
+      "border-radius:999px;box-shadow:0 4px 14px rgba(0,0,0,.25);max-width:calc(100% - 24px);text-align:center;pointer-events:none;";
+    document.body.appendChild(n);
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", addNotice); else addNotice();
+})();
