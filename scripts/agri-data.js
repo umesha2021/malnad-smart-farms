@@ -1411,7 +1411,7 @@
     buildSidebarHtml(modId, activeKey, currentPage) {
       const inner = this.buildModuleSidebarHtml(modId, activeKey, currentPage);
       if (modId === "all") return inner;
-      const back = `<a class="cat-nav-item" href="${ROOT_PREFIX}dashboard.html?module=all"><span class="cat-nav-left"><span aria-hidden="true">⬅️</span><span data-kn="ಎಲ್ಲಾ ವಿಭಾಗಗಳು">All Modules</span></span></a>`;
+      const back = `<a class="cat-nav-item" href="${ROOT_PREFIX}app/modules.html?module=all"><span class="cat-nav-left"><span aria-hidden="true">⬅️</span><span data-kn="ಎಲ್ಲಾ ವಿಭಾಗಗಳು">All Modules</span></span></a>`;
       return back + inner;
     },
     buildModuleSidebarHtml(modId, activeKey, currentPage) {
@@ -1569,7 +1569,7 @@
 
       // "all" = the app home: one entry per module; each module then shows only its own things (owner's rule).
       let html = `
-        ${navItem(`${ROOT_PREFIX}dashboard.html?module=all`, "🌿", "App Home: All Modules", "ಆ್ಯಪ್ ಮುಖಪುಟ: ಎಲ್ಲಾ ವಿಭಾಗಗಳು", null, currentPage === "dashboard.html")}
+        ${navItem(`${APP_PREFIX}modules.html?module=all`, "🌿", "App Home: All Modules", "ಆ್ಯಪ್ ಮುಖಪುಟ: ಎಲ್ಲಾ ವಿಭಾಗಗಳು", null, currentPage === "modules.html")}
         ${sectionLabel("Modules", "ವಿಭಾಗಗಳು")}
       `;
       ["farming", "dairy", "smartmeter", "vertical", "robotics"].forEach((id) => {
@@ -2138,7 +2138,7 @@
       const mod = window.AgriModules.getActiveModule();
       const ownerMod = ownerModId ? window.AgriModules.getModule(ownerModId) : null;
       document.body.dataset.module = mod.id;
-      if (currentPage === "dashboard.html" && mod.id === "all") this.showModuleLauncher();
+      if (currentPage === "dashboard.html" && mod.id === "all") { window.location.replace(`${ROOT_PREFIX}app/modules.html`); return; }
       if (currentPage === "dashboard.html" && mod.id === "farming") { window.location.replace(`${ROOT_PREFIX}app/farming.html`); return; }
       document.documentElement.style.setProperty("--module-accent", mod.accent);
       document.documentElement.style.setProperty("--module-accent-soft", mod.accentSoft);
