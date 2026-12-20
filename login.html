@@ -611,53 +611,6 @@
       transform: translateY(-1px);
     }
 
-    .divider {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      margin: 22px 0;
-      color: var(--text-muted);
-      font-size: 0.8rem;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-    }
-
-    .divider::before,
-    .divider::after {
-      content: "";
-      flex: 1;
-      height: 1px;
-      background: var(--border);
-    }
-
-    .alt-actions {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-    }
-
-    .alt-btn {
-      height: 42px;
-      border: 1.5px solid var(--border);
-      background: #ffffff;
-      border-radius: var(--radius-md);
-      font-size: 0.86rem;
-      font-weight: 600;
-      color: var(--text-primary);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      cursor: pointer;
-      transition: border-color 0.15s ease, background 0.15s ease;
-    }
-
-    .alt-btn:hover {
-      border-color: #9dc2aa;
-      background: #f3f9f5;
-      transform: translateY(-1px);
-    }
-
     .security-note {
       margin-top: 20px;
       padding-top: 16px;
@@ -740,8 +693,7 @@
     }
 
     @media (max-width: 480px) {
-      .field-metrics,
-      .alt-actions {
+      .field-metrics {
         grid-template-columns: 1fr;
       }
       .form-container {
@@ -1047,12 +999,6 @@
     forgotBtn.addEventListener("click", () => {
       const email = emailInput.value.trim();
       showToast(email ? `Password reset link prepared for ${email}` : "Enter your email above to receive a reset link.");
-    });
-
-    document.querySelectorAll(".alt-btn").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        showToast(`${btn.dataset.provider} sign-in selected.`);
-      });
     });
 
     function getSafeNextUrl() {

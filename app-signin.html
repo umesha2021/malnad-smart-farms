@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Sign in — Malnad Smart Farms App</title>
+  <meta name="description" content="Sign in to the Malnad Smart Farms demo app to explore crop guides, dairy, smart meter, vertical farming, and robotics modules." />
+  <meta property="og:title" content="Sign in — Malnad Smart Farms App" />
+  <meta property="og:description" content="Demo sign-in for Malnad Smart Farms App (English and Kannada)." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="assets/hero-farm.jpg" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f3d2e'/%3E%3Cpath d='M9 24c1-9 6-14 14-16-1 8-6 14-14 16z' fill='%23e0a526'/%3E%3Cpath d='M9 24l9-9' stroke='%230f3d2e' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Kannada:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Poppins:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles/app-auth.css?v=1" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <meta name="theme-color" content="#0f3d2e" />
+  <link rel="apple-touch-icon" href="icons/icon-180.png" />
+  <script>if ("serviceWorker" in navigator) addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));</script>
+</head>
+<body data-title-kn="ಸೈನ್ ಇನ್ — ಮಲೆನಾಡು ಸ್ಮಾರ್ಟ್ ಫಾರ್ಮ್ಸ್ ಆ್ಯಪ್">
+  <main class="phone-frame" aria-label="Sign in to Malnad Smart Farms">
+    <section class="auth-hero-band" aria-label="Malnad Smart Farms">
+      <img class="auth-hero-img" src="assets/hero-farm.jpg" alt="Green hills and farmland at sunrise" width="1600" height="900" />
+      <div class="auth-hero-scrim" aria-hidden="true"></div>
+
+      <header class="auth-topbar">
+        <a class="back-chip" href="app-welcome.html" aria-label="Back to welcome" data-kn-aria-label="ಸ್ವಾಗತ ಪುಟಕ್ಕೆ ಹಿಂತಿರುಗಿ">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m15 18-6-6 6-6" />
+          </svg>
+        </a>
+        <div class="lang-toggle" role="group" aria-label="Language switch">
+          <button type="button" class="lang-btn" data-lang-btn="kn" aria-pressed="false" lang="kn">ಕನ್ನಡ</button>
+          <button type="button" class="lang-btn active" data-lang-btn="en" aria-pressed="true">EN</button>
+        </div>
+      </header>
+
+      <div class="hero-brand-caption">
+        <div class="leaf-mark leaf-mark-sm" aria-hidden="true">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#d4f34b" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z" />
+            <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12" />
+          </svg>
+        </div>
+        <div>
+          <span class="auth-brand-name" data-kn="ಮಲೆನಾಡು ಸ್ಮಾರ್ಟ್ ಫಾರ್ಮ್ಸ್">Malnad Smart Farms</span>
+          <span class="hero-brand-tag" data-kn="ಪ್ರತಿ ರೈತನಿಗಾಗಿ">FOR EVERY FARMER</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="auth-sheet" aria-labelledby="signin-heading">
+      <div class="sheet-handle" aria-hidden="true"></div>
+      <h1 class="sheet-title" id="signin-heading" data-kn="ಮತ್ತೆ ಸುಸ್ವಾಗತ">Welcome Back</h1>
+      <p class="sheet-subtitle" data-kn="ನಿಮ್ಮ ಕೃಷಿ ಕಾರ್ಯಸ್ಥಳ ತೆರೆಯಲು ಸೈನ್ ಇನ್ ಮಾಡಿ.">
+        Sign in to open your farming workspace.
+      </p>
+
+      <p class="demo-note" role="note" data-kn="ಡೆಮೋ ಆ್ಯಪ್: ಇನ್ನೂ ನಿಜವಾದ ಖಾತೆಗಳಿಲ್ಲ. ಯಾವುದೇ ಮಾನ್ಯ ಇಮೇಲ್ ಮತ್ತು 6+ ಅಕ್ಷರಗಳ ಪಾಸ್‌ವರ್ಡ್ (ಉದಾ: demo123) ಬಳಸಿ.">
+        Demo app: no real accounts yet. Use any valid email and a 6+ character password (e.g. demo123).
+      </p>
+
+      <form class="auth-form" id="signin-form" novalidate>
+        <div class="field-group">
+          <label class="field-label" for="signin-email" data-kn="ಇಮೇಲ್">Email</label>
+          <div class="input-box">
+            <span class="input-icon-left" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" />
+                <circle cx="12" cy="7" r="4" />
+              </svg>
+            </span>
+            <input
+              class="auth-input"
+              type="email"
+              id="signin-email"
+              name="email"
+              placeholder="you@example.com"
+              autocomplete="email"
+              inputmode="email"
+              required
+            />
+          </div>
+          <p class="field-error" id="email-err" role="alert" hidden data-kn="ದಯವಿಟ್ಟು ಸರಿಯಾದ ಇಮೇಲ್ ವಿಳಾಸ ನಮೂದಿಸಿ.">
+            Please enter a valid email address.
+          </p>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="signin-password" data-kn="ಪಾಸ್‌ವರ್ಡ್">Password</label>
+          <div class="input-box">
+            <span class="input-icon-left" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect width="18" height="11" x="3" y="11" rx="2" ry="2" />
+                <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+              </svg>
+            </span>
+            <input
+              class="auth-input has-eye"
+              type="password"
+              id="signin-password"
+              name="password"
+              placeholder="demo123 (6+ characters)"
+              data-kn-placeholder="demo123 (6+ ಅಕ್ಷರಗಳು)"
+              autocomplete="current-password"
+              required
+            />
+            <button
+              type="button"
+              class="eye-btn"
+              id="signin-eye"
+              aria-label="Show password"
+              data-kn-aria-label="ಪಾಸ್‌ವರ್ಡ್ ತೋರಿಸಿ"
+              aria-pressed="false"
+            >
+              <svg data-eye-open width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z" />
+                <circle cx="12" cy="12" r="3" />
+              </svg>
+              <svg data-eye-closed hidden width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M9.88 9.88a3 3 0 1 0 4.24 4.24" />
+                <path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68" />
+                <path d="M6.61 6.61A13.526 13.526 0 0 0 2 12s3 7 10 7a9.74 9.74 0 0 0 5.39-1.61" />
+                <line x1="2" x2="22" y1="2" y2="22" />
+              </svg>
+            </button>
+          </div>
+          <p class="field-hint" data-kn="ಡೆಮೋ ಸೂಚನೆ: demo123 ಅಥವಾ ಯಾವುದೇ 6+ ಅಕ್ಷರಗಳ ಪಾಸ್‌ವರ್ಡ್ ಕೆಲಸ ಮಾಡುತ್ತದೆ.">
+            Demo hint: demo123 or any 6+ characters works.
+          </p>
+          <p class="field-error" id="pass-err" role="alert" hidden data-kn="ಪಾಸ್‌ವರ್ಡ್ ಕನಿಷ್ಠ 6 ಅಕ್ಷರಗಳಾಗಿರಬೇಕು.">
+            Password must be at least 6 characters.
+          </p>
+        </div>
+
+        <div class="meta-row">
+          <label class="check-label" for="remember-email">
+            <input type="checkbox" id="remember-email" />
+            <span data-kn="ನನ್ನನ್ನು ನೆನಪಿಡಿ">Remember me</span>
+          </label>
+          <button
+            type="button"
+            class="text-action-btn"
+            id="forgot-btn"
+            aria-expanded="false"
+            aria-controls="forgot-note"
+            data-kn="ಪಾಸ್‌ವರ್ಡ್ ಮರೆತಿದ್ದೀರಾ?"
+          >
+            Forgot password?
+          </button>
+        </div>
+
+        <p class="inline-note is-gold" id="forgot-note" role="status" hidden data-kn="ಡೆಮೋ ಆ್ಯಪ್: 6+ ಅಕ್ಷರಗಳ ಯಾವುದೇ ಪಾಸ್‌ವರ್ಡ್ ಕೆಲಸ ಮಾಡುತ್ತದೆ. ನಿಜವಾದ ಖಾತೆಗಳು ಶೀಘ್ರದಲ್ಲೇ ಬರಲಿವೆ.">
+          Demo app: any password of 6+ characters works. Real accounts are coming.
+        </p>
+
+        <button type="submit" class="btn-pill btn-pill-primary" id="signin-submit">
+          <span id="signin-submit-label" data-kn="ಸೈನ್ ಇನ್">Sign in</span>
+        </button>
+      </form>
+
+      <p class="module-links-box">
+        <span data-kn="ಮಾಡ್ಯೂಲ್ ಲಾಗಿನ್‌ಗಳು:">Module logins:</span>
+        <a href="portals/login-farming.html" data-kn="ಕೃಷಿ">Farming</a>
+        <span class="module-sep" aria-hidden="true">&middot;</span>
+        <a href="portals/login-dairy.html" data-kn="ಹೈನುಗಾರಿಕೆ">Dairy</a>
+        <span class="module-sep" aria-hidden="true">&middot;</span>
+        <a href="portals/login-smartmeter.html" data-kn="ಸ್ಮಾರ್ಟ್ ಮೀಟರ್">Smart Meter</a>
+        <span class="module-sep" aria-hidden="true">&middot;</span>
+        <a href="portals/login-vertical.html" data-kn="ವರ್ಟಿಕಲ್">Vertical</a>
+        <span class="module-sep" aria-hidden="true">&middot;</span>
+        <a href="portals/login-robotics.html" data-kn="ರೋಬೋಟಿಕ್ಸ್">Robotics</a>
+      </p>
+
+      <p class="sheet-footer">
+        <span data-kn="ಖಾತೆ ಇಲ್ಲವೇ?">Don&rsquo;t have an account?</span>
+        <a id="to-signup-link" href="app-signup.html" data-kn="ಸೈನ್ ಅಪ್">Sign up</a>
+      </p>
+    </section>
+  </main>
+
+  <script src="scripts/app-auth.js?v=1"></script>
+  <script>
+    (() => {
+      const auth = window.MsfAppAuth;
+      const form = document.getElementById("signin-form");
+      const emailInput = document.getElementById("signin-email");
+      const passInput = document.getElementById("signin-password");
+      const rememberBox = document.getElementById("remember-email");
+      const forgotBtn = document.getElementById("forgot-btn");
+      const forgotNote = document.getElementById("forgot-note");
+      const emailErr = document.getElementById("email-err");
+      const passErr = document.getElementById("pass-err");
+      const submitBtn = document.getElementById("signin-submit");
+      const submitLabel = document.getElementById("signin-submit-label");
+      const toSignupLink = document.getElementById("to-signup-link");
+
+      auth.bindPasswordEye("signin-password", "signin-eye");
+
+      const rawNext = new URLSearchParams(window.location.search).get("next") || "";
+      if (rawNext && auth.getSafeNextUrl("") !== "") {
+        toSignupLink.href = "app-signup.html?next=" + encodeURIComponent(rawNext.trim());
+      }
+
+      // Pre-fill remembered email only (never password)
+      const savedEmail = auth.getRememberedEmail();
+      if (savedEmail) {
+        emailInput.value = savedEmail;
+        rememberBox.checked = true;
+      }
+
+      forgotBtn.addEventListener("click", () => {
+        const show = forgotNote.hidden;
+        forgotNote.hidden = !show;
+        forgotBtn.setAttribute("aria-expanded", String(show));
+      });
+
+      const clearErrors = () => {
+        emailInput.classList.remove("is-invalid");
+        passInput.classList.remove("is-invalid");
+        emailErr.hidden = true;
+        passErr.hidden = true;
+      };
+
+      form.addEventListener("submit", (event) => {
+        event.preventDefault();
+        clearErrors();
+
+        const cleanEmail = emailInput.value.trim();
+        let valid = true;
+
+        if (!auth.EMAIL_RE.test(cleanEmail)) {
+          emailInput.classList.add("is-invalid");
+          emailErr.hidden = false;
+          valid = false;
+        }
+
+        if (passInput.value.length < 6) {
+          passInput.classList.add("is-invalid");
+          passErr.hidden = false;
+          valid = false;
+        }
+
+        if (!valid) return;
+
+        auth.setRememberedEmail(rememberBox.checked ? cleanEmail : "");
+
+        submitBtn.disabled = true;
+        const spinner = document.createElement("span");
+        spinner.className = "btn-spinner";
+        spinner.setAttribute("aria-hidden", "true");
+        submitBtn.prepend(spinner);
+        submitLabel.textContent = auth.getLang() === "kn" ? "ತೆರೆಯುತ್ತಿದೆ..." : "Signing in...";
+
+        const displayName = auth.nameFromEmail(cleanEmail);
+        const target = auth.getSafeNextUrl("app/modules.html");
+        setTimeout(() => auth.openAppSession(displayName, cleanEmail, target), 300);
+      });
+    })();
+  </script>
+</body>
+</html>

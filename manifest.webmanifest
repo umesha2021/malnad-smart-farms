@@ -3,7 +3,7 @@
   "short_name": "Smart Farms",
   "description": "Crop guides, dairy, smart meter, vertical farming and robotics modules for farmers, in English and Kannada.",
   "id": "./",
-  "start_url": "./login.html?source=app",
+  "start_url": "./app-welcome.html?source=app",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
