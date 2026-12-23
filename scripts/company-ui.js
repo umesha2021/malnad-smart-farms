@@ -7,9 +7,30 @@
     return `${portal}?next=${encodeURIComponent(target)}`;
   };
 
+  // Modules are shown grouped (menu, home page, footer). Order inside MODULES = order inside each group.
+  const GROUPS = [
+    { id: "grow", icon: "🌱", title: "Grow", kn: "ಬೆಳೆ ಮತ್ತು ಸಾಕಣೆ", sub: "Ways of farming", subKn: "ಕೃಷಿ ವಿಧಾನಗಳು" },
+    { id: "water", icon: "💧", title: "Sense & Save Water", kn: "ಸೆನ್ಸಾರ್ ಮತ್ತು ನೀರು", sub: "Sensors and meters", subKn: "ಸೆನ್ಸಾರ್ ಮತ್ತು ಮೀಟರ್" },
+    { id: "machines", icon: "⚙️", title: "Machines", kn: "ಯಂತ್ರಗಳು", sub: "Field robots and drones", subKn: "ಹೊಲದ ರೋಬೋಟ್ ಮತ್ತು ಡ್ರೋನ್" },
+    { id: "digital", icon: "📱", title: "Digital Tools", kn: "ಡಿಜಿಟಲ್ ಪರಿಕರಗಳು", sub: "Guides and planners", subKn: "ಮಾರ್ಗದರ್ಶಿ ಮತ್ತು ಯೋಜಕ" }
+  ];
+
   const MODULES = [
     {
+      id: "organic",
+      group: "grow",
+      icon: "🪱",
+      title: "Organic & Natural Farming",
+      kn: "ಸಾವಯವ ಮತ್ತು ನೈಸರ್ಗಿಕ ಕೃಷಿ",
+      short: "Soil, inputs, PGS certification",
+      shortKn: "ಮಣ್ಣು, ಒಳಸುರಿ, PGS ಪ್ರಮಾಣೀಕರಣ",
+      badge: "Guide",
+      badgeKn: "ಮಾರ್ಗದರ್ಶಿ",
+      href: "organic-farming.html"
+    },
+    {
       id: "smartapp",
+      group: "digital",
       icon: "📱",
       title: "Smart Farming App",
       kn: "ಸ್ಮಾರ್ಟ್ ಫಾರ್ಮಿಂಗ್ ಆ್ಯಪ್",
@@ -21,6 +42,7 @@
     },
     {
       id: "lora",
+      group: "water",
       icon: "📡",
       title: "LoRa Water Sensor",
       kn: "ಲೋರಾ ನೀರಿನ ಸೆನ್ಸಾರ್",
@@ -32,10 +54,11 @@
     },
     {
       id: "transplanter",
+      group: "machines",
       icon: "🌾",
       title: "Rice Transplanter (TVSD)",
       kn: "ಭತ್ತ ನಾಟಿ ಯಂತ್ರ (TVSD)",
-      short: "4-row, coming 2 Sep 2027",
+      short: "4-row robot, coming 2 Sep 2027",
       shortKn: "2 ಸೆಪ್ಟೆಂಬರ್ 2027",
       badge: "2027",
       badgeKn: "2027",
@@ -43,6 +66,7 @@
     },
     {
       id: "smartmeter",
+      group: "water",
       icon: "⚡",
       title: "Smart Meter for Pumps",
       kn: "ಪಂಪ್ ಸ್ಮಾರ್ಟ್ ಮೀಟರ್",
@@ -54,6 +78,7 @@
     },
     {
       id: "dairy",
+      group: "grow",
       icon: "🐄",
       title: "Dairy Farming",
       kn: "ಡೈರಿ ಫಾರ್ಮಿಂಗ್",
@@ -65,6 +90,7 @@
     },
     {
       id: "hydroponics",
+      group: "grow",
       icon: "🥬",
       title: "Vertical Farming",
       kn: "ವರ್ಟಿಕಲ್ ಫಾರ್ಮಿಂಗ್",
@@ -76,6 +102,7 @@
     },
     {
       id: "polyhouse",
+      group: "grow",
       icon: "🏡",
       title: "Polyhouse Farming",
       kn: "ಪಾಲಿಹೌಸ್ ಕೃಷಿ",
@@ -87,18 +114,20 @@
     },
     {
       id: "drone",
+      group: "machines",
       icon: "🛸",
       title: "Agri Drone",
       kn: "ಕೃಷಿ ಡ್ರೋನ್",
-      short: "DGCA-compliant concepts",
-      shortKn: "DGCA ನಿಯಮಿತ ಪರಿಕಲ್ಪನೆ",
-      badge: "Concept",
-      badgeKn: "ಪರಿಕಲ್ಪನೆ",
+      short: "10 L hexacopter sprayer design",
+      shortKn: "10 ಲೀ. ಆರು-ರೆಕ್ಕೆ ಸಿಂಪಡಣಾ ಡ್ರೋನ್ ವಿನ್ಯಾಸ",
+      badge: "Design",
+      badgeKn: "ವಿನ್ಯಾಸ",
       href: "agri-drone.html"
     }
   ];
 
   const MODULE_IDS = new Set(MODULES.map((m) => m.id));
+  const inGroup = (gid) => MODULES.filter((m) => m.group === gid);
 
   const getLang = () => {
     try {
@@ -151,6 +180,7 @@
     getLang,
     setLang: applyLanguage,
     modules: MODULES,
+    groups: GROUPS,
 
     mountNavbar(activeId, options = {}) {
       const mount = document.getElementById("company-navbar");
@@ -158,24 +188,34 @@
       const overlayClass = options.overlay ? "is-overlay" : "is-solid";
       const isSolutionActive = MODULE_IDS.has(activeId) || activeId === "robotics";
 
-      const desktopModulesHtml = MODULES.map(
-        (m) => `
+      const desktopModulesHtml = GROUPS.map(
+        (g) => `
+          <div class="nav-dropdown-group" role="presentation">
+            <span class="nav-dropdown-group-title" data-kn="${g.kn}">${g.title}</span>
+            ${inGroup(g.id).map(
+              (m) => `
           <a href="${m.href}" class="nav-dropdown-item ${m.id === activeId ? "active" : ""}" role="menuitem">
             <span class="nav-dropdown-icon" aria-hidden="true">${m.icon}</span>
             <span class="nav-dropdown-copy">
               <span class="nav-dropdown-title" data-kn="${m.kn}">${m.title}</span>
               <span class="nav-dropdown-sub" data-kn="${m.shortKn}">${m.short}</span>
             </span>
-          </a>
+          </a>`
+            ).join("")}
+          </div>
         `
       ).join("");
 
-      const mobileModulesHtml = MODULES.map(
-        (m) => `
+      const mobileModulesHtml = GROUPS.map(
+        (g) => `
+          <span class="mobile-group-title" data-kn="${g.kn}">${g.title}</span>
+          ${inGroup(g.id).map(
+            (m) => `
           <a href="${m.href}" class="${m.id === activeId ? "active" : ""}">
             <span aria-hidden="true">${m.icon}</span>
             <span data-kn="${m.kn}">${m.title}</span>
-          </a>
+          </a>`
+          ).join("")}
         `
       ).join("");
 
@@ -338,7 +378,10 @@
     mountOtherSolutions(currentId) {
       const mount = document.getElementById("other-solutions");
       if (!mount) return;
-      const others = MODULES.filter((m) => m.id !== currentId);
+      const cur = MODULES.find((m) => m.id === currentId);
+      const others = MODULES.filter((m) => m.id !== currentId)
+        .sort((a, b) => (cur && b.group === cur.group) - (cur && a.group === cur.group)
+          || GROUPS.findIndex((g) => g.id === a.group) - GROUPS.findIndex((g) => g.id === b.group));
 
       const cardsHtml = others.map(
         (m) => `
@@ -378,7 +421,7 @@
       const mount = document.getElementById("company-footer");
       if (!mount) return;
 
-      const footerSolutionsHtml = MODULES.map(
+      const footerSolutionsHtml = GROUPS.flatMap((g) => inGroup(g.id)).map(
         (m) => `<a href="${m.href}" data-kn="${m.kn}">${m.title}</a>`
       ).join("");
 

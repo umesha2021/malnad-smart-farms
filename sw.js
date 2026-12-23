@@ -1,5 +1,5 @@
 // Malnad Smart Farms service worker: network first (always newest pages), cached copy when offline.
-const CACHE = "msf-v1";
+const CACHE = "msf-v2";
 const CORE = ["./", "./index.html", "./login.html", "./app/modules.html", "./app/farming.html", "./styles/agri-style.css", "./scripts/agri-data.js", "./icons/icon-192.png", "./offline.html"];
 self.addEventListener("install", (e) => { e.waitUntil(caches.open(CACHE).then((c) => c.addAll(CORE)).catch(() => {})); self.skipWaiting(); });
 self.addEventListener("activate", (e) => { e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k !== CACHE).map((k) => caches.delete(k))))); self.clients.claim(); });
